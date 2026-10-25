@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Eye, EyeOff, HeartPulse, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { useForm } from 'react-hook-form'
@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Card, Field, Alert } from '../../components/ui'
 import { useNexora } from '../../context/NexoraContext'
+import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton'
 
 function AuthFrame({ eyebrow, title, description, children, footer }) {
   return (
@@ -25,19 +26,39 @@ const resetSchema = z.object({ password: z.string().min(8, 'Use at least 8 chara
 
 export function SignInPage() {
   const navigate = useNavigate()
-  const { setRole, setDemoMessage } = useNexora()
+  const { setRole, setDemoMessage, signInWithGoogle } = useNexora()
   const [showError, setShowError] = useState(false)
+  const [googleError, setGoogleError] = useState('')
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(signInSchema), defaultValues: { email: 'alex.mercer@nexora.io', password: 'demo-password', role: 'patient' } })
   const onSubmit = (data) => { setRole(data.role); setDemoMessage('Signed in to the simulated NEXORA workspace'); navigate(data.role === 'patient' ? '/patient/dashboard' : data.role === 'doctor' ? '/doctor/dashboard' : '/admin/dashboard') }
-  return <AuthFrame eyebrow="Secure access" title="Welcome back" description="Sign in to continue to your role-specific clinical workspace." footer={<>New to NEXORA? <Link className="font-semibold text-nexora-cyan hover:underline" to="/auth/register">Create a patient account</Link></>}><form onSubmit={handleSubmit(onSubmit)} className="space-y-4">{showError ? <Alert tone="error" onClose={() => setShowError(false)}>Demo sign-in is ready. Use the prefilled credentials or choose another role.</Alert> : null}<Field label="Email address" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} /><PasswordField register={register} error={errors.password?.message} /><label className="block space-y-1.5"><span className="block font-body text-xs font-semibold uppercase tracking-[0.12em] text-nexora-muted">Workspace role</span><select className="w-full rounded-lg border border-nexora-border bg-nexora-surface px-3.5 py-3 font-body text-sm text-nexora-text outline-none focus:border-nexora-cyan" {...register('role')}><option value="patient">Patient portal</option><option value="doctor">Doctor workspace</option><option value="admin">Administrator console</option></select></label><div className="flex items-center justify-between"><label className="flex items-center gap-2 font-body text-xs text-nexora-muted"><input type="checkbox" defaultChecked className="h-4 w-4 rounded border-nexora-border bg-nexora-surface accent-nexora-cyan" /> Keep this demo session open</label><Link to="/auth/forgot-password" className="font-body text-xs font-semibold text-nexora-cyan hover:underline">Forgot password?</Link></div><Button type="submit" loading={isSubmitting} className="w-full" icon={LockKeyhole}>Sign in securely</Button><p className="text-center font-body text-[11px] text-nexora-muted">This demo never stores passwords or sensitive health data.</p></form></AuthFrame>
+  const onGoogleCredential = useCallback(async (credential) => {
+    setGoogleError('')
+    try {
+      const role = await signInWithGoogle(credential)
+      navigate(role === 'patient' ? '/patient/dashboard' : role === 'doctor' ? '/doctor/dashboard' : '/admin/dashboard')
+    } catch (error) {
+      setGoogleError(error.message)
+    }
+  }, [navigate, signInWithGoogle])
+  return <AuthFrame eyebrow="Secure access" title="Welcome back" description="Sign in to continue to your role-specific clinical workspace." footer={<>New to NEXORA? <Link className="font-semibold text-nexora-cyan hover:underline" to="/auth/register">Create a patient account</Link></>}><form onSubmit={handleSubmit(onSubmit)} className="space-y-4">{showError ? <Alert tone="error" onClose={() => setShowError(false)}>Demo sign-in is ready. Use the prefilled credentials or choose another role.</Alert> : null}<Field label="Email address" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} /><PasswordField register={register} error={errors.password?.message} /><label className="block space-y-1.5"><span className="block font-body text-xs font-semibold uppercase tracking-[0.12em] text-nexora-muted">Workspace role</span><select className="w-full rounded-lg border border-nexora-border bg-nexora-surface px-3.5 py-3 font-body text-sm text-nexora-text outline-none focus:border-nexora-cyan" {...register('role')}><option value="patient">Patient portal</option><option value="doctor">Doctor workspace</option><option value="admin">Administrator console</option></select></label><div className="flex items-center justify-between"><label className="flex items-center gap-2 font-body text-xs text-nexora-muted"><input type="checkbox" defaultChecked className="h-4 w-4 rounded border-nexora-border bg-nexora-surface accent-nexora-cyan" /> Keep this demo session open</label><Link to="/auth/forgot-password" className="font-body text-xs font-semibold text-nexora-cyan hover:underline">Forgot password?</Link></div><Button type="submit" loading={isSubmitting} className="w-full" icon={LockKeyhole}>Sign in securely</Button><div className="relative py-1 text-center text-[11px] uppercase tracking-[0.16em] text-nexora-muted"><span className="relative z-10 bg-nexora-card px-3">or continue with</span><span className="absolute inset-x-0 top-1/2 border-t border-nexora-border" /></div><GoogleSignInButton onCredential={onGoogleCredential} disabled={isSubmitting} />{googleError ? <p className="text-center text-xs text-nexora-error" role="alert">{googleError}</p> : null}<p className="text-center font-body text-[11px] text-nexora-muted">This demo never stores passwords or sensitive health data.</p></form></AuthFrame>
 }
 
 export function RegisterPage() {
   const navigate = useNavigate()
-  const { setDemoMessage } = useNexora()
+  const { setDemoMessage, signInWithGoogle } = useNexora()
+  const [googleError, setGoogleError] = useState('')
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(registerSchema), defaultValues: { firstName: '', lastName: '', email: '', password: '', consent: false } })
   const onSubmit = () => { setDemoMessage('Patient account created in demo mode'); navigate('/auth/sign-in') }
-  return <AuthFrame eyebrow="Patient registration" title="Create your care profile" description="Set up a secure demo profile so your appointments, records, and prescriptions stay connected." footer={<>Already have access? <Link className="font-semibold text-nexora-cyan hover:underline" to="/auth/sign-in">Sign in</Link></>}><form onSubmit={handleSubmit(onSubmit)} className="space-y-4"><div className="grid gap-4 sm:grid-cols-2"><Field label="First name" autoComplete="given-name" error={errors.firstName?.message} {...register('firstName')} /><Field label="Last name" autoComplete="family-name" error={errors.lastName?.message} {...register('lastName')} /></div><Field label="Email address" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} /><PasswordField label="Create password" name="password" autoComplete="new-password" register={register} error={errors.password?.message} /><label className="flex items-start gap-2 font-body text-xs leading-5 text-nexora-muted"><input type="checkbox" className="mt-1 h-4 w-4 rounded border-nexora-border bg-nexora-surface accent-nexora-cyan" {...register('consent')} /><span>I understand this is a frontend simulation and contains synthetic care data only.</span></label>{errors.consent ? <p className="text-xs text-nexora-error">{errors.consent.message}</p> : null}<Button type="submit" loading={isSubmitting} className="w-full" icon={ShieldCheck}>Create patient account</Button></form></AuthFrame>
+  const onGoogleCredential = useCallback(async (credential) => {
+    setGoogleError('')
+    try {
+      await signInWithGoogle(credential)
+      navigate('/patient/dashboard')
+    } catch (error) {
+      setGoogleError(error.message)
+    }
+  }, [navigate, signInWithGoogle])
+  return <AuthFrame eyebrow="Patient registration" title="Create your care profile" description="Set up a secure demo profile so your appointments, records, and prescriptions stay connected." footer={<>Already have access? <Link className="font-semibold text-nexora-cyan hover:underline" to="/auth/sign-in">Sign in</Link></>}><form onSubmit={handleSubmit(onSubmit)} className="space-y-4"><div className="grid gap-4 sm:grid-cols-2"><Field label="First name" autoComplete="given-name" error={errors.firstName?.message} {...register('firstName')} /><Field label="Last name" autoComplete="family-name" error={errors.lastName?.message} {...register('lastName')} /></div><Field label="Email address" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} /><PasswordField label="Create password" name="password" autoComplete="new-password" register={register} error={errors.password?.message} /><label className="flex items-start gap-2 font-body text-xs leading-5 text-nexora-muted"><input type="checkbox" className="mt-1 h-4 w-4 rounded border-nexora-border bg-nexora-surface accent-nexora-cyan" {...register('consent')} /><span>I understand this is a frontend simulation and contains synthetic care data only.</span></label>{errors.consent ? <p className="text-xs text-nexora-error">{errors.consent.message}</p> : null}<Button type="submit" loading={isSubmitting} className="w-full" icon={ShieldCheck}>Create patient account</Button><div className="relative py-1 text-center text-[11px] uppercase tracking-[0.16em] text-nexora-muted"><span className="relative z-10 bg-nexora-card px-3">or continue with</span><span className="absolute inset-x-0 top-1/2 border-t border-nexora-border" /></div><GoogleSignInButton onCredential={onGoogleCredential} disabled={isSubmitting} />{googleError ? <p className="text-center text-xs text-nexora-error" role="alert">{googleError}</p> : null}</form></AuthFrame>
 }
 
 export function ForgotPasswordPage() {

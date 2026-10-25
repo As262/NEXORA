@@ -97,3 +97,28 @@ The patient portal also connects dashboards, appointments, notifications, prescr
 - [`structure.md`](./structure.md) — folder and module map
 - [`explanation.md`](./explanation.md) — function inventory, state flow, dependencies, design system, and screen behavior
 - [`tasks.md`](./tasks.md) — implementation phases, completion status, checks, and remaining integration work
+
+## Google sign-in integration
+
+The sign-in and registration pages include the official Google Identity Services button. This frontend does not contain a backend or database, so Google credentials are never trusted or decoded in the browser. When configured, the button posts the Google ID-token credential to `POST /api/v1/auth/google` (or the same path under `VITE_API_BASE_URL`) and expects the existing session plus a response containing `user.role` or `role`.
+
+Configure these values in a local, uncommitted `.env` file:
+
+```bash
+VITE_GOOGLE_CLIENT_ID=your-public-client-id
+VITE_API_BASE_URL=https://api.example.com
+```
+
+The backend must verify the token signature, issuer, audience, expiry, and verified email, then apply its existing account-linking and role rules. It must not accept roles from the browser or Google profile claims, and should preserve the current session/token contract. In Google Cloud Console, add each deployed frontend origin (and the local Vite origin used for development) as an authorized JavaScript origin for the client ID. No redirect URI is needed for the GIS popup flow.
+
+### Local authentication server
+
+This repository now includes a minimal server in `server/index.js`. Install dependencies and run the frontend and server in separate terminals:
+
+```powershell
+npm install
+npm run server
+npm run dev
+```
+
+The frontend `.env` should use `VITE_API_BASE_URL=http://localhost:5000`. The server verifies Google ID tokens, creates new users as patients, rejects unapproved email collisions, and establishes an HTTP-only session cookie. Configure `MONGODB_URI` for persistence; without it, users are stored only in memory for local development. Replace `JWT_SECRET` with a long random value before any deployment.

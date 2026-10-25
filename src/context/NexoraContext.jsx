@@ -11,6 +11,7 @@ import {
   records,
   users,
 } from '../data/mockData'
+import { exchangeGoogleCredential } from '../services/auth'
 
 const NexoraContext = createContext(null)
 
@@ -22,6 +23,7 @@ export function NexoraProvider({ children }) {
   const [prescriptions, setPrescriptions] = useState(initialPrescriptions)
   const [availability, setAvailability] = useState(initialAvailability)
   const [demoMessage, setDemoMessage] = useState('')
+  const [authUser, setAuthUser] = useState(null)
   const [booking, setBooking] = useState({
     doctorId: 'dr-elena-rostova',
     mode: 'video',
@@ -41,6 +43,18 @@ export function NexoraProvider({ children }) {
   const setRoleAndNotify = useCallback((nextRole) => {
     setRole(nextRole)
     setDemoMessage(`${nextRole[0].toUpperCase()}${nextRole.slice(1)} workspace selected`)
+  }, [])
+
+  const signInWithGoogle = useCallback(async (credential) => {
+    const result = await exchangeGoogleCredential(credential)
+    const nextRole = result.user?.role ?? result.role
+    if (!['patient', 'doctor', 'admin'].includes(nextRole)) {
+      throw new Error('Google sign-in returned an invalid account role.')
+    }
+    setAuthUser(result.user ?? null)
+    setRole(nextRole)
+    setDemoMessage('Signed in with Google')
+    return nextRole
   }, [])
 
   const selectDoctor = useCallback((doctorId) => {
@@ -163,6 +177,8 @@ export function NexoraProvider({ children }) {
       toggleAvailability,
       demoMessage,
       setDemoMessage,
+      authUser,
+      signInWithGoogle,
     }),
     [
       role,
@@ -184,6 +200,8 @@ export function NexoraProvider({ children }) {
       availability,
       toggleAvailability,
       demoMessage,
+      authUser,
+      signInWithGoogle,
     ],
   )
 
