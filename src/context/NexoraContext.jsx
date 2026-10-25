@@ -53,7 +53,9 @@ export function NexoraProvider({ children }) {
     if (!['patient', 'doctor', 'admin'].includes(nextRole)) {
       throw new Error('Google sign-in returned an invalid account role.')
     }
-    setAuthUser(result.user ?? null)
+    const nextUser = result.user ?? { id: 'google-session', name: 'NEXORA account', role: nextRole }
+    setAuthUser(nextUser)
+    setCurrentUser(nextUser)
     setRole(nextRole)
     setDemoMessage('Signed in with Google')
     return nextRole
@@ -61,6 +63,7 @@ export function NexoraProvider({ children }) {
 
   const logout = useCallback(() => {
     setCurrentUser(null)
+    setAuthUser(null)
     setRole('patient')
     setDemoMessage('')
   }, [])

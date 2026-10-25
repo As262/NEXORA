@@ -51,7 +51,7 @@ A source scan of the 24 application files counts **108 named functions/component
 | Function | Purpose |
 | --- | --- |
 | `Logo` | Shared NEXORA brand mark. |
-| `RoleSwitcher` | Switches between patient, doctor, and admin portal routes. |
+| `RoleGuard` | Redirects unauthenticated users to sign-in and wrong-role users to their own dashboard. |
 | `Sidebar` | Renders role-specific desktop/mobile navigation and profile status. |
 | `TopBar` | Provides workspace search, notifications, SOS, settings, and identity actions. |
 | `MobileBottomNav` | Provides four high-value role-specific mobile destinations. |
@@ -106,7 +106,7 @@ A source scan of the 24 application files counts **108 named functions/component
 
 - Booking creates an in-memory appointment object.
 - Payment validates fields but never calls a payment gateway.
-- Waiting room and video consultation are visual/clickable simulations; they do not request camera/microphone permissions or establish WebRTC.
+- Waiting room and video consultation request browser camera/microphone permissions and manage local tracks, but they do not establish a real WebRTC session.
 - Prescription creation updates the in-memory list; it does not transmit to a pharmacy or EPCS service.
 - Record and notification updates are local to the current runtime session.
 - The UI uses `Fetch API`-ready boundaries by keeping mock data and UI actions separate; a service module can replace context actions when a backend is introduced.
@@ -121,4 +121,4 @@ A source scan of the 24 application files counts **108 named functions/component
 
 ## Role-based demo authentication
 
-The app uses one sign-in portal. The ID prefix identifies the workspace, so no separate role selector is needed. Synthetic credentials are documented in `test-pass.md`; passwords are not persisted in browser storage. Logout clears the current in-memory user and returns to `/auth/sign-in`.
+The app uses one sign-in portal. The ID prefix identifies the workspace, so no separate role selector is needed. Synthetic credentials are documented in `test-pass.md`; passwords are not persisted in browser storage. `RoleGuard` protects each patient, doctor, and administrator route in the demo, while the server-side authorization layer remains future production work. Logout clears the current in-memory user and returns to `/auth/sign-in`.

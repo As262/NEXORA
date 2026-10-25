@@ -75,7 +75,7 @@ The root-level `test-pass.md` contains only synthetic demo credentials for the o
 - `App.jsx` composes the provider and router.
 - `main.jsx` mounts the app and imports the global stylesheet.
 - `AppRoutes.jsx` is the central route map. It keeps public/auth routes separate from the role-specific portal shell.
-- `PortalLayout.jsx` owns the responsive sidebar, role switcher, desktop top bar, mobile bottom navigation, demo status banner, and `Outlet` content area.
+- `PortalLayout.jsx` owns the responsive role-specific sidebar, desktop top bar, mobile bottom navigation, demo status banner, and `Outlet` content area. `RoleGuard` in `AppRoutes.jsx` controls access based on the authenticated ID role.
 
 ### Shared state and data
 

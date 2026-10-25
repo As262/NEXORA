@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, HeartPulse, LockKeyhole, Play, Sparkles, Video, Zap } from 'lucide-react'
 import { Button, Card, Badge } from '../../components/ui'
+import { useNexora } from '../../context/NexoraContext'
 
 const featureCards = [
   { icon: Video, title: 'High-definition care', copy: 'Encrypted video visits with the clinical context your care team needs before you connect.' },
@@ -10,6 +11,14 @@ const featureCards = [
 
 export function LandingPage() {
   const navigate = useNavigate()
+  const { currentUser } = useNexora()
+  const openSpecialistEntry = () => {
+    if (!currentUser) {
+      navigate('/auth/sign-in')
+      return
+    }
+    navigate(currentUser.role === 'patient' ? '/patient/dashboard' : currentUser.role === 'doctor' ? '/doctor/dashboard' : '/admin/dashboard')
+  }
   return (
     <main>
       <section className="relative overflow-hidden">
@@ -20,7 +29,7 @@ export function LandingPage() {
             <Badge tone="cyan" dot>Clinical network · US-East node online</Badge>
             <h1 className="mt-6 max-w-3xl font-display text-5xl font-semibold leading-[1.03] tracking-[-0.045em] text-nexora-text sm:text-6xl lg:text-7xl">Healthcare that keeps pace with <span className="text-nexora-cyan">your signal.</span></h1>
             <p className="mt-6 max-w-xl font-body text-lg leading-8 text-nexora-muted">NEXORA HEALTH connects patients to verified specialists, secure video consultations, and a complete clinical record — without the friction.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button size="lg" icon={ArrowRight} onClick={() => navigate('/patient/discover')}>Find a specialist</Button><Button variant="secondary" size="lg" icon={Play} onClick={() => navigate('/auth/register')}>See how it works</Button></div>
+             <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button size="lg" icon={ArrowRight} onClick={openSpecialistEntry}>Find a specialist</Button><Button variant="secondary" size="lg" icon={Play} onClick={() => navigate('/auth/register')}>See how it works</Button></div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-body text-xs text-nexora-muted"><span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-nexora-success" /> Board-verified clinicians</span><span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-nexora-success" /> 24/7 rapid triage</span><span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-nexora-success" /> Encrypted video care</span></div>
           </div>
           <div className="relative">

@@ -25,6 +25,9 @@ Updated: October 25, 2026
 - [x] Add synthetic demo credentials to `test-pass.md` without using localStorage or real secrets.
 - [x] Add browser camera/microphone permission requests, denial/error states, local preview, track toggles, and cleanup for patient and doctor consultation rooms.
 - [x] Replace the doctor dashboard route with a version whose screenshot actions navigate to real pages and whose biometric metric card remains readable in the narrow right rail.
+- [x] Route the landing-page `Find a specialist` CTA to sign-in for guests or the authenticated user's role dashboard.
+- [x] Add client-side role guards so direct patient, doctor, and administrator URLs cannot cross workspaces.
+- [x] Remove the dashboard role switcher and the login-page role tiles so the signed-in ID determines the workspace.
 
 ## Verification completed
 
@@ -43,7 +46,7 @@ Updated: October 25, 2026
 ## Remaining production work
 
 - [ ] Replace in-memory actions with authenticated API services using `fetch`.
-- [ ] Connect real authentication/session expiration and server-side role guards.
+- [ ] Connect real authentication/session expiration and server-side authorization/role guards.
 - [ ] Integrate real payment tokenization; do not send raw card data through the app.
 - [ ] Integrate a compliant video provider/WebRTC service and permission/error states.
 - [ ] Connect clinical records, prescriptions, pharmacy, EPCS, audit, and credentialing APIs.

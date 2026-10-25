@@ -107,40 +107,6 @@ function Logo({ compact = false }) {
   )
 }
 
-function RoleSwitcher({ onNavigate }) {
-  const { role, setRole } = useNexora()
-  const navigate = useNavigate()
-  const roles = [
-    { key: 'patient', label: 'Patient', path: '/patient/dashboard' },
-    { key: 'doctor', label: 'Doctor', path: '/doctor/dashboard' },
-    { key: 'admin', label: 'Admin', path: '/admin/dashboard' },
-  ]
-
-  const handleRole = (nextRole, path) => {
-    setRole(nextRole)
-    navigate(path)
-    onNavigate?.()
-  }
-
-  return (
-    <div className="grid grid-cols-3 gap-1 rounded-xl border border-nexora-border bg-nexora-surface p-1">
-      {roles.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          onClick={() => handleRole(item.key, item.path)}
-          className={cn(
-            'rounded-lg px-2 py-2 font-body text-[11px] font-semibold transition',
-            role === item.key ? 'bg-nexora-cyan text-nexora-canvas shadow-photon' : 'text-nexora-muted hover:bg-nexora-hover hover:text-nexora-text',
-          )}
-        >
-          {item.label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 function Sidebar({ collapsed, onCollapse, mobileOpen, onClose }) {
   const { role, patient } = useNexora()
   const config = roleConfig[role]
@@ -163,7 +129,7 @@ function Sidebar({ collapsed, onCollapse, mobileOpen, onClose }) {
             {collapsed ? <Activity className="hidden h-4 w-4 text-nexora-cyan lg:block" /> : <div className="flex items-center justify-between gap-2"><div><p className="font-body text-[10px] uppercase tracking-[0.15em] text-nexora-muted">Node / {role === 'admin' ? 'PROV-NET' : role === 'doctor' ? 'CLINICAL' : 'PATIENT'}</p><p className="mt-1 font-body text-xs font-semibold text-nexora-cyan">Secure sync active</p></div><span className="h-2 w-2 animate-pulse rounded-full bg-nexora-success" /></div>}
           </div>
         </div>
-        <div className={cn('px-4 pt-5', collapsed && 'lg:px-3')}><RoleSwitcher onNavigate={onClose} /></div>
+        <div className={cn('px-4 pt-5', collapsed && 'lg:px-3')}><div className={cn('rounded-xl border border-nexora-cyan/20 bg-nexora-cyan/5 px-3 py-2.5', collapsed && 'lg:flex lg:justify-center lg:px-2')}><p className={cn('font-body text-[10px] uppercase tracking-[0.14em] text-nexora-muted', collapsed && 'lg:hidden')}>Authenticated workspace</p><p className={cn('mt-1 font-body text-xs font-semibold text-nexora-cyan', collapsed && 'lg:hidden')}>{config.label} dashboard</p><UserRound className={cn('hidden h-4 w-4 text-nexora-cyan', collapsed && 'lg:block')} /></div></div>
         <nav className={cn('flex-1 space-y-1 overflow-y-auto px-3 py-5', collapsed && 'lg:px-2')} aria-label={`${config.label} navigation`}>
           {config.nav.map((item) => {
             const Icon = item.icon
@@ -268,13 +234,8 @@ export function PortalLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
-  const { demoMessage, setDemoMessage, role, setRole } = useNexora()
-  const routeRole = location.pathname.startsWith('/doctor') ? 'doctor' : location.pathname.startsWith('/admin') ? 'admin' : 'patient'
+  const { demoMessage, setDemoMessage, role } = useNexora()
   const pageLabel = location.pathname.split('/').filter(Boolean).slice(-1)[0]?.replaceAll('-', ' ') || 'dashboard'
-
-  useEffect(() => {
-    if (role !== routeRole) setRole(routeRole)
-  }, [role, routeRole, setRole])
 
   return (
     <div className="min-h-screen bg-nexora-canvas bg-clinical-grid bg-[length:32px_32px] text-nexora-text">
