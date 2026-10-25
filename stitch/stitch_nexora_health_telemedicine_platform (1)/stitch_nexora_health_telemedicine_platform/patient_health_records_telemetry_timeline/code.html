@@ -1,0 +1,719 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary":"#381385","surface-dim":"#0f131d","secondary-container":"#00cfdc","tertiary-container":"#9b7fed","on-primary":"#002a76","secondary":"#48ecf9","primary-fixed":"#dbe1ff","on-tertiary-fixed-variant":"#4f319c","surface-container":"#1b2029","secondary-fixed-dim":"#29dbe7","on-error":"#690005","on-secondary-fixed":"#002022","on-surface-variant":"#c3c6d6","surface-container-high":"#262a34","inverse-primary":"#1a55ce","on-secondary":"#00363a","on-tertiary-container":"#31057e","tertiary":"#cebdff","surface-variant":"#31353f","on-primary-container":"#002468","on-primary-fixed":"#00174a","inverse-surface":"#dfe2f0","surface-bright":"#353944","surface-container-low":"#171c25","surface-container-lowest":"#0a0e17","on-secondary-container":"#005459","surface":"#0f131d","outline":"#8d909f","background":"#0f131d","error-container":"#93000a","surface-container-highest":"#31353f","secondary-fixed":"#7cf4ff","surface-tint":"#b3c5ff","on-background":"#dfe2f0","on-secondary-fixed-variant":"#004f54","on-tertiary-fixed":"#21005e","tertiary-fixed-dim":"#cebdff","primary-fixed-dim":"#b3c5ff","error":"#ffb4ab","primary-container":"#5f8bff","outline-variant":"#434654","primary":"#b3c5ff","on-error-container":"#ffdad6","inverse-on-surface":"#2c303b","on-primary-fixed-variant":"#003ea6","on-surface":"#dfe2f0","tertiary-fixed":"#e8ddff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-md":"1rem",margin:"2rem","space-xl":"2.5rem","space-xs":"0.25rem","gutter-sm":"1rem","margin-mobile":"1rem",gutter:"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"headline-xl-mobile":["Manrope"],"label-lg":["Hanken Grotesk"],"body-sm":["Hanken Grotesk"],"display-lg-mobile":["Manrope"],"label-sm":["Hanken Grotesk"],"body-md":["Hanken Grotesk"],"headline-md":["Manrope"],"headline-sm":["Manrope"],"data-mono":["Hanken Grotesk"],"display-lg":["Manrope"],"headline-xl":["Manrope"],"label-md":["Hanken Grotesk"],"body-lg":["Hanken Grotesk"],"body-xl":["Hanken Grotesk"]},fontSize:{"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"400"}],"display-lg-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"display-lg":["56px",{lineHeight:"64px",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"body-xl":["18px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container relative overflow-x-hidden min-h-screen"><div class="pointer-events-none fixed top-0 right-0 w-[550px] h-[550px] bg-secondary/5 rounded-full blur-[140px] z-0"></div><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest/90 backdrop-blur-2xl z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col h-full overflow-hidden"><div class="p-space-lg flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="NEXORA HEALTH Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XCiJYHZRTZrqEBRC9Qb7cCg-el1ykp7OvAhAL2zperwFR8O09KrH8tggqPzZyclHJIcqUnc3Qh4qipWmDo1yoidhESjC8mUZWf4QXsCM-ZpvEstkh9-Sk_L8eh4YoN_dm32taIpLezP0n2BYFB2CzXm5DGX7nQcGcJIVbPYPgEgN00We0ahW7w2r8JSi2H5JXqI4lFBeMPpovthwrTZKfuWG-sqGfMUL_IBdMeLGHDhQ"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-none">NEXORA</span><span class="font-label-sm text-label-sm text-secondary tracking-widest leading-none mt-1 uppercase">Health Telemetry</span></div></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low w-fit mt-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span><span class="font-data-mono text-label-sm text-secondary tracking-wider uppercase">SYSTEM OPERATIONAL</span></div><div class="mt-space-md p-1 bg-surface-container-low rounded-xl flex items-center justify-between gap-1"><button class="flex-1 py-1 px-space-xs text-center rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm shadow-[0_0_12px_rgba(72,236,249,0.3)] transition-all" type="button">Patient</button><button class="flex-1 py-1 px-space-xs text-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all" type="button">Doctor</button><button class="flex-1 py-1 px-space-xs text-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all" type="button">Admin</button></div></div><nav class="flex-1 px-space-md py-space-xs space-y-1 overflow-y-auto" data-active-classes="bg-surface-container-high text-secondary font-label-md rounded-xl"><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">home</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="discover-doctors" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">stethoscope</span><span>Discover Doctors</span></div><span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-secondary">120+</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="appointments" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">calendar_today</span><span>Appointments</span></div><span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">1 Upcoming</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="video-consultations" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">videocam</span><span>Consultations</span></div><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="prescriptions" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">prescriptions</span><span>Prescriptions</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="medical-records" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">shield_with_heart</span><span>Health Records</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="notifications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">notifications</span><span>Alerts</span></div><span class="font-data-mono text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">3</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="settings" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">tune</span><span>Settings</span></div></a></nav><div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest"><button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary hover:text-secondary-fixed font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-[0_0_15px_rgba(72,236,249,0.15)] transition-all" type="button"><span class="material-symbols-outlined text-lg">emergency</span><span>24/7 Rapid Triage</span></button><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="relative"><img alt="Profile" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmJsDe4UugbbkqJR2jA7m0ssvoMWp9k12bBPq326UNQjE5HqR92tX974TkfB2sRGwC8-K6tuwAJs8huCuaBCAXYFzbgdRpQkjkkhUsaiIji4rw9jNTSkAzXnTPKBDX-T8tL47SglALrjOR25gaQG-zcNtjOEzytC8QzW0DL7EZXzu7-idaPCHNnjNZdUJ3Ob3JIVv3ANtrm6meftfdygkDo9uJzXZxe6BSnLr2Fr_Q"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary"></span></div><div class="flex flex-col"><div class="flex items-center gap-1"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Mercer</span><span class="material-symbols-outlined text-sm text-secondary">verified</span></div><span class="font-data-mono text-label-sm text-outline">NX-892401</span></div></div><button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-surface-container-high transition-colors" title="Sign Out" type="button"><span class="material-symbols-outlined text-lg">logout</span></button></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-gutter shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-space-md"><div class="flex flex-col"><span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">NEXORA HEALTH / TELEMEDICINE</span><span class="font-data-mono text-label-sm text-secondary">NODE: US-EAST • LATENCY 14MS</span></div></div><div class="flex-1 max-w-xl mx-space-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">search</span><input class="w-full pl-10 pr-20 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-secondary focus:bg-surface-container transition-all" placeholder="Search verified doctors, conditions, prescriptions, or clinical notes..." type="text"><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high font-data-mono text-label-sm text-outline pointer-events-none">⌘K</div></div></div><div class="flex items-center gap-space-sm"><button class="flex items-center gap-1.5 px-space-md py-1.5 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-sm text-label-sm transition-all shadow-[0_0_12px_rgba(255,180,171,0.2)]" type="button"><span class="material-symbols-outlined text-sm">bolt</span><span>SOS Quick Consult</span></button><button class="p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" title="Diagnostics" type="button"><span class="material-symbols-outlined text-lg">settings_input_component</span></button><button class="relative p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" title="Notifications" type="button"><span class="material-symbols-outlined text-lg">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary animate-pulse"></span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-secondary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmJsDe4UugbbkqJR2jA7m0ssvoMWp9k12bBPq326UNQjE5HqR92tX974TkfB2sRGwC8-K6tuwAJs8huCuaBCAXYFzbgdRpQkjkkhUsaiIji4rw9jNTSkAzXnTPKBDX-T8tL47SglALrjOR25gaQG-zcNtjOEzytC8QzW0DL7EZXzu7-idaPCHNnjNZdUJ3Ob3JIVv3ANtrm6meftfdygkDo9uJzXZxe6BSnLr2Fr_Q"></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive State Controller Script -->
+<script>
+    function switchTimelineRange(btn) {
+      document.querySelectorAll('.time-range-btn').forEach(el => {
+        el.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-md');
+        el.classList.add('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-high');
+      });
+      btn.classList.add('bg-secondary', 'text-on-secondary', 'shadow-md');
+      btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-high');
+    }
+
+    function toggleEcgPlay(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isPlaying = icon.innerText === 'pause';
+      icon.innerText = isPlaying ? 'play_arrow' : 'pause';
+      const label = btn.querySelector('.btn-label');
+      if (label) label.innerText = isPlaying ? 'Resume Stream' : 'Live Pause';
+    }
+
+    function toggleCardExpand(cardId) {
+      const target = document.getElementById(cardId);
+      if (target) {
+        target.classList.toggle('hidden');
+      }
+    }
+  </script>
+<!-- MAIN WRAPPER CONTAINER -->
+<div class="max-w-[1440px] w-full mx-auto px-gutter py-space-md flex flex-col gap-space-lg relative z-10">
+<!-- 1. TOP CLINICAL ARCHIVE HEADER -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest/80 backdrop-blur-xl p-space-lg rounded-xl shadow-xl">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">Nexora Health</span>
+<span class="text-outline text-xs">/</span>
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">Patient Portal</span>
+<span class="text-outline text-xs">/</span>
+<span class="font-data-mono text-label-sm text-secondary uppercase tracking-wider font-semibold">Vault #NX-892401</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md mt-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-none">Health Records &amp; Telemetry Timeline</h1>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high font-data-mono text-label-sm text-secondary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            FHIR R4 SYNCHRONIZED
+          </span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-on-surface-variant font-data-mono text-label-sm mt-1">
+<span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-sm">lock</span> 256-bit AES E2EE</span>
+<span class="text-outline">•</span>
+<span>HIPAA Certified</span>
+<span class="text-outline">•</span>
+<span>Merkle Root: <span class="text-on-surface">#REC-8842-NX</span></span>
+<span class="text-outline">•</span>
+<span class="text-secondary">Alex Mercer (33y M)</span>
+</div>
+</div>
+<!-- Action Buttons Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm group">
+<span class="material-symbols-outlined text-lg text-outline group-hover:text-primary transition-colors">data_object</span>
+<span>Export CCDA/JSON</span>
+</button>
+<button class="px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm group">
+<span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">sync_alt</span>
+<span>Request Transfer</span>
+</button>
+<button class="px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-secondary hover:text-secondary-fixed font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg animate-pulse">sensors</span>
+<span>Sync Wearables</span>
+</button>
+<button class="px-space-md py-2 rounded-xl bg-secondary text-on-secondary hover:bg-secondary-fixed font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-[0_0_16px_rgba(72,236,249,0.3)]">
+<span class="material-symbols-outlined text-lg">cloud_upload</span>
+<span>Upload Record</span>
+</button>
+</div>
+</div>
+<!-- 2. LONGITUDINAL CONTROLLER & KPI SUMMARY STRIP -->
+<div class="flex flex-col gap-space-md">
+<!-- Timeline Filter Dock -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container/60 p-space-sm rounded-xl">
+<!-- Range Selector -->
+<div class="flex items-center gap-1 overflow-x-auto p-1 bg-surface-container-lowest rounded-lg">
+<button class="time-range-btn px-space-md py-1.5 rounded text-on-surface-variant font-label-sm text-label-sm transition-all whitespace-nowrap" onclick="switchTimelineRange(this)">Last 24 Hours</button>
+<button class="time-range-btn px-space-md py-1.5 rounded text-on-surface-variant font-label-sm text-label-sm transition-all whitespace-nowrap" onclick="switchTimelineRange(this)">7 Days</button>
+<button class="time-range-btn px-space-md py-1.5 rounded bg-secondary text-on-secondary font-label-sm text-label-sm transition-all shadow-md whitespace-nowrap" onclick="switchTimelineRange(this)">30 Days (Active)</button>
+<button class="time-range-btn px-space-md py-1.5 rounded text-on-surface-variant font-label-sm text-label-sm transition-all whitespace-nowrap" onclick="switchTimelineRange(this)">90 Days</button>
+<button class="time-range-btn px-space-md py-1.5 rounded text-on-surface-variant font-label-sm text-label-sm transition-all whitespace-nowrap" onclick="switchTimelineRange(this)">1 Year</button>
+<button class="time-range-btn px-space-md py-1.5 rounded text-on-surface-variant font-label-sm text-label-sm transition-all whitespace-nowrap" onclick="switchTimelineRange(this)">All Time</button>
+</div>
+<!-- Modality Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto py-1">
+<button class="px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm whitespace-nowrap font-semibold">All Telemetry</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors">Lead-II ECG</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors">Holter 48h Log</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors">Blood Pressure</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors">SpO₂ &amp; Sleep</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors">Biomarkers &amp; Labs</button>
+</div>
+</div>
+<!-- 4 KPI Metrics Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-all"></div>
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">Resting Heart Rate</span>
+<span class="material-symbols-outlined text-secondary text-lg">favorite</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">68</span>
+<span class="font-data-mono text-body-sm text-outline">BPM Mean</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_down</span> -4 BPM vs 30d
+            </span>
+<span class="font-data-mono text-label-sm text-outline">Sinus (60-82 bpm)</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">Mean Blood Pressure</span>
+<span class="material-symbols-outlined text-primary text-lg">vital_signs</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">118/76</span>
+<span class="font-data-mono text-body-sm text-outline">mmHg</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">check_circle</span> Normotensive
+            </span>
+<span class="font-data-mono text-label-sm text-outline">94% Adherence</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">Arrhythmia Burden</span>
+<span class="material-symbols-outlined text-tertiary text-lg">ecg</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-tertiary font-bold tracking-tight">0.4%</span>
+<span class="font-data-mono text-body-sm text-outline">/ 48h Window</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">info</span> 1 Benign SVT Run
+            </span>
+<span class="font-data-mono text-label-sm text-outline">Oct 24 • 02:15 AM</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl flex flex-col justify-between shadow-lg relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">Biomarker Health Status</span>
+<span class="material-symbols-outlined text-secondary text-lg">biotech</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-secondary font-bold tracking-tight">Optimal</span>
+<span class="font-data-mono text-body-sm text-outline">hs-cTnT &lt;6 ng/L</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Serum K⁺ 4.2 mmol/L</span>
+<span class="font-data-mono text-label-sm text-outline">eGFR 104</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. MAIN CONTENT SPLIT GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: 68% (col-span-8) Longitudinal Timeline & Records -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Feed Control Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history_edu</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Longitudinal Clinical Log</h2>
+<span class="font-data-mono text-label-sm px-2 py-0.5 bg-surface-container-high rounded-full text-outline">4 Verified Records</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-outline text-base">search</span>
+<input class="pl-8 pr-3 py-1.5 text-body-sm font-body-sm rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary w-48 sm:w-56" placeholder="Filter records or tests..." type="text">
+</div>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="Sort Order">
+<span class="material-symbols-outlined text-base">sort</span>
+</button>
+</div>
+</div>
+<!-- TIMELINE FEED -->
+<div class="flex flex-col gap-space-md relative pl-4 md:pl-6 before:content-[''] before:absolute before:left-2 md:before:left-3 before:top-4 before:bottom-4 before:w-0.5 before:bg-surface-container-high">
+<!-- TIMELINE ITEM 1: Active Expanded Discharge Summary -->
+<div class="relative bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<!-- Node Marker -->
+<div class="absolute -left-6 md:-left-7 top-6 w-4 h-4 rounded-full bg-secondary shadow-[0_0_10px_rgba(72,236,249,0.8)] ring-4 ring-surface"></div>
+<!-- Card Top Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-data-mono text-label-sm text-secondary bg-surface-container-lowest px-2.5 py-1 rounded-md">OCT 25, 2024 • 11:02 AM EDT</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span> Verified Encrypted
+                </span>
+<span class="font-data-mono text-label-sm text-outline">ENC #NX-VC-94821</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm flex items-center gap-1" onclick="toggleCardExpand('item-1-body')">
+<span>Details</span>
+<span class="material-symbols-outlined text-base">expand_less</span>
+</button>
+</div>
+<!-- Card Title & Provider -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Discharge Clinical Summary &amp; Post-Consultation Orders</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mt-0.5">Tele-Cardiology Video Consultation • Heart Rhythm &amp; Electrophysiology</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low p-2 rounded-xl">
+<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Close up portrait photograph of Dr Elena Rostova wearing clinical glasses and dark scrubs in modern illuminated digital medical facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArXZ5l8j3ceQv6UnH-WuO504un_PbXN6sy9xYO7edNHm-Chq9vLbarPDF6Mll9ZtWMoGkvWwWJsyPno-lx7d1voeKtRufLEkRogRdaZzrbB80eULnN3cBZ53cMtzv1H-dd6FUas48D_FBGsg0iRiQ4eOMGnD1icXK5rY-TtZKiKwpVLQeYWQAfT769F6Z5T1XkRzDVsyTr8gPspuai-7nX8JiqMmySy5blzsII2arO">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Dr. Elena Rostova, MD, PhD</span>
+<span class="font-data-mono text-label-sm text-secondary">Chief Cardiologist, FACC</span>
+</div>
+</div>
+</div>
+<!-- Expandable Body Content -->
+<div class="flex flex-col gap-space-md pt-space-xs" id="item-1-body">
+<div class="bg-surface-container-lowest/80 p-space-md rounded-xl text-on-surface font-body-md text-body-md leading-relaxed">
+<p class="mb-2"><strong class="text-primary font-semibold">Clinical Impression:</strong> Comprehensive post-teleconsultation review of patient's 48-hour continuous ambulatory BioPatch ECG stream. Symptomatic nocturnal palpitations correlate with short-run <strong>Paroxysmal Supraventricular Tachycardia (Benign SVT, 142 bpm peak, 48s duration)</strong> on Oct 24 along with infrequent isolated Premature Atrial Complexes (PACs). Structurally intact myocardium with pristine hs-cTnT.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm mt-3 pt-3 bg-surface-container/30 p-space-sm rounded-lg text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5">medication</span>
+<div>
+<strong class="text-on-surface font-semibold">Prescription Added:</strong><br>
+                      Metoprolol Succinate ER 25 mg PO QD + CoQ10 200 mg
+                    </div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5">monitor_heart</span>
+<div>
+<strong class="text-on-surface font-semibold">Monitoring Directive:</strong><br>
+                      Continue Nexora BioPatch Lead-II Telemetry for 14 full days
+                    </div>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-base text-primary">visibility</span>
+<span>View Discharge Note</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-base text-secondary">pill</span>
+<span>View Rx #NX-94821-C</span>
+</button>
+</div>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-secondary font-data-mono text-label-sm transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Signed PDF (3.2 MB)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TIMELINE ITEM 2: Interactive ECG Deep-Dive Viewer -->
+<div class="relative bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<!-- Node Marker -->
+<div class="absolute -left-6 md:-left-7 top-6 w-4 h-4 rounded-full bg-error ring-4 ring-surface shadow-[0_0_10px_rgba(255,180,171,0.6)]"></div>
+<!-- Card Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-data-mono text-label-sm text-error bg-error-container/40 text-on-error-container px-2.5 py-1 rounded-md font-semibold">OCT 24, 2024 • 02:15:18 AM EDT</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">notification_important</span> AI Triage Triggered
+                </span>
+<span class="font-data-mono text-label-sm text-outline">SENSOR: BioPatch Gen-4 #SN-4109</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono text-label-sm">25mm/s • 10mm/mV</span>
+</div>
+</div>
+<!-- Title & Clinician Annotations -->
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Nexora BioPatch 48-Hour Holter Log — Acute Telemetry Trigger</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mt-0.5">Lead-II Ambulatory Strip • Acute Nocturnal Awakening with Tachycardia Run</p>
+</div>
+<!-- WAVEFORM CANVAS & DISPLAY BOX -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-inner flex flex-col gap-space-sm relative overflow-hidden">
+<!-- Grid overlay visual effect & ECG Caliper Stats -->
+<div class="flex flex-wrap items-center justify-between text-body-sm font-data-mono text-on-surface-variant pb-2">
+<div class="flex items-center gap-4">
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span> PEAK: 142 BPM (SVT Burst)
+                  </span>
+<span class="text-secondary font-medium">RECOVERY: 72 BPM Sinus</span>
+<span class="text-outline">DURATION: 48.2s</span>
+</div>
+<div class="flex items-center gap-3">
+<span>PR: <strong class="text-on-surface font-semibold">148ms</strong></span>
+<span>QRS: <strong class="text-on-surface font-semibold">88ms</strong></span>
+<span>QTc: <strong class="text-on-surface font-semibold">418ms</strong></span>
+<span>ST: <strong class="text-primary font-semibold">+0.02mV</strong></span>
+</div>
+</div>
+<!-- High Precision Lead-II Strip SVG Display -->
+<div class="relative w-full h-36 bg-surface-container-lowest rounded-lg overflow-hidden flex items-center justify-center">
+<!-- Subtle Diagnostic Grid lines -->
+<div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(circle, #5f8bff 1px, transparent 1px); background-size: 16px 16px;"></div>
+<!-- Event Marker Badge in canvas -->
+<div class="absolute top-2 left-6 px-2 py-0.5 rounded bg-error-container/80 text-on-error-container font-data-mono text-label-sm z-10 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">flag</span> 02:15:18 Tachycardia Inception
+                </div>
+<div class="absolute top-2 right-12 px-2 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono text-label-sm z-10 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">restart_alt</span> 02:16:06 Sinus Restored
+                </div>
+<!-- SVG Lead II Waveform -->
+<svg class="w-full h-full text-secondary z-0" fill="none" preserveAspectRatio="none" viewBox="0 0 900 120">
+<!-- Normal rhythm intro -->
+<path d="M 0,60 L 40,60 Q 48,56 55,60 L 65,60 L 70,68 L 76,15 L 82,85 L 88,60 L 105,60 Q 120,45 135,60 L 155,60" stroke="#48ecf9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+<!-- Accelerated SVT Narrow Complex Episode (142 bpm) -->
+<path d="M 155,60 
+                           L 170,60 L 174,72 L 180,8 L 186,88 L 190,60 Q 200,48 208,60 
+                           L 218,60 L 222,74 L 228,6 L 234,90 L 238,60 Q 248,46 256,60 
+                           L 266,60 L 270,72 L 276,10 L 282,88 L 286,60 Q 296,48 304,60 
+                           L 314,60 L 318,74 L 324,8 L 330,90 L 334,60 Q 344,46 352,60 
+                           L 362,60 L 366,72 L 372,9 L 378,88 L 382,60 Q 392,48 400,60
+                           L 410,60 L 414,74 L 420,8 L 426,90 L 430,60 Q 440,46 448,60
+                           L 458,60 L 462,72 L 468,10 L 474,88 L 478,60 Q 488,48 496,60
+                           L 506,60 L 510,74 L 516,8 L 522,90 L 526,60 Q 536,46 544,60
+                           L 554,60 L 558,72 L 564,9 L 570,88 L 574,60 Q 584,48 592,60" stroke="#ffb4ab" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Recovery transition back to Sinus Rhythm -->
+<path d="M 592,60 
+                           L 615,60 Q 625,55 635,60 L 648,60 L 653,68 L 660,18 L 666,82 L 672,60 Q 685,46 698,60 
+                           L 720,60 Q 730,55 740,60 L 755,60 L 760,68 L 767,16 L 774,84 L 780,60 Q 795,47 810,60 
+                           L 840,60 Q 850,56 860,60 L 872,60 L 878,68 L 884,18 L 890,82 L 896,60 L 900,60" stroke="#48ecf9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<!-- Caliper Measurement Ruler Indicator -->
+<div class="absolute left-[28%] bottom-2 h-5 w-24 bg-primary/20 rounded flex items-center justify-center font-data-mono text-label-sm text-primary-fixed pointer-events-none">
+<span>Δt = 420ms</span>
+</div>
+</div>
+<!-- Playback & Calibration Controls Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-2">
+<div class="flex items-center gap-2">
+<button class="px-space-md py-1 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all" onclick="toggleEcgPlay(this)">
+<span class="material-symbols-outlined text-base text-secondary">pause</span>
+<span class="btn-label">Live Pause</span>
+</button>
+<div class="flex items-center bg-surface-container-high rounded-lg p-0.5">
+<button class="px-2 py-1 text-label-sm font-label-sm rounded text-secondary bg-surface-container font-semibold">1x</button>
+<button class="px-2 py-1 text-label-sm font-label-sm rounded text-on-surface-variant hover:text-on-surface">2x</button>
+<button class="px-2 py-1 text-label-sm font-label-sm rounded text-on-surface-variant hover:text-on-surface">0.5x</button>
+</div>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1" title="Digital Electronic Calipers">
+<span class="material-symbols-outlined text-sm">straighten</span>
+<span>Caliper Tool</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span> Reviewed by Dr. E. Rostova • Non-ischemic etiology
+                  </span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<button class="px-space-md py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-base">fullscreen</span>
+<span>Open Full Diagnostic Canvas</span>
+</button>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-base text-primary">download</span>
+<span>Export DICOM / EDF</span>
+</button>
+<button class="px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-base text-outline">share</span>
+<span>Share with Clinician</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TIMELINE ITEM 3: Comprehensive Metabolic & Cardiac Biomarker Panel -->
+<div class="relative bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<!-- Node Marker -->
+<div class="absolute -left-6 md:-left-7 top-6 w-4 h-4 rounded-full bg-secondary-container ring-4 ring-surface"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-data-mono text-label-sm text-secondary bg-surface-container-lowest px-2.5 py-1 rounded-md">OCT 22, 2024 • 08:30 AM EDT</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">local_hospital</span> Quest Diagnostics Link
+                </span>
+<span class="font-data-mono text-label-sm text-outline">ACCESSION: #QST-881920</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">CLIA / CAP Accredited</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Comprehensive Metabolic &amp; Cardiac Biomarker Panel</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mt-0.5">Venous draw ordered by Dr. E. Rostova • Fasting 10 hrs</p>
+</div>
+<!-- Structured Results Table -->
+<div class="overflow-x-auto bg-surface-container-lowest/80 rounded-xl p-space-sm">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="text-outline font-data-mono text-label-sm">
+<th class="py-2 px-3">Analyte / Test</th>
+<th class="py-2 px-3">Patient Value</th>
+<th class="py-2 px-3">Reference Range</th>
+<th class="py-2 px-3">Diagnostic Status</th>
+<th class="py-2 px-3 text-right">Trend</th>
+</tr>
+</thead>
+<tbody class="text-on-surface font-body-md text-body-md">
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-2.5 px-3 font-semibold flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      High-Sensitivity Troponin T (hs-cTnT)
+                    </td>
+<td class="py-2.5 px-3 font-data-mono font-bold text-secondary">&lt; 6 ng/L</td>
+<td class="py-2.5 px-3 text-outline font-data-mono">&lt; 14 ng/L</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm font-semibold">Normal (Negative)</span>
+</td>
+<td class="py-2.5 px-3 text-right font-data-mono text-secondary">Baseline</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-2.5 px-3 font-semibold flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Serum Potassium (K⁺)
+                    </td>
+<td class="py-2.5 px-3 font-data-mono font-bold text-on-surface">4.2 mmol/L</td>
+<td class="py-2.5 px-3 text-outline font-data-mono">3.5 - 5.0 mmol/L</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Optimal Sinus Range</span>
+</td>
+<td class="py-2.5 px-3 text-right font-data-mono text-primary font-semibold">Stable</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-2.5 px-3 font-semibold flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Serum Magnesium (Mg²⁺)
+                    </td>
+<td class="py-2.5 px-3 font-data-mono font-bold text-on-surface">2.1 mg/dL</td>
+<td class="py-2.5 px-3 text-outline font-data-mono">1.7 - 2.2 mg/dL</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Optimal</span>
+</td>
+<td class="py-2.5 px-3 text-right font-data-mono text-primary font-semibold">Stable</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-2.5 px-3 font-semibold flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      eGFR (CKD-EPI Formula)
+                    </td>
+<td class="py-2.5 px-3 font-data-mono font-bold text-primary">104 mL/min/1.73m²</td>
+<td class="py-2.5 px-3 text-outline font-data-mono">&gt; 90 mL/min</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">Normal Renal Function</span>
+</td>
+<td class="py-2.5 px-3 text-right font-data-mono text-outline">+2</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-2.5 px-3 font-semibold flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      Lipid Panel (Total / HDL / LDL)
+                    </td>
+<td class="py-2.5 px-3 font-data-mono font-bold text-on-surface">178 / 54 / 98 mg/dL</td>
+<td class="py-2.5 px-3 text-outline font-data-mono">LDL &lt; 100 mg/dL</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Low-to-Mod CV Risk</span>
+</td>
+<td class="py-2.5 px-3 text-right font-data-mono text-secondary">-12 mg/dL</td>
+</tr>
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-2.5 px-3 font-semibold flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      hs-CRP (Vascular Inflammation)
+                    </td>
+<td class="py-2.5 px-3 font-data-mono font-bold text-secondary">0.8 mg/L</td>
+<td class="py-2.5 px-3 text-outline font-data-mono">&lt; 1.0 mg/L (Low Risk)</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">Low Atherosclerotic Risk</span>
+</td>
+<td class="py-2.5 px-3 text-right font-data-mono text-secondary">-0.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer for Labs -->
+<div class="flex flex-wrap items-center justify-between text-body-sm font-data-mono text-outline pt-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span> Digitally Signed: Dr. E. Rostova • Transmitted to EHR Vault
+              </span>
+<button class="text-secondary hover:text-secondary-fixed flex items-center gap-1 font-label-sm text-label-sm">
+<span>View Full Lab Certifications</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- TIMELINE ITEM 4: Historical Echo Report -->
+<div class="relative bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<!-- Node Marker -->
+<div class="absolute -left-6 md:-left-7 top-6 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-surface"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-data-mono text-label-sm text-outline bg-surface-container-lowest px-2.5 py-1 rounded-md">SEP 15, 2023 • TRANSTHORACIC ECHO (TTE)</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold">Archived Baseline</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">Mass General Hospital Heart Center</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="max-w-xl">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">2D Complete Transthoracic Echocardiogram (TTE)</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1 leading-relaxed">
+                  Normal LV cavity size and wall thickness. <strong>LVEF estimated at 62-65%</strong>. No regional wall motion abnormalities detected. Normal right ventricular size and systolic function. Valvular structures morphologically normal with no significant regurgitation.
+                </p>
+</div>
+<div class="flex flex-col gap-2 shrink-0">
+<div class="px-space-md py-2 rounded-xl bg-surface-container-lowest text-center">
+<span class="font-data-mono text-label-sm text-outline block">LEFT VENTRICULAR EF</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">64%</span>
+</div>
+<button class="px-space-md py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-base text-primary">perm_media</span>
+<span>View DICOM Echo</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: 32% (col-span-4) Hardware Nodes, AI Insights & Permissions -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- RIGHT CARD 1: Connected Telemetry Sensors & IoT Nodes -->
+<div class="bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">sensors</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Connected IoT Nodes</h3>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Continuously streaming biometric telemetry paired to Alex Mercer’s medical record ID.</p>
+<!-- Hardware Device A -->
+<div class="bg-surface-container-lowest/90 p-space-md rounded-xl flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="p-1.5 rounded-lg bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-base">monitor_heart</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Nexora BioPatch Gen-4</h4>
+<span class="font-data-mono text-label-sm text-outline">Chest Lead-II • v4.18-AES</span>
+</div>
+</div>
+<span class="font-data-mono text-label-sm px-2 py-0.5 bg-secondary/10 text-secondary rounded-full font-semibold">100 Hz Live</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-2 pt-2 text-center text-body-sm">
+<div class="bg-surface-container/40 p-1.5 rounded-lg">
+<span class="text-outline text-xs block">Battery</span>
+<span class="font-data-mono font-semibold text-on-surface">88%</span>
+</div>
+<div class="bg-surface-container/40 p-1.5 rounded-lg">
+<span class="text-outline text-xs block">Purity</span>
+<span class="font-data-mono font-semibold text-secondary">99.4%</span>
+</div>
+<div class="bg-surface-container/40 p-1.5 rounded-lg">
+<span class="text-outline text-xs block">Electrode</span>
+<span class="font-data-mono font-semibold text-primary">Day 3 / 14</span>
+</div>
+</div>
+</div>
+<!-- Hardware Device B -->
+<div class="bg-surface-container-lowest/90 p-space-md rounded-xl flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="p-1.5 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined text-base">watch</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Nexora Horizon Ring</h4>
+<span class="font-data-mono text-label-sm text-outline">PPG Pulse &amp; Temp Sensing</span>
+</div>
+</div>
+<span class="font-data-mono text-label-sm text-outline">Sync: 2m ago</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-data-mono mt-1 pt-1 text-on-surface-variant">
+<span>Battery: <strong class="text-on-surface font-semibold">74%</strong></span>
+<span>HRV Sampling: <strong class="text-secondary font-semibold">Continuous</strong></span>
+</div>
+</div>
+<!-- Hardware Device C -->
+<div class="bg-surface-container-lowest/90 p-space-md rounded-xl flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-base">speed</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Withings BPM Connect Pro</h4>
+<span class="font-data-mono text-label-sm text-outline">Cellular / Wi-Fi Gateway</span>
+</div>
+</div>
+<span class="font-data-mono text-label-sm text-secondary">Paired</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline mt-1">Next Scheduled Read: Today @ 20:00 EDT</span>
+</div>
+<!-- Add Node Button -->
+<button class="w-full py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-base text-secondary">add_circle</span>
+<span>Pair New Diagnostic Peripheral</span>
+</button>
+</div>
+<!-- RIGHT CARD 2: AI Predictive Biomarker & Rhythm Trends -->
+<div class="bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">neurology</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">AI Telemetry Analytics</h3>
+</div>
+<span class="font-data-mono text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded-full">v4.8 Neural Triage</span>
+</div>
+<!-- Risk Score Bar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">30-Day Arrhythmia Escalation Risk</span>
+<span class="font-data-mono text-label-sm text-secondary font-bold">0.08 (MINIMAL)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-secondary rounded-full" style="width: 8%"></div>
+</div>
+<div class="flex items-center justify-between font-data-mono text-xs text-outline pt-1">
+<span>0.00 Negligible</span>
+<span>Threshold 0.45</span>
+<span>1.0 Critical</span>
+</div>
+</div>
+<!-- Secondary Metrics -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-sm rounded-xl">
+<span class="font-data-mono text-label-sm text-outline block">HRV (rMSSD 7D)</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">54 ms</span>
+<span class="text-body-sm text-secondary block mt-0.5">↑ Rebounding post-Rx</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl">
+<span class="font-data-mono text-label-sm text-outline block">Vagal Balance</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">82%</span>
+<span class="text-body-sm text-outline block mt-0.5">Parasympathetic overnight</span>
+</div>
+</div>
+<!-- Clinical AI Callout -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-xl shrink-0 mt-0.5">auto_awesome</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface font-bold">AI Telemetry Shield Verdict:</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Morning resting heart rate decreased by 6 BPM since initiating Metoprolol Succinate ER 25mg. <strong>Zero nocturnal tachycardia spikes</strong> logged in the last 24-hour sampling window.
+              </p>
+</div>
+</div>
+</div>
+<!-- RIGHT CARD 3: Cryptographic Vault & Sharing Permissions -->
+<div class="bg-surface-container/90 backdrop-blur-md rounded-xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">enhanced_encryption</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Vault Security &amp; Access</h3>
+</div>
+<span class="material-symbols-outlined text-secondary text-base">lock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero-knowledge proof permissions governing patient telemetry and health records.</p>
+<!-- Access Log List -->
+<div class="flex flex-col gap-2">
+<!-- Access 1 -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Dr. Elena Rostova (Attending)</span>
+<span class="font-data-mono text-label-sm text-secondary">Full Diagnostic &amp; EHR Access</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">Granted Oct 24</span>
+</div>
+<!-- Access 2 -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Walgreens Pharmacy #402</span>
+<span class="font-data-mono text-label-sm text-primary">Active Prescription Token Only</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">Auto-Expires 30d</span>
+</div>
+<!-- Access 3 -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Aetna Premier Health POS II</span>
+<span class="font-data-mono text-label-sm text-outline">Claims Verification Hash Only</span>
+</div>
+<span class="material-symbols-outlined text-outline text-base">verified</span>
+</div>
+</div>
+<!-- Token Button -->
+<button class="w-full py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-base text-tertiary">key</span>
+<span>Generate 24h Clinician Passphrase</span>
+</button>
+<!-- Merkle Footer -->
+<div class="text-center font-data-mono text-label-sm text-outline">
+            Merkle Root: 0x9f4a...77b2 • Zero-Knowledge Encrypted
+          </div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

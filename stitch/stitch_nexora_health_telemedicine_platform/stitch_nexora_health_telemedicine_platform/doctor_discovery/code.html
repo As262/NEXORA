@@ -1,0 +1,569 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary":"#381385","surface-dim":"#0f131d","secondary-container":"#00cfdc","tertiary-container":"#9b7fed","on-primary":"#002a76","secondary":"#48ecf9","primary-fixed":"#dbe1ff","on-tertiary-fixed-variant":"#4f319c","surface-container":"#1b2029","secondary-fixed-dim":"#29dbe7","on-error":"#690005","on-secondary-fixed":"#002022","on-surface-variant":"#c3c6d6","surface-container-high":"#262a34","inverse-primary":"#1a55ce","on-secondary":"#00363a","on-tertiary-container":"#31057e","tertiary":"#cebdff","surface-variant":"#31353f","on-primary-container":"#002468","on-primary-fixed":"#00174a","inverse-surface":"#dfe2f0","surface-bright":"#353944","surface-container-low":"#171c25","surface-container-lowest":"#0a0e17","on-secondary-container":"#005459","surface":"#0f131d","outline":"#8d909f","background":"#0f131d","error-container":"#93000a","surface-container-highest":"#31353f","secondary-fixed":"#7cf4ff","surface-tint":"#b3c5ff","on-background":"#dfe2f0","on-secondary-fixed-variant":"#004f54","on-tertiary-fixed":"#21005e","tertiary-fixed-dim":"#cebdff","primary-fixed-dim":"#b3c5ff","error":"#ffb4ab","primary-container":"#5f8bff","outline-variant":"#434654","primary":"#b3c5ff","on-error-container":"#ffdad6","inverse-on-surface":"#2c303b","on-primary-fixed-variant":"#003ea6","on-surface":"#dfe2f0","tertiary-fixed":"#e8ddff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-md":"1rem",margin:"2rem","space-xl":"2.5rem","space-xs":"0.25rem","gutter-sm":"1rem","margin-mobile":"1rem",gutter:"1.5rem"},fontFamily:{"headline-lg":["Manrope"],"headline-xl-mobile":["Manrope"],"label-lg":["Hanken Grotesk"],"body-sm":["Hanken Grotesk"],"display-lg-mobile":["Manrope"],"label-sm":["Hanken Grotesk"],"body-md":["Hanken Grotesk"],"headline-md":["Manrope"],"headline-sm":["Manrope"],"data-mono":["Hanken Grotesk"],"display-lg":["Manrope"],"headline-xl":["Manrope"],"label-md":["Hanken Grotesk"],"body-lg":["Hanken Grotesk"],"body-xl":["Hanken Grotesk"]},fontSize:{"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"400"}],"display-lg-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"data-mono":["13px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"display-lg":["56px",{lineHeight:"64px",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"body-xl":["18px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container relative overflow-x-hidden min-h-screen"><div class="pointer-events-none fixed top-0 right-0 w-[550px] h-[550px] bg-secondary/5 rounded-full blur-[140px] z-0"></div><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest/90 backdrop-blur-2xl z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col h-full overflow-hidden"><div class="p-space-lg flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="NEXORA HEALTH Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XCiJYHZRTZrqEBRC9Qb7cCg-el1ykp7OvAhAL2zperwFR8O09KrH8tggqPzZyclHJIcqUnc3Qh4qipWmDo1yoidhESjC8mUZWf4QXsCM-ZpvEstkh9-Sk_L8eh4YoN_dm32taIpLezP0n2BYFB2CzXm5DGX7nQcGcJIVbPYPgEgN00We0ahW7w2r8JSi2H5JXqI4lFBeMPpovthwrTZKfuWG-sqGfMUL_IBdMeLGHDhQ"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-none">NEXORA</span><span class="font-label-sm text-label-sm text-secondary tracking-widest leading-none mt-1 uppercase">Health Telemetry</span></div></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low w-fit mt-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span><span class="font-data-mono text-label-sm text-secondary tracking-wider uppercase">SYSTEM OPERATIONAL</span></div><div class="mt-space-md p-1 bg-surface-container-low rounded-xl flex items-center justify-between gap-1"><button class="flex-1 py-1 px-space-xs text-center rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm shadow-[0_0_12px_rgba(72,236,249,0.3)] transition-all" type="button">Patient</button><button class="flex-1 py-1 px-space-xs text-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all" type="button">Doctor</button><button class="flex-1 py-1 px-space-xs text-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all" type="button">Admin</button></div></div><nav class="flex-1 px-space-md py-space-xs space-y-1 overflow-y-auto" data-active-classes="bg-surface-container-high text-secondary font-label-md rounded-xl"><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">home</span><span>Dashboard</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 transition-all group bg-surface-container-high text-secondary font-label-md rounded-xl" data-path="discover-doctors" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">stethoscope</span><span>Discover Doctors</span></div><span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-secondary">120+</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="appointments" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">calendar_today</span><span>Appointments</span></div><span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">1 Upcoming</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="video-consultations" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">videocam</span><span>Consultations</span></div><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="prescriptions" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">prescriptions</span><span>Prescriptions</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="medical-records" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">shield_with_heart</span><span>Health Records</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="notifications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">notifications</span><span>Alerts</span></div><span class="font-data-mono text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">3</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all group" data-path="settings" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary transition-colors">tune</span><span>Settings</span></div></a></nav><div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest"><button class="w-full py-2.5 px-space-md rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary hover:text-secondary-fixed font-label-md text-label-md flex items-center justify-center gap-space-sm shadow-[0_0_15px_rgba(72,236,249,0.15)] transition-all" type="button"><span class="material-symbols-outlined text-lg">emergency</span><span>24/7 Rapid Triage</span></button><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="relative"><img alt="Profile" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmJsDe4UugbbkqJR2jA7m0ssvoMWp9k12bBPq326UNQjE5HqR92tX974TkfB2sRGwC8-K6tuwAJs8huCuaBCAXYFzbgdRpQkjkkhUsaiIji4rw9jNTSkAzXnTPKBDX-T8tL47SglALrjOR25gaQG-zcNtjOEzytC8QzW0DL7EZXzu7-idaPCHNnjNZdUJ3Ob3JIVv3ANtrm6meftfdygkDo9uJzXZxe6BSnLr2Fr_Q"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary"></span></div><div class="flex flex-col"><div class="flex items-center gap-1"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Mercer</span><span class="material-symbols-outlined text-sm text-secondary">verified</span></div><span class="font-data-mono text-label-sm text-outline">NX-892401</span></div></div><button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-surface-container-high transition-colors" title="Sign Out" type="button"><span class="material-symbols-outlined text-lg">logout</span></button></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-gutter shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-space-md"><div class="flex flex-col"><span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">NEXORA HEALTH / TELEMEDICINE</span><span class="font-data-mono text-label-sm text-secondary">NODE: US-EAST • LATENCY 14MS</span></div></div><div class="flex-1 max-w-xl mx-space-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">search</span><input class="w-full pl-10 pr-20 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-secondary focus:bg-surface-container transition-all" placeholder="Search verified doctors, conditions, prescriptions, or clinical notes..." type="text"><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high font-data-mono text-label-sm text-outline pointer-events-none">⌘K</div></div></div><div class="flex items-center gap-space-sm"><button class="flex items-center gap-1.5 px-space-md py-1.5 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-sm text-label-sm transition-all shadow-[0_0_12px_rgba(255,180,171,0.2)]" type="button"><span class="material-symbols-outlined text-sm">bolt</span><span>SOS Quick Consult</span></button><button class="p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" title="Diagnostics" type="button"><span class="material-symbols-outlined text-lg">settings_input_component</span></button><button class="relative p-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" title="Notifications" type="button"><span class="material-symbols-outlined text-lg">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary animate-pulse"></span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-secondary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmJsDe4UugbbkqJR2jA7m0ssvoMWp9k12bBPq326UNQjE5HqR92tX974TkfB2sRGwC8-K6tuwAJs8huCuaBCAXYFzbgdRpQkjkkhUsaiIji4rw9jNTSkAzXnTPKBDX-T8tL47SglALrjOR25gaQG-zcNtjOEzytC8QzW0DL7EZXzu7-idaPCHNnjNZdUJ3Ob3JIVv3ANtrm6meftfdygkDo9uJzXZxe6BSnLr2Fr_Q"></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Subtle ambient photonic aura behind hero/directory header -->
+<div class="relative w-full px-gutter py-space-lg max-w-[1440px] mx-auto overflow-hidden">
+<!-- Top System Telemetry & Clinical Disclaimer Banner -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md p-space-sm rounded-xl bg-surface-container-low/80 backdrop-blur-md">
+<div class="flex items-center gap-space-sm">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-data-mono text-label-sm text-secondary tracking-wider uppercase">DIRECTORY INDEX // ACTIVE CLINICAL NODES ONLINE</span>
+<span class="hidden sm:inline-block font-data-mono text-label-sm text-outline">• REGISTRY SYNCHRONIZED</span>
+</div>
+<div class="flex items-center gap-space-xs px-2 py-0.5 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-xs text-outline">info</span>
+<span class="font-data-mono text-label-sm text-on-surface-variant">DEMONSTRATION REPOSITORY • ENCRYPTED TELEMETRY</span>
+</div>
+</div>
+<!-- Header Section -->
+<div class="flex flex-col gap-space-xs mb-space-lg">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-sm text-secondary uppercase tracking-widest">NEXORA CLINICAL NETWORK</span>
+<span class="text-outline text-xs">/</span>
+<span class="font-data-mono text-label-sm text-outline uppercase tracking-wider">SECURE DOCTOR DISCOVERY</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+        Discover Verified Specialists &amp; Telehealth Physicians
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+        Connect with board-certified clinicians available for instant high-definition video consultation or scheduled in-clinic visits across specialized care tracks.
+      </p>
+</div>
+<!-- Main Search & Filtering Master Panel -->
+<div class="flex flex-col gap-space-md p-space-md rounded-xl bg-surface-container/70 backdrop-blur-xl shadow-lg mb-space-lg">
+<!-- Omni Search Input Box -->
+<div class="relative flex items-center w-full">
+<div class="absolute left-4 flex items-center pointer-events-none text-secondary">
+<span class="material-symbols-outlined text-xl">manage_search</span>
+</div>
+<input class="w-full pl-12 pr-36 py-3.5 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:bg-surface-container-low transition-all shadow-inner" placeholder="Search by specialist name, symptom (e.g. chest tightness, migraine), or medical specialty..." type="text" value="Cardiology &amp; Preventive Care">
+<div class="absolute right-3 flex items-center gap-2">
+<button class="hidden sm:flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface font-data-mono text-label-sm transition-all" type="button">
+<span class="material-symbols-outlined text-sm">mic</span>
+<span>VOICE</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md shadow-[0_0_15px_rgba(72,236,249,0.35)] hover:shadow-[0_0_20px_rgba(72,236,249,0.5)] transition-all" type="button">
+            Search
+          </button>
+</div>
+</div>
+<!-- Quick Filter Toggles & Dropdowns Strip -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<!-- Specialty Dropdown (Active state indicator) -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-space-sm py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-secondary font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-sm">stethoscope</span>
+<span>Specialty: Cardiology (Selected)</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Availability Filter -->
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-high/60 hover:bg-surface-container-high text-secondary font-label-md text-label-md transition-all shadow-[0_0_10px_rgba(72,236,249,0.15)]" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Available Today</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+<span>Within 24 Hours</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+<span>Weekend Slots</span>
+</button>
+<!-- Consultation Modality -->
+<div class="h-5 w-[1px] bg-surface-variant mx-1 hidden md:block"></div>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-sm text-secondary">videocam</span>
+<span>HD Video Call</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-sm">apartment</span>
+<span>In-Person Visit</span>
+</button>
+<!-- Language Pill -->
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-sm">translate</span>
+<span>Languages (EN, ES, ZH)</span>
+</button>
+<!-- Fee Range Selector -->
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-sm">payments</span>
+<span>$50 - $250</span>
+</button>
+<!-- Min Rating Filter -->
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-sm text-amber-300">star</span>
+<span>4.8+</span>
+</button>
+</div>
+<!-- Applied Filters Feedback & Reset Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-data-mono text-label-sm text-outline">APPLIED FILTERS:</span>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">
+<span>Specialty: Cardiology</span>
+<button class="hover:text-on-surface transition-colors" title="Remove Cardiology Filter" type="button">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">
+<span>Availability: Today</span>
+<button class="hover:text-on-surface transition-colors" title="Remove Today Filter" type="button">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span>Rating: 4.8+</span>
+<button class="hover:text-on-surface transition-colors" title="Remove Rating Filter" type="button">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</div>
+<button class="text-secondary hover:text-secondary-fixed underline underline-offset-4 font-label-sm text-label-sm ml-2 transition-colors" type="button">
+            Reset All (3 Filters)
+          </button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-outline">Display Mode:</span>
+<div class="flex items-center p-1 bg-surface-container-lowest rounded-lg">
+<button class="p-1 rounded bg-surface-container text-secondary" title="Grid Layout" type="button">
+<span class="material-symbols-outlined text-base">grid_view</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-on-surface" title="List Layout" type="button">
+<span class="material-symbols-outlined text-base">view_list</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Layout Grid: Left Doctors List (8 Cols) vs Right Rapid Triage & Quick Navigation (4 Cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Directory Results & Physician Cards -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Results Subheader & Sorting Control -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Showing 48 Verified Specialists</span>
+<span class="font-data-mono text-label-sm text-secondary tracking-wider">• 14 On-Call Live</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline">Sort by:</span>
+<div class="relative">
+<button class="flex items-center gap-2 px-space-sm py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-all shadow-sm" type="button">
+<span>Recommended (Highest Patient Satisfaction)</span>
+<span class="material-symbols-outlined text-sm text-secondary">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PHYSICIAN CARD 1: Dr. Elena Rostova -->
+<article class="p-space-lg rounded-xl bg-surface-container/80 backdrop-blur-md hover:bg-surface-container transition-all duration-300 shadow-md group flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start gap-space-md">
+<!-- Doctor Portrait with Telemetry Aura -->
+<div class="relative shrink-0">
+<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-surface-container-lowest">
+<img alt="Dr. Elena Rostova" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5to2ozyUVzwuqhBuBmYwZ22jPt1UAKGrDidO-zthzuSZss0-QQFJW3cATkiwQAJ-sP3JmDNNX9_T-k26ErzXRicyqO_goBnUK_B5AY-38iZuTAj4cszxz_8S6tk74CC5CigxybXq5NmCuHwEkm3qc4LTMMtjPB-fcECQE3Hn3g5TkAEs-1LzzMwGMlc-Os8stu1cjHYLzugnz84xZo0gxD93eWaulb0Y15CQKkk5q">
+</div>
+<span class="absolute -bottom-2 -right-2 flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-lowest shadow-md">
+<span class="w-3.5 h-3.5 rounded-full bg-secondary animate-pulse"></span>
+</span>
+</div>
+<!-- Doctor Bio & Credentials Details -->
+<div class="flex-1 min-w-0 flex flex-col gap-1.5">
+<!-- Verification Shield Pill -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-data-mono text-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span>
+<span>VERIFIED FELLOW • ACC DIGITAL CARDIOLOGY</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">NPI-890214</span>
+</div>
+<!-- Name and Honors -->
+<div class="flex flex-wrap items-baseline gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">
+                  Dr. Elena Rostova, MD, PhD, FACC
+                </h2>
+</div>
+<!-- Specialization and Hospital Affiliation -->
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-secondary font-semibold">
+                  Chief Cardiologist &amp; Preventive Tele-cardiology
+                </span>
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm text-outline">local_hospital</span>
+                  Nexora Virtual Heart Center • 14 Yrs Clinical Exp.
+                </span>
+</div>
+<!-- Meta row: Rating, Consults, Languages -->
+<div class="flex flex-wrap items-center gap-y-2 gap-x-4 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-amber-300" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.98</span>
+<span class="text-outline">(342 verified consults)</span>
+</div>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">language</span>
+<span>English, French</span>
+</div>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-semibold">Next Available: Today, 10:30 AM EDT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Bottom Action & Pricing Row -->
+<div class="pt-space-sm flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest/60 -mx-space-lg -mb-space-lg p-space-md rounded-b-xl">
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">$120</span>
+<span class="font-data-mono text-label-sm text-outline">30-min Secured HD Video Session</span>
+</div>
+<div class="hidden sm:flex items-center gap-1 text-label-sm text-on-surface-variant px-2 py-1 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-sm text-secondary">shield</span>
+<span>HSA/FSA Eligible</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-initial px-space-md py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" type="button">
+                View Complete Profile &amp; Credentials
+              </button>
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-space-lg py-2.5 rounded-xl bg-secondary hover:bg-secondary-fixed text-on-secondary font-label-md text-label-md shadow-[0_0_15px_rgba(72,236,249,0.3)] hover:shadow-[0_0_25px_rgba(72,236,249,0.5)] transition-all" type="button">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span>Book Appointment</span>
+</button>
+</div>
+</div>
+</article>
+<!-- PHYSICIAN CARD 2: Dr. Marcus Chen -->
+<article class="p-space-lg rounded-xl bg-surface-container/80 backdrop-blur-md hover:bg-surface-container transition-all duration-300 shadow-md group flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start gap-space-md">
+<!-- Doctor Portrait -->
+<div class="relative shrink-0">
+<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-surface-container-lowest">
+<img alt="Dr. Marcus Chen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdVmNeBoiph0S2xyltRfAR56HKSDAd_zh4grmZO-yJiXRq4Yvw475yors73k_iTxZ6tYKhZMteZ4kPNPBCJWvvllCm7HR20V4uWO-flnQxmDFdQF60EWM2CN6AygsMPomgbW6TvVA4bRstv1FTj4XR-Uu-5lYz6mR8LqymkruoFAV7rkL92QT5093QJ-qcdnnoin7T2lXIZ6xPsjc7RTr1QzA14Uwzdm8RPYRtH0cX">
+</div>
+<span class="absolute -bottom-2 -right-2 flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-lowest shadow-md">
+<span class="w-3.5 h-3.5 rounded-full bg-secondary animate-pulse"></span>
+</span>
+</div>
+<!-- Doctor Bio & Credentials Details -->
+<div class="flex-1 min-w-0 flex flex-col gap-1.5">
+<!-- Verification Shield Pill -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-data-mono text-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span>
+<span>VERIFIED BOARD CERTIFIED • DIGITAL NEUROLOGY</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">NPI-719320</span>
+</div>
+<!-- Name and Honors -->
+<div class="flex flex-wrap items-baseline gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">
+                  Dr. Marcus Chen, MD
+                </h2>
+</div>
+<!-- Specialization and Affiliation -->
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-secondary font-semibold">
+                  Neurologist &amp; Sleep Medicine Director
+                </span>
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm text-outline">psychology</span>
+                  Digital Brain &amp; Neuro-Telemetry Institute • 11 Yrs Clinical Exp.
+                </span>
+</div>
+<!-- Meta row -->
+<div class="flex flex-wrap items-center gap-y-2 gap-x-4 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-amber-300" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.95</span>
+<span class="text-outline">(218 reviews)</span>
+</div>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">language</span>
+<span>English, Mandarin</span>
+</div>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Next Slot: Tomorrow, 09:00 AM EDT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Bottom Action & Pricing Row -->
+<div class="pt-space-sm flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest/60 -mx-space-lg -mb-space-lg p-space-md rounded-b-xl">
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">$140</span>
+<span class="font-data-mono text-label-sm text-outline">30-min Video / EEG Review Included</span>
+</div>
+<div class="hidden sm:flex items-center gap-1 text-label-sm text-on-surface-variant px-2 py-1 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-sm text-secondary">bolt</span>
+<span>Fast E-Script</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-initial px-space-md py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" type="button">
+                View Profile
+              </button>
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-space-lg py-2.5 rounded-xl bg-secondary hover:bg-secondary-fixed text-on-secondary font-label-md text-label-md shadow-[0_0_15px_rgba(72,236,249,0.3)] hover:shadow-[0_0_25px_rgba(72,236,249,0.5)] transition-all" type="button">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span>Book Appointment</span>
+</button>
+</div>
+</div>
+</article>
+<!-- PHYSICIAN CARD 3: Dr. Sophia Patel -->
+<article class="p-space-lg rounded-xl bg-surface-container/80 backdrop-blur-md hover:bg-surface-container transition-all duration-300 shadow-md group flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start gap-space-md">
+<!-- Doctor Portrait -->
+<div class="relative shrink-0">
+<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-surface-container-lowest">
+<img alt="Dr. Sophia Patel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeuZzzDNci5wmvZd16lH46-Rfub-K2VHjdJ68J_1Guc9dL5l1BZ89qkKE5XTaPSr4IzzMYlMCRoMu3rN-tkWoo0Ovl_8tkMJYyfBH2o_zJH3GEdx_FAtT8e-tuiVmHfO1l-SXlW2jgjXxqowXqws5AxwVB_MZ_4nFMHca9mdBRdPBhaowDYQxMDKmtiZo3nkFWb1b5uTzNdrTWEXCdp2wjPzC6fzAlKIkECeB0zOVq">
+</div>
+<span class="absolute -bottom-2 -right-2 flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-lowest shadow-md">
+<span class="w-3.5 h-3.5 rounded-full bg-secondary animate-pulse"></span>
+</span>
+</div>
+<!-- Doctor Bio & Credentials Details -->
+<div class="flex-1 min-w-0 flex flex-col gap-1.5">
+<!-- Verification Shield Pill -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-data-mono text-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span>
+<span>VERIFIED INTERNIST • TELEMEDICINE PIONEER</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">NPI-431802</span>
+</div>
+<!-- Name and Honors -->
+<div class="flex flex-wrap items-baseline gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">
+                  Dr. Sophia Patel, MD
+                </h2>
+</div>
+<!-- Specialization and Affiliation -->
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-secondary font-semibold">
+                  Internal Medicine &amp; Preventive Metabolic Health
+                </span>
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm text-outline">vital_signs</span>
+                  Nexora Integrative Tele-Clinic • 9 Yrs Clinical Exp.
+                </span>
+</div>
+<!-- Meta row -->
+<div class="flex flex-wrap items-center gap-y-2 gap-x-4 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-amber-300" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-semibold text-on-surface">4.92</span>
+<span class="text-outline">(410 reviews)</span>
+</div>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">language</span>
+<span>English, Hindi, Spanish</span>
+</div>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-semibold">Next Available: Today, 2:15 PM EDT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Bottom Action & Pricing Row -->
+<div class="pt-space-sm flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest/60 -mx-space-lg -mb-space-lg p-space-md rounded-b-xl">
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">$95</span>
+<span class="font-data-mono text-label-sm text-outline">25-min Video Consultation</span>
+</div>
+<div class="hidden sm:flex items-center gap-1 text-label-sm text-on-surface-variant px-2 py-1 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-sm text-secondary">check_circle</span>
+<span>Immediate Rx Refill</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-initial px-space-md py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all" type="button">
+                View Profile
+              </button>
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-space-lg py-2.5 rounded-xl bg-secondary hover:bg-secondary-fixed text-on-secondary font-label-md text-label-md shadow-[0_0_15px_rgba(72,236,249,0.3)] hover:shadow-[0_0_25px_rgba(72,236,249,0.5)] transition-all" type="button">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span>Book Appointment</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Dynamic Results Pagination -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-lg pb-space-xl">
+<button class="flex items-center gap-2 px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md transition-all disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span>Previous</span>
+</button>
+<div class="flex items-center gap-1.5 font-data-mono text-label-md">
+<button class="w-9 h-9 rounded-lg bg-secondary text-on-secondary font-bold flex items-center justify-center shadow-[0_0_10px_rgba(72,236,249,0.3)]" type="button">
+              1
+            </button>
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-all" type="button">
+              2
+            </button>
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-all" type="button">
+              3
+            </button>
+<span class="px-1 text-outline">...</span>
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-all" type="button">
+              12
+            </button>
+</div>
+<button class="flex items-center gap-2 px-space-md py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Instant Telehealth Triage & Specialty Quick-Browse -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg sticky top-20">
+<!-- Instant Telehealth Consult Pod with Radar Pulse -->
+<div class="relative overflow-hidden p-space-lg rounded-xl bg-surface-container/90 backdrop-blur-xl shadow-xl flex flex-col gap-space-md">
+<!-- Background Radar Wave Visual Animation Container -->
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-secondary/10 pointer-events-none flex items-center justify-center">
+<div class="w-32 h-32 rounded-full border border-secondary/20 animate-ping"></div>
+<div class="w-20 h-20 rounded-full border border-secondary/30"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-data-mono text-label-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span>RAPID TRIAGE NODE</span>
+</div>
+<span class="font-data-mono text-label-sm text-secondary">24/7 ACTIVE</span>
+</div>
+<div class="flex flex-col gap-1 z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+              Need an Immediate Consultation?
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Skip scheduling. Match instantly with our verified on-call emergency telemedicine physicians.
+            </p>
+</div>
+<!-- Real-Time Latency & Stat Pod -->
+<div class="grid grid-cols-2 gap-space-sm p-space-sm rounded-xl bg-surface-container-lowest/80 z-10">
+<div class="flex flex-col">
+<span class="font-data-mono text-label-sm text-outline uppercase">Average Wait Time</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-md text-headline-md text-secondary font-bold">4</span>
+<span class="font-label-md text-label-md text-secondary">mins</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-data-mono text-label-sm text-outline uppercase">Match Precision</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">99.4%</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs z-10">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-space-md rounded-xl bg-secondary hover:bg-secondary-fixed text-on-secondary font-label-lg text-label-lg shadow-[0_0_20px_rgba(72,236,249,0.4)] transition-all" type="button">
+<span class="material-symbols-outlined text-lg">bolt</span>
+<span>Launch Instant AI Doctor Match</span>
+</button>
+<span class="font-body-sm text-body-sm text-outline text-center mt-1">
+              Encrypted biometric diagnostic pre-assessment included
+            </span>
+</div>
+</div>
+<!-- Specialty Quick-Browse Navigation Card -->
+<div class="p-space-lg rounded-xl bg-surface-container/70 backdrop-blur-md flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+              Specialty Quick-Browse
+            </h3>
+<span class="font-data-mono text-label-sm text-outline">18 FIELDS</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<!-- Specialty Item: Cardiology (Active) -->
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high text-secondary hover:bg-surface-bright transition-all group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg text-secondary">cardiology</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-secondary">Cardiology</span>
+</div>
+<span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container-lowest text-secondary">
+                18 Available
+              </span>
+</a>
+<!-- Specialty Item: Neurology -->
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary">neurology</span>
+<span class="font-label-md text-label-md">Neurology &amp; Sleep</span>
+</div>
+<span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-outline">
+                12 Available
+              </span>
+</a>
+<!-- Specialty Item: Endocrinology -->
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary">metabolism</span>
+<span class="font-label-md text-label-md">Endocrinology &amp; Diabetes</span>
+</div>
+<span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-outline">
+                9 Available
+              </span>
+</a>
+<!-- Specialty Item: Dermatology -->
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary">dermatology</span>
+<span class="font-label-md text-label-md">Dermatology &amp; Telederm</span>
+</div>
+<span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-outline">
+                24 Available
+              </span>
+</a>
+<!-- Specialty Item: Mental Health -->
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg text-outline group-hover:text-secondary">psychiatry</span>
+<span class="font-label-md text-label-md">Mental &amp; Behavioral Health</span>
+</div>
+<span class="font-data-mono text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-outline">
+                31 Available
+              </span>
+</a>
+</div>
+<button class="w-full py-2 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-secondary font-label-sm text-label-sm text-center transition-all flex items-center justify-center gap-1" type="button">
+<span>Explore All 24 Medical Disciplines</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Telemetry Verification Trust Seal Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-xl text-secondary shrink-0">verified_user</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">100% Board-Certified &amp; DEA Licensed</span>
+<span class="font-body-sm text-body-sm text-outline">Every specialist undergoes real-time continuous credential re-verification through the Nexora Telemetry Trust Protocol.</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Interactive script for demo filter toggling & booking button ripple -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add subtle click feedback on filter buttons
+      const filterButtons = document.querySelectorAll('button');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          if (!this.disabled && !this.classList.contains('cursor-default')) {
+            this.classList.add('scale-[0.98]');
+            setTimeout(() => this.classList.remove('scale-[0.98]'), 150);
+          }
+        });
+      });
+    });
+  </script>
+</div></main></div></body></html>

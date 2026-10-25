@@ -1,0 +1,645 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-lowest": "#0a0e17", "tertiary": "#cebdff", "surface-container-highest": "#31353f", "on-primary-container": "#002468", "surface-container": "#1b2029", "on-tertiary-container": "#31057e", "surface-container-low": "#171c25", "outline": "#8d909f", "secondary-fixed-dim": "#29dbe7", "tertiary-container": "#9b7fed", "on-primary-fixed-variant": "#003ea6", "outline-variant": "#434654", "primary-fixed-dim": "#b3c5ff", "primary-fixed": "#dbe1ff", "on-primary": "#002a76", "tertiary-fixed-dim": "#cebdff", "surface-container-high": "#262a34", "inverse-primary": "#1a55ce", "on-secondary-fixed-variant": "#004f54", "on-primary-fixed": "#00174a", "secondary": "#48ecf9", "on-secondary": "#00363a", "inverse-surface": "#dfe2f0", "on-surface": "#dfe2f0", "on-tertiary-fixed": "#21005e", "on-secondary-container": "#005459", "on-surface-variant": "#c3c6d6", "background": "#0f131d", "tertiary-fixed": "#e8ddff", "surface-bright": "#353944", "on-secondary-fixed": "#002022", "on-tertiary-fixed-variant": "#4f319c", "inverse-on-surface": "#2c303b", "secondary-fixed": "#7cf4ff", "surface-tint": "#b3c5ff", "surface-dim": "#0f131d", "on-error-container": "#ffdad6", "secondary-container": "#00cfdc", "surface-variant": "#31353f", "error": "#ffb4ab", "on-tertiary": "#381385", "on-error": "#690005", "primary-container": "#5f8bff", "on-background": "#dfe2f0", "error-container": "#93000a", "primary": "#b3c5ff", "surface": "#0f131d" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-sm": "1rem", "margin": "2rem", "space-xs": "0.25rem", "space-md": "1rem", "gutter": "1.5rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "headline-sm": [ "Manrope" ], "headline-md": [ "Manrope" ], "body-xl": [ "Hanken Grotesk" ], "data-mono": [ "Hanken Grotesk" ], "body-sm": [ "Hanken Grotesk" ], "display-lg": [ "Manrope" ], "label-sm": [ "Hanken Grotesk" ], "label-lg": [ "Hanken Grotesk" ], "body-lg": [ "Hanken Grotesk" ], "label-md": [ "Hanken Grotesk" ], "headline-xl": [ "Manrope" ], "body-md": [ "Hanken Grotesk" ], "headline-xl-mobile": [ "Manrope" ], "headline-lg": [ "Manrope" ], "display-lg-mobile": [ "Manrope" ] }, "fontSize": { "headline-sm": [ "20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-xl": [ "18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" } ], "data-mono": [ "13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" } ], "body-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "display-lg": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "headline-xl": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen selection:bg-secondary-container selection:text-on-secondary"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col"><div class="px-space-md mb-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_12px_#48ecf9]"></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">Nexora</span><span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-0.5">Health Systems</span></div></div><div class="px-space-xs py-0.5 bg-surface-container-high rounded text-center"><span class="font-data-mono text-[10px] text-secondary tracking-widest">SEC-SYNC</span></div></div><div class="px-space-md mb-space-md"><div class="bg-surface-container-low px-space-sm py-space-xs rounded flex items-center justify-between"><span class="font-data-mono text-[11px] text-on-surface-variant uppercase tracking-wider">Node // Prov-Net</span><div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span><span class="font-data-mono text-[11px] text-secondary-fixed">LIVE</span></div></div></div><nav class="flex flex-col gap-1 px-space-sm" data-active-classes="bg-surface-container-high text-secondary border-l-2 border-secondary font-headline-sm"><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="admin-overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Admin Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="clinician-credentialing" href="#"><span class="material-symbols-outlined text-[20px]">verified</span><span>Clinician Credentialing</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="provider-roster" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Provider Roster</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="compliance-and-epcs-audit" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span>Compliance &amp; EPCS Audit</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="platform-telemetry" href="#"><span class="material-symbols-outlined text-[20px]">vital_signs</span><span>Platform Telemetry</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="access-control" href="#"><span class="material-symbols-outlined text-[20px]">vpn_key</span><span>Access Control</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="system-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>System Settings</span></a></nav></div><div class="px-space-md pt-space-md flex flex-col gap-space-xs"><div class="bg-surface-container-low p-space-sm rounded flex flex-col gap-1"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Root Key Rotation</span><span class="font-data-mono text-data-mono text-secondary font-semibold">18h REM</span></div><div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden"><div class="bg-secondary h-full w-3/4"></div></div><div class="flex items-center justify-between pt-1"><span class="font-label-sm text-[10px] text-outline tracking-wider uppercase">Auth Standard</span><span class="font-data-mono text-[10px] text-on-surface tracking-widest">FIPS 140-3</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 px-space-lg flex items-center justify-between gap-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#48ecf9]"></span><span class="font-data-mono text-data-mono text-on-surface tracking-wider uppercase">Governance // US-East Cluster // Compliance Active</span></div><div class="hidden xl:flex items-center gap-space-sm pl-space-sm"><div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md"><span class="text-outline">Telemetry:</span><span class="text-secondary font-data-mono">99.98% OPT</span></div><span class="text-outline-variant">•</span><div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md"><span class="text-outline">Ledger:</span><span class="text-secondary font-data-mono">FIPS 140-3</span></div></div></div><div class="flex items-center gap-space-md flex-1 max-w-xl justify-end"><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full bg-surface-container-low pl-9 pr-space-md py-1.5 rounded font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Search Doctor Name, NPI, or Institution ID..." type="text"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg text-on-surface leading-tight">Dr. Elena Vance, MD</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Chief Medical Officer / Compliance</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Navigation Highlight Injection -->
+<script>
+    (function () {
+      const targetNav = document.querySelector('a[data-path="access-control"]');
+      if (targetNav) {
+        document.querySelectorAll('nav a').forEach(el => {
+          el.className = 'flex items-center gap-space-sm px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md';
+        });
+        targetNav.className = 'flex items-center gap-space-sm px-space-sm py-2.5 rounded bg-surface-container-high text-secondary border-l-2 border-secondary font-headline-sm text-body-md';
+      }
+    })();
+  </script>
+<!-- Main Administrative Container -->
+<div class="px-space-lg py-space-md space-y-space-md max-w-[1520px] mx-auto w-full">
+<!-- 1. Breadcrumbs & Security Control Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-lg shadow-sm">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-outline font-data-mono text-body-sm tracking-wider uppercase">
+<span>Nexora Enterprise</span>
+<span class="text-outline-variant">/</span>
+<span>Governance &amp; Security</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary font-semibold">Access Control &amp; IAM (RBAC/ABAC)</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<!-- Active Model Badge -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-high rounded text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#48ecf9] animate-pulse"></span>
+<span class="font-data-mono text-label-sm text-secondary uppercase tracking-wider">RBAC + ABAC Hybrid Model</span>
+</div>
+<!-- Security Badges -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-high rounded text-on-surface-variant font-data-mono text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
+<span>Zero Trust / Zero Knowledge (ZTZK)</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-high rounded text-on-surface-variant font-data-mono text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">lock</span>
+<span>SAML 2.0 / Okta Federated</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-high rounded text-on-surface-variant font-data-mono text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-outline">timer</span>
+<span>Idle Timeout: 15m</span>
+</div>
+</div>
+</div>
+<!-- Command Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-2 px-3.5 py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded font-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">download</span>
+<span>Export Matrix</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded font-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">terminal</span>
+<span>Simulate Policy Engine</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary text-on-secondary rounded font-label-md font-semibold hover:bg-secondary-fixed transition-all shadow-[0_0_16px_rgba(72,236,249,0.35)] active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">add_moderator</span>
+<span>+ Create Custom Role</span>
+</button>
+</div>
+</div>
+<!-- 2. IAM & Governance KPI Deck -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-outline uppercase tracking-wider">Active Roles Defined</span>
+<span class="font-headline-lg text-on-surface mt-1">14 Roles</span>
+</div>
+<div class="p-2 bg-surface-container-high rounded text-primary">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</div>
+</div>
+<div class="pt-3 flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>6 Built-in • 8 Custom</span>
+<span class="text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 0 Creep
+          </span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-outline uppercase tracking-wider">Assigned Identities</span>
+<span class="font-headline-lg text-on-surface mt-1">1,512 Active</span>
+</div>
+<div class="p-2 bg-surface-container-high rounded text-secondary">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+</div>
+<div class="pt-3 flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>1,428 Clinicians • 84 Admins</span>
+<span class="text-secondary">100% FIDO2 MFA</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-tertiary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-outline uppercase tracking-wider">Real-Time Evaluations</span>
+<span class="font-headline-lg text-on-surface mt-1">142.8k <span class="font-body-md text-on-surface-variant">/ hr</span></span>
+</div>
+<div class="p-2 bg-surface-container-high rounded text-tertiary">
+<span class="material-symbols-outlined text-[20px]">network_check</span>
+</div>
+</div>
+<div class="pt-3 flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>Avg Engine Latency</span>
+<span class="text-secondary font-semibold">1.8 ms (P99: 3.2ms)</span>
+</div>
+</div>
+<!-- KPI 4 (Break-Glass Alert) -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-error/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-error uppercase tracking-wider flex items-center gap-1.5 font-semibold">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+              Break-Glass Active
+            </span>
+<span class="font-headline-lg text-on-surface mt-1">1 Elevation</span>
+</div>
+<div class="p-2 bg-error-container text-on-error-container rounded">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div class="pt-3 flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span class="truncate max-w-[130px]">Dr. Aris Thorne (ER)</span>
+<span class="text-error font-semibold">Expires: 41:22</span>
+</div>
+</div>
+</div>
+<!-- 3. Main Workspace: Role Hierarchy & Granular Matrix Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- LEFT COLUMN: Role Hierarchy & Selection (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Role Navigation Card -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2">
+<div class="flex flex-col">
+<span class="font-headline-sm text-on-surface">Role Architectures</span>
+<span class="font-label-sm text-outline">Clinical &amp; System Archetypes</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-outline text-data-mono font-medium">14 Total</span>
+</div>
+<!-- Quick Search Filter -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[16px]">filter_list</span>
+<input class="w-full bg-surface-container pl-8 pr-3 py-1.5 rounded text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Filter scopes or permissions..." type="text">
+</div>
+<!-- Role Item Stack -->
+<div class="flex flex-col gap-1.5 pt-1">
+<!-- Role 1 -->
+<div class="p-space-sm rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col gap-1 group">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-on-surface group-hover:text-primary transition-colors">Chief Medical Officer (CMO)</span>
+<span class="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary">CORE_CLINICAL</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>MEC Level • 4 Clinicians</span>
+<span class="text-outline">Scope: Global</span>
+</div>
+</div>
+<!-- Role 2 (ACTIVE SELECTED) -->
+<div class="p-space-sm rounded bg-surface-container-high shadow-sm cursor-pointer transition-all flex flex-col gap-1.5 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary shadow-[0_0_10px_#48ecf9]"></div>
+<div class="flex items-center justify-between pl-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span class="font-label-lg text-secondary font-semibold">Attending Physician / DEA EPCS</span>
+</div>
+<span class="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-secondary-container/20 text-secondary">ACTIVE_INSPECT</span>
+</div>
+<p class="text-body-sm text-on-surface-variant pl-1 leading-snug">
+                Full prescription switchboard, controlled DEA Schedule II-V, and real-time telemetry streaming telemetry.
+              </p>
+<div class="flex items-center justify-between text-body-sm text-on-surface pl-1 pt-1 font-data-mono">
+<span class="text-outline">Assigned: 842 Clinicians</span>
+<span class="text-secondary font-semibold">Enforced ABAC: 4 Rules</span>
+</div>
+</div>
+<!-- Role 3 -->
+<div class="p-space-sm rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col gap-1 group">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-on-surface group-hover:text-primary transition-colors">Tele-Triage Mid-Level / NP</span>
+<span class="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-highest text-outline">MID_LEVEL</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>Non-Controlled Rx • 349 Clinicians</span>
+<span class="text-outline">Scope: Synchronous</span>
+</div>
+</div>
+<!-- Role 4 -->
+<div class="p-space-sm rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col gap-1 group">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-on-surface group-hover:text-primary transition-colors">Administrative Auditor</span>
+<span class="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-highest text-outline">GOVERNANCE</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>Blinded PHI • 18 Users</span>
+<span class="text-outline">Scope: Read-Only Ephemeral</span>
+</div>
+</div>
+<!-- Role 5 -->
+<div class="p-space-sm rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col gap-1 group">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-on-surface group-hover:text-primary transition-colors">SecOps &amp; Cryptographic IAM</span>
+<span class="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-highest text-outline">INFRA</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>Root Vault &amp; HSM • 6 Engineers</span>
+<span class="text-outline">Scope: Airgap Operations</span>
+</div>
+</div>
+<!-- Role 6 -->
+<div class="p-space-sm rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col gap-1 group">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-on-surface group-hover:text-primary transition-colors">Emergency Trauma Clinician</span>
+<span class="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-highest text-error">BREAK_GLASS</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant font-data-mono">
+<span>Trauma Center • 293 Clinicians</span>
+<span class="text-error">Override Armable</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Role Metadata & Inheritance Card -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-on-surface">Inheritance Vector</span>
+<span class="font-data-mono text-label-sm text-secondary">FIPS 140-3 L3</span>
+</div>
+<div class="space-y-2 font-data-mono text-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<span class="text-outline">Root Hierarchy:</span>
+<span class="text-on-surface font-semibold">Clinical_Core_v4.2</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<span class="text-outline">Max Ephemeral Token:</span>
+<span class="text-on-surface">3,600s (1 Hour)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<span class="text-outline">Credential Verifier:</span>
+<span class="text-secondary">NPDB + State Board API</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<span class="text-outline">EPCS Approval Status:</span>
+<span class="text-secondary font-semibold">DEA Stage-3 Enforced</span>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md rounded transition-colors text-center">
+              Re-index Inheritance Tree
+            </button>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Granular Permission Grid & Delineation Matrix (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Selected Role Banner Bar -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-on-surface">Attending Physician / DEA EPCS</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary text-data-mono text-[11px]">POLICY ID: POL-CLIN-082</span>
+</div>
+<span class="font-body-sm text-outline">Authorizations active across US-East, US-West &amp; Level-1 Trauma Telemedicine Nodes.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md rounded transition-colors">Clone Role</button>
+<button class="px-3 py-1.5 bg-secondary text-on-secondary font-label-md font-semibold rounded hover:bg-secondary-fixed transition-colors">Commit Diff</button>
+</div>
+</div>
+<!-- Matrix Module 1: Clinical Data & EHR Access -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">monitor_heart</span>
+<span class="font-headline-sm text-on-surface">Clinical Data &amp; Telemetry Permissions</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">3 Rules Active</span>
+</div>
+<!-- Perm Row 1 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">Real-Time Biometric Telemetry (100 Hz Raw Stream)</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-secondary font-data-mono text-[10px]">ECG / SpO2 / ARTERIAL</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Stream raw millivolt waveform data directly to diagnostic rendering engine canvas.</span>
+<span class="font-data-mono text-[11px] text-tertiary pt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">tune</span> Condition: Requires Active Telemedicine Encounter with Verified Patient Session.
+              </span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-secondary font-semibold">ALLOWED</span>
+<div class="w-10 h-5 bg-secondary rounded-full flex items-center justify-end px-0.5 cursor-pointer shadow-[0_0_8px_rgba(72,236,249,0.3)]">
+<div class="w-4 h-4 bg-on-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Perm Row 2 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">Longitudinal PHI &amp; Diagnostic Lab Histories</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-primary font-data-mono text-[10px]">ZTK DECRYPT</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Access complete patient history across connected Epic/Cerner nodes using zero-knowledge client decryption.</span>
+<span class="font-data-mono text-[11px] text-outline pt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">key</span> Ephemeral session passkey rotated per encounter.
+              </span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-secondary font-semibold">ALLOWED</span>
+<div class="w-10 h-5 bg-secondary rounded-full flex items-center justify-end px-0.5 cursor-pointer shadow-[0_0_8px_rgba(72,236,249,0.3)]">
+<div class="w-4 h-4 bg-on-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Perm Row 3 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">Psychotherapy &amp; Substance Use Notes (42 CFR Part 2)</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-tertiary font-data-mono text-[10px]">RESTRICTED</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Sensitive behavioral health records requiring explicit secondary patient consent or judicial bypass.</span>
+<span class="font-data-mono text-[11px] text-tertiary pt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">gavel</span> Requires dual-sign off by CMO or patient specific consent grant.
+              </span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-tertiary font-semibold">DUAL-SIGN REQUIRED</span>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full flex items-center justify-center cursor-pointer">
+<div class="w-4 h-4 bg-tertiary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Matrix Module 2: Prescription & EPCS Authority (DEA Compliance) -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">prescriptions</span>
+<span class="font-headline-sm text-on-surface">EPCS &amp; DEA Authority (21 CFR Part 1311)</span>
+</div>
+<span class="font-data-mono text-label-sm text-secondary">DEA Stage-3 Certified</span>
+</div>
+<!-- EPCS Row 1 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">DEA Schedule II-V Controlled Substance e-Prescribing</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-container/20 text-secondary font-data-mono text-[10px]">FIPS 140-2 LEVEL 3</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Issue electronic prescriptions for Oxycodone, Hydrocodone, Adderall, and other Schedule II medications.</span>
+<span class="font-data-mono text-[11px] text-secondary pt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">fingerprint</span> Dual-Factor Challenge required per transaction (YubiKey Bio or WebAuthn Passkey).
+              </span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-secondary font-semibold">ALLOWED</span>
+<div class="w-10 h-5 bg-secondary rounded-full flex items-center justify-end px-0.5 cursor-pointer shadow-[0_0_8px_rgba(72,236,249,0.3)]">
+<div class="w-4 h-4 bg-on-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- EPCS Row 2 -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">Non-Controlled Maintenance Medications &amp; Refills</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Direct routing to commercial pharmacy network (Surescripts / CoverMyMeds integrated switchboard).</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-secondary font-semibold">ALLOWED</span>
+<div class="w-10 h-5 bg-secondary rounded-full flex items-center justify-end px-0.5 cursor-pointer shadow-[0_0_8px_rgba(72,236,249,0.3)]">
+<div class="w-4 h-4 bg-on-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Matrix Module 3: System Security & Governance Operations -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[20px]">security</span>
+<span class="font-headline-sm text-on-surface">Administrative &amp; Key Governance Operations</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">Privileged Scope</span>
+</div>
+<!-- Row 1: Key Rotation -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2 opacity-75">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">Cryptographic Root Key Rotation &amp; HSM Vault Master</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-error font-data-mono text-[10px]">SECOPS ONLY</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Revoke or re-seed master FIPS 140-3 zero-knowledge HSM key pairs.</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-error font-semibold">DENIED</span>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full flex items-center px-0.5 cursor-not-allowed">
+<div class="w-4 h-4 bg-outline rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Row 2: Break-Glass Override -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-sm bg-surface-container rounded gap-2">
+<div class="flex flex-col max-w-xl">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface">Break-Glass Emergency Decryption Override</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-error font-data-mono text-[10px]">LEVEL-1 ONLY</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Bypass consent barrier during cardiac arrest, trauma surge, or unconscious patient intake.</span>
+<span class="font-data-mono text-[11px] text-tertiary pt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">alarm</span> Immediately generates cryptographic event on immutable audit ledger.
+              </span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-data-mono text-label-sm text-tertiary font-semibold">ARMED / CONDITIONAL</span>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full flex items-center justify-center cursor-pointer">
+<div class="w-4 h-4 bg-tertiary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Attribute-Based Access Control (ABAC) Context Rules Engine -->
+<div class="bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">policy</span>
+<span class="font-headline-sm text-on-surface">ABAC Dynamic Context Rules Engine</span>
+</div>
+<span class="font-body-sm text-outline">Environmental context predicates evaluated in real-time before authorizing cryptographic session decryptions.</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-label-sm text-secondary bg-surface-container-high px-2 py-1 rounded">ALL 4 PREDICATES REQUIRED</span>
+<button class="px-3 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md rounded transition-colors">+ Add Rule</button>
+</div>
+</div>
+<!-- ABAC 4 Predicates Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-sm">
+<!-- Predicate 1 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-outline uppercase tracking-wider">Predicate 01</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<span class="font-label-lg text-on-surface">Geofence Boundary</span>
+<p class="text-body-sm text-on-surface-variant">Clinician client IP must resolve from certified US Health System Network CIDR blocks or compliant enterprise WireGuard VPN.</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-data-mono text-[11px] text-secondary">
+<span>GEO: US-DOMESTIC</span>
+<span class="font-semibold">ENFORCED</span>
+</div>
+</div>
+<!-- Predicate 2 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-outline uppercase tracking-wider">Predicate 02</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<span class="font-label-lg text-on-surface">Hardware Device Attestation</span>
+<p class="text-body-sm text-on-surface-variant">Hardware keystore validation with Apple Secure Enclave or FIPS 140-3 YubiKey present. Zero jailbroken/rooted devices allowed.</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-data-mono text-[11px] text-secondary">
+<span>MDM: JAMF / INTUNE</span>
+<span class="font-semibold">ENFORCED</span>
+</div>
+</div>
+<!-- Predicate 3 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-outline uppercase tracking-wider">Predicate 03</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<span class="font-label-lg text-on-surface">Shift Schedule Matching</span>
+<p class="text-body-sm text-on-surface-variant">Full prescribe/chart authority unlocked during active scheduled shifts and on-call windows; automatically demoted to Read-Only off shift.</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-data-mono text-[11px] text-secondary">
+<span>AMION / QGENDA SYNC</span>
+<span class="font-semibold">ENFORCED</span>
+</div>
+</div>
+<!-- Predicate 4 -->
+<div class="p-space-sm bg-surface-container rounded flex flex-col justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-outline uppercase tracking-wider">Predicate 04</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<span class="font-label-lg text-on-surface">Concurrency Throttle</span>
+<p class="text-body-sm text-on-surface-variant">Maximum of two simultaneous authenticated workstations per clinician NPI. Third session requires automated challenge or terminates oldest.</p>
+</div>
+<div class="pt-2 flex items-center justify-between font-data-mono text-[11px] text-secondary">
+<span>MAX SESSIONS: 2</span>
+<span class="font-semibold">ENFORCED</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Active Elevated Privileges Ledger & Break-Glass Emergency Monitor -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- Elevated Sessions Monitor (7 cols) -->
+<div class="xl:col-span-7 bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">e911_emergency</span>
+<span class="font-headline-sm text-on-surface">Active Break-Glass &amp; Elevated Sessions</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-data-mono text-[11px] font-semibold">1 ACTIVE INCIDENT</span>
+</div>
+<!-- Active Break Glass Card -->
+<div class="p-space-sm bg-surface-container rounded space-y-3 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error shadow-[0_0_12px_#ffb4ab]"></div>
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pl-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-label-lg text-on-surface shrink-0">
+                AT
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-on-surface font-semibold">Dr. Aris Thorne, MD</span>
+<span class="font-data-mono text-[11px] text-outline">NPI: 1982740114</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Mass General Tele-ICU Pod 04 • Break-Glass Emergency Bypass</span>
+</div>
+</div>
+<!-- Countdown Timer -->
+<div class="flex items-center gap-1.5 bg-error-container/30 px-3 py-1.5 rounded self-start shrink-0">
+<span class="material-symbols-outlined text-error text-[16px] animate-pulse">timer</span>
+<span class="font-data-mono text-label-md text-error font-semibold">AUTO-EXPIRES: 41m 22s</span>
+</div>
+</div>
+<!-- Reason & Approval Metadata -->
+<div class="bg-surface-container-low p-2.5 rounded ml-2 space-y-1.5 font-data-mono text-body-sm">
+<div class="flex items-center justify-between text-on-surface">
+<span class="text-outline">Emergency Justification:</span>
+<span class="text-error font-semibold">Acute Ventricular Tachycardia (Crash Cart Activated)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="text-outline">Patient MRN Record:</span>
+<span class="text-secondary font-mono">#NX-491029 (John Doe / Trauma Level 1)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span class="text-outline">Authorized Sign-off:</span>
+<span class="text-on-surface">CMO Dr. Elena Vance (Cryptographic Signature Confirmed)</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pl-2 pt-1">
+<span class="font-data-mono text-[11px] text-outline">Incident Hash: 0x8f2d...4c19</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md rounded transition-colors">
+                View Live Telemetry
+              </button>
+<button class="px-3 py-1 bg-error hover:bg-error/90 text-on-error font-label-md font-semibold rounded transition-colors shadow-sm">
+                Revoke Elevation (Killswitch)
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Access Policy Modifications Log (5 cols) -->
+<div class="xl:col-span-5 bg-surface-container-low rounded-lg p-space-md shadow-sm space-y-space-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">history_edu</span>
+<span class="font-headline-sm text-on-surface">Recent Policy Audit Log</span>
+</div>
+<span class="font-data-mono text-label-sm text-outline">Immutable Audit</span>
+</div>
+<!-- Audit Timeline -->
+<div class="space-y-2.5 pt-2">
+<!-- Audit Item 1 -->
+<div class="p-2.5 bg-surface-container rounded flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">EPCS Token Vector Upgraded</span>
+<span class="font-data-mono text-[10px] text-outline">12m ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Mandated FIPS 140-3 L3 hardware keys for Schedule II direct e-prescribing authoring.</p>
+<div class="flex items-center justify-between text-[10px] font-data-mono text-outline pt-0.5">
+<span>By: SecOps Officer S. Chen</span>
+<span class="text-secondary">SHA: 9c14...01d8</span>
+</div>
+</div>
+<!-- Audit Item 2 -->
+<div class="p-2.5 bg-surface-container rounded flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">Added Pediatric Tele-Triage Scope</span>
+<span class="font-data-mono text-[10px] text-outline">2h 18m ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Configured ephemeral video consult access for 42 incoming pediatric specialists.</p>
+<div class="flex items-center justify-between text-[10px] font-data-mono text-outline pt-0.5">
+<span>By: Dr. Elena Vance (CMO)</span>
+<span class="text-secondary">SHA: 3b71...e45a</span>
+</div>
+</div>
+<!-- Audit Item 3 -->
+<div class="p-2.5 bg-surface-container rounded flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">Revoked Stale Workstation Sessions</span>
+<span class="font-data-mono text-[10px] text-outline">5h 40m ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Automated daily governance sweep terminated 14 dormant clinical telemetry connections.</p>
+<div class="flex items-center justify-between text-[10px] font-data-mono text-outline pt-0.5">
+<span>By: PolicyEngine_Daemon</span>
+<span class="text-secondary">SHA: e801...aa32</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md rounded transition-colors text-center">
+            Open Full Cryptographic Audit Ledger
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div><div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md overflow-y-auto" id="policy-conflict-modal"><div class="relative w-full max-w-6xl my-8 bg-surface-container-lowest border border-outline-variant/50 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden"><div class="flex flex-col md:flex-row md:items-center justify-between px-6 py-4 bg-surface-container-low border-b border-outline-variant/30 gap-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-secondary-container/20 border border-secondary/30 flex items-center justify-center text-secondary"><span class="material-symbols-outlined text-[24px]">policy</span></div><div class="flex flex-col"><div class="flex items-center gap-2.5 flex-wrap"><h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Policy Evaluation &amp; Conflict Simulation Engine (v4.2)</h2><span class="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-secondary border border-secondary/40 font-data-mono text-[11px] tracking-wider font-semibold animate-pulse">SIMULATION ACTIVE // DRY-RUN</span></div><p class="font-body-sm text-on-surface-variant text-[13px]">Simulated dry-run test for Clinician Role: <span class="text-primary font-medium">Attending Physician / DEA EPCS</span> vs. <span class="text-secondary font-medium">ABAC Dynamic Context Rules</span></p></div></div><div class="flex items-center gap-2 self-end md:self-auto"><button class="p-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-outline hover:text-on-surface transition-colors cursor-pointer flex items-center justify-center" onclick="document.getElementById('policy-conflict-modal').remove()"><span class="material-symbols-outlined text-[20px]">close</span></button></div></div><div class="p-6 space-y-5 overflow-y-auto max-h-[calc(90vh-140px)]"><div class="p-4 rounded-lg bg-error-container/20 border border-error/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative overflow-hidden"><div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error shadow-[0_0_12px_#ffb4ab]"></div><div class="flex items-start gap-3 pl-2"><div class="p-2 rounded bg-error-container text-on-error-container mt-0.5 shrink-0"><span class="material-symbols-outlined text-[22px]">warning</span></div><div class="flex flex-col"><div class="flex items-center gap-2 flex-wrap"><span class="font-label-lg text-error font-semibold">CONFLICT DETECTED: DEA EPCS Schedule II-V Authorization vs. ABAC Predicate 01 (Geofence) &amp; Predicate 03 (Shift Inactive)</span></div><p class="font-body-sm text-on-surface-variant text-[13px] mt-0.5">Prescription Switchboard Blocked (Evaluation Result: <span class="font-data-mono text-error font-medium">403_ABAC_RULE_DISCREPANCY</span>) • 1 Hard Denial, 1 Soft Conditional Override required.</p></div></div><div class="flex items-center gap-2 self-end md:self-center shrink-0 pl-2"><span class="px-2.5 py-1 rounded bg-error/20 border border-error/40 text-error font-data-mono text-[11px] font-semibold tracking-wider uppercase">DECISION: BLOCKED</span></div></div><div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/30 space-y-3"><div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2 border-b border-outline-variant/20"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">person_search</span><span class="font-label-md text-on-surface uppercase tracking-wider font-semibold">Simulated Context &amp; Persona Parameters</span></div><div class="font-data-mono text-[12px] text-on-surface-variant"><span class="text-outline">Target Identity:</span> <span class="text-on-surface font-semibold">Dr. Marcus Chen, MD</span> (NPI: <span class="text-secondary">1849204912</span>) • <span class="text-primary">Attending Physician / DEA EPCS</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 font-data-mono text-[12px]"><div class="p-2.5 rounded bg-surface-container border border-outline-variant/20 flex flex-col gap-1"><span class="text-outline uppercase text-[10px]">IP Origin &amp; Geolocation</span><span class="text-error font-semibold">198.51.100.42</span><span class="text-on-surface-variant text-[11px]">Public Hotel Wi-Fi, Toronto Canada (Outside US Border)</span></div><div class="p-2.5 rounded bg-surface-container border border-outline-variant/20 flex flex-col gap-1"><span class="text-outline uppercase text-[10px]">Hardware Device Profile</span><span class="text-secondary font-semibold">MacBook Pro (M3 Max)</span><span class="text-on-surface-variant text-[11px]">Apple Secure Enclave L3 Verified</span></div><div class="p-2.5 rounded bg-surface-container border border-outline-variant/20 flex flex-col gap-1"><span class="text-outline uppercase text-[10px]">Clinician Shift Schedule</span><span class="text-tertiary font-semibold">OFF-SHIFT (Amion Sync)</span><span class="text-on-surface-variant text-[11px]">Next duty cycle in 4h 15m</span></div><div class="p-2.5 rounded bg-surface-container border border-outline-variant/20 flex flex-col gap-1"><span class="text-outline uppercase text-[10px]">Attempted Operation</span><span class="text-secondary font-semibold">EPCS Signing (Schedule II)</span><span class="text-on-surface-variant text-[11px]">Oxycodone 10mg (#NX-491029)</span></div></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-5"><div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col justify-between space-y-3"><div class="space-y-3"><div class="flex items-center justify-between pb-2 border-b border-outline-variant/20"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">admin_panel_settings</span><span class="font-label-lg text-on-surface font-semibold">RBAC Declared Grants</span></div><span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary text-data-mono text-[11px] font-semibold">Base Role: Attending Physician</span></div><div class="space-y-2"><div class="p-3 rounded bg-surface-container border border-outline-variant/20 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span><span class="font-label-md text-on-surface">DEA Schedule II-V Prescribing</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">21 CFR Part 1311 compliant, FIPS Level 3 cryptographic token linked.</p></div><span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono text-[10px] font-semibold uppercase shrink-0">ALLOW</span></div><div class="p-3 rounded bg-surface-container border border-outline-variant/20 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span><span class="font-label-md text-on-surface">Longitudinal PHI Decryption</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">ZTK client-side keys valid for connected Epic &amp; Cerner nodes.</p></div><span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono text-[10px] font-semibold uppercase shrink-0">ALLOW</span></div><div class="p-3 rounded bg-surface-container border border-outline-variant/20 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span><span class="font-label-md text-on-surface">Real-time Waveform Biometric Streaming</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">100 Hz raw millivolt telemetry streaming direct to canvas.</p></div><span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono text-[10px] font-semibold uppercase shrink-0">ALLOW</span></div></div></div><div class="pt-2 flex items-center justify-between border-t border-outline-variant/20 text-data-mono text-[12px]"><span class="text-outline">RBAC Static Outcome:</span><div class="flex items-center gap-1.5 text-secondary font-semibold"><span class="material-symbols-outlined text-[16px]">check_circle</span><span>GRANTED (3 / 3 Grants Active)</span></div></div></div><div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col justify-between space-y-3"><div class="space-y-3"><div class="flex items-center justify-between pb-2 border-b border-outline-variant/20"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">tune</span><span class="font-label-lg text-on-surface font-semibold">ABAC Contextual Predicate Evaluation</span></div><span class="px-2 py-0.5 rounded bg-surface-container-high text-outline text-data-mono text-[11px] font-semibold">Dynamic Engine (4 Predicates)</span></div><div class="space-y-2"><div class="p-3 rounded bg-error-container/20 border border-error/40 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-error text-[16px]">cancel</span><span class="font-label-md text-error font-semibold">Predicate 01: Geofence Boundary</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">Non-US IP detected (Toronto, Canada). Violates DEA Title 21 CFR §1311.100 domestic boundary mandate.</p></div><span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-data-mono text-[10px] font-semibold shrink-0 uppercase">HARD BLOCK</span></div><div class="p-3 rounded bg-surface-container border border-outline-variant/20 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span><span class="font-label-md text-on-surface">Predicate 02: Hardware Device Attestation</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">Apple Secure Enclave hardware key paired and intact (No root/jailbreak).</p></div><span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary font-data-mono text-[10px] font-semibold shrink-0 uppercase">PASSED</span></div><div class="p-3 rounded bg-surface-container border border-outline-variant/20 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[16px]">help</span><span class="font-label-md text-tertiary font-semibold">Predicate 03: Shift Schedule Matching</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">Clinician is off-duty. Requires verified Emergency Break-Glass or peer co-signatory.</p></div><span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-data-mono text-[10px] font-semibold shrink-0 uppercase">SOFT BLOCK</span></div><div class="p-3 rounded bg-surface-container border border-outline-variant/20 flex items-start justify-between gap-3"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span><span class="font-label-md text-on-surface">Predicate 04: Concurrency Throttle</span></div><p class="font-body-sm text-on-surface-variant text-[12px] mt-0.5">1 active session detected (System ceiling: max 2 simultaneous sessions).</p></div><span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary font-data-mono text-[10px] font-semibold shrink-0 uppercase">PASSED</span></div></div></div><div class="pt-2 flex items-center justify-between border-t border-outline-variant/20 text-data-mono text-[12px]"><span class="text-outline">ABAC Dynamic Outcome:</span><div class="flex items-center gap-1.5 text-error font-semibold"><span class="material-symbols-outlined text-[16px]">cancel</span><span>DENIED (2 / 4 Predicates Failed)</span></div></div></div></div><div class="p-4 rounded-lg bg-surface-container border border-outline-variant/30 space-y-2"><div class="flex items-center gap-2 text-outline font-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-[16px] text-primary">account_tree</span><span>Decision Logic Trace (NIST SP 800-207 Policy Precedence)</span></div><p class="font-body-sm text-on-surface text-[13px] leading-relaxed">Root Cause: RBAC grants unconditional Schedule II EPCS, but ABAC Predicate 01 strictly enforces physical US jurisdiction. <span class="text-secondary font-semibold">ABAC dynamic predicates override RBAC static entitlements</span> per Zero-Trust Security Standard NIST SP 800-207. Authorization request is rejected with cryptographic incident log.</p></div><div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/20"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-2 rounded bg-error hover:bg-error/90 text-on-error font-label-md font-semibold transition-all shadow-sm flex items-center gap-1.5" type="button"><span class="material-symbols-outlined text-[18px]">e911_emergency</span><span>Authorize Break-Glass Emergency Bypass</span></button><button class="px-3.5 py-2 rounded bg-surface-container-high hover:bg-surface-bright text-secondary border border-secondary/30 font-label-md font-medium transition-all flex items-center gap-1.5" type="button"><span class="material-symbols-outlined text-[18px]">vpn_lock</span><span>Simulate Compliant Re-route (WireGuard VPN)</span></button></div><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md transition-all flex items-center gap-1.5" type="button"><span class="material-symbols-outlined text-[18px] text-outline">file_download</span><span>Export Conflict Telemetry Dossier</span></button><button class="px-4 py-2 rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md transition-all" onclick="document.getElementById('policy-conflict-modal').remove()" type="button">Dismiss Simulation</button></div></div></div></div></div></body></html>
