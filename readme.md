@@ -63,7 +63,9 @@ npm ping
 npm install
 ```
 
-The project now pins ESLint 10.13.0 and compatible lint plugins instead of the deprecated ESLint 9 line. ESLint 10 requires Node.js 20.19+, 22.13+, or 24+; check with `node --version` before installing.
+The project now pins ESLint 10.13.0 and compatible lint plugins instead of the deprecated ESLint 9 line. The project declares Node.js `>=20.19.0`; ESLint 10 officially supports Node.js 20.19+, 22.13+, or 24+. Check with `node --version` before installing.
+
+`package-lock.json` includes the platform-specific optional packages used by Vite/Rollup and esbuild. Do not regenerate the lockfile from a partially installed `node_modules` tree; use `npm ci` from a clean dependency directory so Windows and Linux resolve their own native packages.
 
 ## Main journeys
 
@@ -91,13 +93,15 @@ The patient portal also connects dashboards, appointments, notifications, prescr
 - Appointment list tabs, reschedule, cancellation confirmation dialogs, waiting-room pre-flight checks, call controls, and consultation summary navigation are connected.
 - Notification read states, medical-record filters/details, prescription views/refill simulations, patient settings, doctor availability toggles, clinician queue actions, prescription creation, verification review, user search, and audit-log filtering are interactive.
 - Responsive behavior adapts navigation, grids, tables, calendars, forms, video controls, and cards for mobile, tablet, and desktop widths.
+- Waiting room and video consultation request browser camera/microphone permissions through `getUserMedia` and show a local preview. They still do not establish a real WebRTC call or send media to a backend.
+
+Camera/microphone permissions require `localhost` or HTTPS. If access is denied, use **Request camera & microphone again** or reset the site permissions in the browser address-bar settings.
 
 ## Documentation
 
 - [`structure.md`](./structure.md) — folder and module map
 - [`explanation.md`](./explanation.md) — function inventory, state flow, dependencies, design system, and screen behavior
 - [`tasks.md`](./tasks.md) — implementation phases, completion status, checks, and remaining integration work
-
 ## Google sign-in integration
 
 The sign-in and registration pages include the official Google Identity Services button. This frontend does not contain a backend or database, so Google credentials are never trusted or decoded in the browser. When configured, the button posts the Google ID-token credential to `POST /api/v1/auth/google` (or the same path under `VITE_API_BASE_URL`) and expects the existing session plus a response containing `user.role` or `role`.
@@ -122,3 +126,4 @@ npm run dev
 ```
 
 The frontend `.env` should use `VITE_API_BASE_URL=http://localhost:5000`. The server verifies Google ID tokens, creates new users as patients, rejects unapproved email collisions, and establishes an HTTP-only session cookie. Configure `MONGODB_URI` for persistence; without it, users are stored only in memory for local development. Replace `JWT_SECRET` with a long random value before any deployment.
+- [`test-pass.md`](./test-pass.md) — synthetic demo IDs/passwords for the one-portal role-based login

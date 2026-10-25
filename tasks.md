@@ -18,6 +18,13 @@ Updated: October 25, 2026
 - [x] Create `readme.md`, `structure.md`, `explanation.md`, and this `tasks.md`.
 - [x] Preserve the supplied `stitch/` reference folder without converting or deleting its static design exports.
 - [x] Replace the deprecated ESLint 9 dependency line with pinned ESLint 10.13.0-compatible packages and regenerate `package-lock.json`.
+- [x] Add the Node.js `>=20.19.0` engine requirement needed by the current Vite/ESLint toolchain.
+- [x] Fix the top-bar telemetry copy by removing `NEXORA HEALTH / TELEMEDICINE` and `NODE: US-EAST · LATENCY 14MS`.
+- [x] Add a functional profile dropdown with profile/settings, activity, and logout actions.
+- [x] Add role-based one-portal login using `NX-PAT-*`, `NX-DOC-*`, and `NX-ADM-*` IDs with separate in-memory account stores.
+- [x] Add synthetic demo credentials to `test-pass.md` without using localStorage or real secrets.
+- [x] Add browser camera/microphone permission requests, denial/error states, local preview, track toggles, and cleanup for patient and doctor consultation rooms.
+- [x] Replace the doctor dashboard route with a version whose screenshot actions navigate to real pages and whose biometric metric card remains readable in the narrow right rail.
 
 ## Verification completed
 
@@ -26,7 +33,12 @@ Updated: October 25, 2026
 - [x] `curl http://localhost:5173/` against the running Vite dev server — returned the Vite HTML shell successfully.
 - [x] Source check for `src/**/*.ts` and `src/**/*.tsx` — no TypeScript source files found.
 - [ ] Browser visual automation — not run because the container does not have Xvfb installed; route-level smoke checks were used instead.
-- [x] Re-run `npm install` after the ESLint migration — completed without the deprecated ESLint warning or `ECONNRESET` in the workspace environment.
+- [x] Re-run install after the ESLint migration — a clean temporary install using `npm ci --include=optional` completed without the deprecated ESLint warning or `ECONNRESET`.
+- [x] Run lint and build from the clean install — both passed; Vite emitted only the existing Zod comment and bundle-size advisories.
+- [ ] Reinstall directly inside the user's Windows/OneDrive `node_modules` — not run from this Linux container; the user's Windows cleanup command is documented in `readme.md`.
+- [x] Diagnose the Windows install log: `EBUSY` is a locked OneDrive/`node_modules` cleanup, while `ECONNRESET` is a registry/network read failure; neither is an application source error.
+- [x] Test the three role identifiers and passwords through the auth helper; valid credentials resolve to patient, doctor, and admin, while a wrong password is rejected.
+- [x] Route smoke check from the clean Vite dev server — `/`, `/auth/sign-in`, patient discovery/waiting room, doctor dashboard/consultation, and admin dashboard returned HTTP 200.
 
 ## Remaining production work
 

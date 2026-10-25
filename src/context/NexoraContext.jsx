@@ -12,11 +12,13 @@ import {
   users,
 } from '../data/mockData'
 import { exchangeGoogleCredential } from '../services/auth'
+import { authenticate } from '../data/authData'
 
 const NexoraContext = createContext(null)
 
 export function NexoraProvider({ children }) {
   const [role, setRole] = useState('patient')
+  const [currentUser, setCurrentUser] = useState(null)
   const [selectedDoctorId, setSelectedDoctorId] = useState('dr-elena-rostova')
   const [appointments, setAppointments] = useState(initialAppointments)
   const [notifications, setNotifications] = useState(initialNotifications)
@@ -55,6 +57,23 @@ export function NexoraProvider({ children }) {
     setRole(nextRole)
     setDemoMessage('Signed in with Google')
     return nextRole
+  }, [])
+
+  const logout = useCallback(() => {
+    setCurrentUser(null)
+    setRole('patient')
+    setDemoMessage('')
+  }, [])
+
+  const login = useCallback((identifier, password) => {
+    const account = authenticate(identifier, password)
+    if (!account) {
+      return { ok: false, error: 'The ID or password does not match a demo account.' }
+    }
+    setCurrentUser(account)
+    setRole(account.role)
+    setDemoMessage(`${account.name} signed in to the ${account.role} workspace`)
+    return { ok: true, account }
   }, [])
 
   const selectDoctor = useCallback((doctorId) => {
@@ -152,7 +171,11 @@ export function NexoraProvider({ children }) {
   const value = useMemo(
     () => ({
       role,
+      currentUser,
+      isAuthenticated: Boolean(currentUser),
       setRole: setRoleAndNotify,
+      login,
+      logout,
       patient: patientProfile,
       doctors,
       doctorQueue,
@@ -182,7 +205,10 @@ export function NexoraProvider({ children }) {
     }),
     [
       role,
+      currentUser,
       setRoleAndNotify,
+      login,
+      logout,
       selectedDoctor,
       selectedDoctorId,
       selectDoctor,

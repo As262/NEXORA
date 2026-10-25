@@ -5,9 +5,11 @@ import { ForgotPasswordPage, RegisterPage, ResetPasswordPage, SignInPage } from 
 import { PatientDashboardPage } from '../pages/patient/PatientDashboardPage'
 import { DoctorDiscoveryPage } from '../pages/patient/DoctorDiscoveryPage'
 import { BookingConfirmationPage, BookingWizardPage, DoctorProfilePage, PaymentStatusPage } from '../pages/patient/BookingPages'
-import { AppointmentDetailsPage, AppointmentsPage, ConsultationSummaryPage, ConsultationsPage, VideoConsultationPage, WaitingRoomPage } from '../pages/patient/PatientCarePages'
+import { AppointmentDetailsPage, AppointmentsPage, ConsultationSummaryPage, ConsultationsPage } from '../pages/patient/PatientCarePages'
+import { PatientVideoConsultationPage, PatientWaitingRoomPage } from '../pages/patient/PatientMeetingPages'
 import { MedicalRecordsPage, NotificationsPage, PatientSettingsPage, PrescriptionDetailPage, PrescriptionsPage, RecordDetailPage } from '../pages/patient/PatientRecordsPages'
-import { AvailabilityPage, DoctorAppointmentsPage, DoctorConsultationPage, DoctorDashboardPage, DoctorPrescriptionPage, DoctorSimplePage } from '../pages/doctor/DoctorPages'
+import { AvailabilityPage, DoctorAppointmentsPage, DoctorPrescriptionPage, DoctorSimplePage } from '../pages/doctor/DoctorPages'
+import { DoctorConsultationFixedPage, DoctorDashboardFixedPage } from '../pages/doctor/DoctorDashboardFixedPage'
 import { AdminDashboardPage, AdminSimplePage, AuditLogsPage, DoctorVerificationPage, UserManagementPage } from '../pages/admin/AdminPages'
 import { Activity, MessageSquare, Settings, ShieldCheck, Users } from 'lucide-react'
 
@@ -33,9 +35,9 @@ export function AppRoutes() {
         <Route path="/patient/appointments" element={<AppointmentsPage />} />
         <Route path="/patient/appointments/:appointmentId" element={<AppointmentDetailsPage />} />
         <Route path="/patient/consultations" element={<ConsultationsPage />} />
-        <Route path="/patient/waiting-room" element={<WaitingRoomPage />} />
-        <Route path="/patient/waiting-room/:appointmentId" element={<WaitingRoomPage />} />
-        <Route path="/patient/consultation/:appointmentId" element={<VideoConsultationPage />} />
+        <Route path="/patient/waiting-room" element={<PatientWaitingRoomPage />} />
+        <Route path="/patient/waiting-room/:appointmentId" element={<PatientWaitingRoomPage />} />
+        <Route path="/patient/consultation/:appointmentId" element={<PatientVideoConsultationPage />} />
         <Route path="/patient/consultation-summary/:appointmentId" element={<ConsultationSummaryPage />} />
         <Route path="/patient/prescriptions" element={<PrescriptionsPage />} />
         <Route path="/patient/prescriptions/:prescriptionId" element={<PrescriptionDetailPage />} />
@@ -45,10 +47,10 @@ export function AppRoutes() {
         <Route path="/patient/notifications" element={<NotificationsPage />} />
 
         <Route path="/doctor" element={<Navigate to="/doctor/dashboard" replace />} />
-        <Route path="/doctor/dashboard" element={<DoctorDashboardPage />} />
+        <Route path="/doctor/dashboard" element={<DoctorDashboardFixedPage />} />
         <Route path="/doctor/availability" element={<AvailabilityPage />} />
         <Route path="/doctor/appointments" element={<DoctorAppointmentsPage />} />
-        <Route path="/doctor/consultation/:queueId" element={<DoctorConsultationPage />} />
+        <Route path="/doctor/consultation/:queueId" element={<DoctorConsultationFixedPage />} />
         <Route path="/doctor/prescriptions/new" element={<DoctorPrescriptionPage />} />
         <Route path="/doctor/patients" element={<DoctorSimplePage title="Patient records & telemetry" description="Review connected patient records, device streams, and clinician notes." icon={Users} />} />
         <Route path="/doctor/analytics" element={<DoctorSimplePage title="Clinical analytics" description="Track consult outcomes, on-time starts, and care quality signals." icon={Activity} />} />

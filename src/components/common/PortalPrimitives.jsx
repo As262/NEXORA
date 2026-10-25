@@ -52,8 +52,9 @@ export function TelemetryWave({ className }) {
   return <svg viewBox="0 0 220 48" className={cn('h-12 w-full text-nexora-cyan', className)} preserveAspectRatio="none" fill="none" aria-label="Telemetry waveform"><path d="M0 25h22l8-2 7 4 8-2 8-20 8 36 8-19 7 5 10-2h17l7-2 7 3 8-2 9-20 7 34 9-19 8 5 10-2h18l8-2 7 3 8-2 8-18 8 32 8-17 8 5 14-3h21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
-export function MetricRow({ items }) {
-  return <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{items.map(({ label, value, detail, tone = 'cyan' }) => <div key={label} className="rounded-xl border border-nexora-border bg-nexora-surface p-3"><p className="font-body text-[10px] uppercase tracking-[0.12em] text-nexora-muted">{label}</p><p className={cn('mt-2 font-display text-xl font-semibold', tone === 'violet' ? 'text-nexora-violet' : tone === 'blue' ? 'text-[#a6b9ff]' : tone === 'success' ? 'text-nexora-success' : tone === 'warning' ? 'text-nexora-warning' : 'text-nexora-cyan')}>{value}</p>{detail ? <p className="mt-1 font-body text-[10px] text-nexora-muted">{detail}</p> : null}</div>)}</div>
+export function MetricRow({ items, columns = '4', className }) {
+  const columnClasses = columns === '2' ? 'grid-cols-2' : columns === '3' ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'
+  return <div className={cn('grid gap-2', columnClasses, className)}>{items.map(({ label, value, detail, tone = 'cyan' }) => <div key={label} className="min-w-0 rounded-xl border border-nexora-border bg-nexora-surface p-3"><p className="break-words font-body text-[10px] uppercase tracking-[0.12em] text-nexora-muted">{label}</p><p className={cn('mt-2 font-display text-xl font-semibold', tone === 'violet' ? 'text-nexora-violet' : tone === 'blue' ? 'text-[#a6b9ff]' : tone === 'success' ? 'text-nexora-success' : tone === 'warning' ? 'text-nexora-warning' : 'text-nexora-cyan')}>{value}</p>{detail ? <p className="mt-1 break-words font-body text-[10px] text-nexora-muted">{detail}</p> : null}</div>)}</div>
 }
 
 export function Timeline({ items }) {

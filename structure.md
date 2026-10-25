@@ -32,7 +32,10 @@ src/
 ├─ context/
 │  └─ NexoraContext.jsx
 ├─ data/
-│  └─ mockData.js
+│  ├─ mockData.js
+│  └─ authData.js
+├─ hooks/
+│  └─ useMediaPermissions.js
 ├─ utils/
 │  ├─ cn.js
 │  └─ formatters.js
@@ -56,11 +59,14 @@ src/
    │  ├─ BookingPages.jsx
    │  ├─ PatientCarePages.jsx
    │  └─ PatientRecordsPages.jsx
-   ├─ doctor/
-   │  └─ DoctorPages.jsx
+    ├─ doctor/
+    │  ├─ DoctorPages.jsx
+    │  └─ DoctorDashboardFixedPage.jsx
    └─ admin/
-      └─ AdminPages.jsx
+       └─ AdminPages.jsx
 ```
+
+The root-level `test-pass.md` contains only synthetic demo credentials for the one-portal role-based sign-in.
 
 ## Responsibilities
 

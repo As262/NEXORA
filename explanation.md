@@ -20,6 +20,8 @@
 - `NexoraContext` is the shared client state layer. It avoids prop drilling for the selected doctor, booking wizard draft, in-memory appointments, notification read state, prescriptions, doctor availability, and role selection.
 - `mockData.js` centralizes demonstration data so components do not scatter large object literals through JSX.
 - `services/api.js` provides `requestJson`, `getJson`, and `postJson` wrappers around the browser `fetch` API for the future backend integration. The demo deliberately does not call them because there is no backend yet.
+- `authData.js` contains three separate synthetic stores: patient accounts, doctor accounts, and admin accounts. `identifyRoleFromId()` reads the `NX-PAT`, `NX-DOC`, or `NX-ADM` prefix before `authenticate()` checks only the matching store.
+- `useMediaPermissions.js` requests camera and microphone access through `navigator.mediaDevices.getUserMedia`, surfaces denied/not-found/in-use errors, attaches local previews, and stops tracks during cleanup.
 - All simulated operations update context state and show a status message. They do not pretend to call a real backend.
 
 ### Visual system
@@ -31,7 +33,7 @@
 
 ## Function inventory
 
-A source scan of the 20 application files counts **95 named functions/components/helpers**. This count includes named React components, context actions, hooks, utility functions, and the future API wrapper functions. It does not count anonymous inline JSX callbacks such as `onClick={() => ...}`.
+A source scan of the 24 application files counts **108 named functions/components/helpers**. This count includes named React components, context actions, hooks, utility functions, authentication helpers, and API wrapper functions. It does not count anonymous inline JSX callbacks such as `onClick={() => ...}`.
 
 ### Entry, routing, and context
 
@@ -96,6 +98,8 @@ A source scan of the 20 application files counts **95 named functions/components
 - **Patient care:** `AppointmentsPage` handles status tabs and dialogs. `AppointmentDetailsPage` exposes secure-link state and management actions. `ConsultationsPage`, `WaitingRoomPage`, `VideoConsultationPage`, and `ConsultationSummaryPage` implement the complete simulated call journey and mobile-friendly controls.
 - **Records and settings:** `MedicalRecordsPage`, `RecordDetailPage`, `PrescriptionsPage`, `PrescriptionDetailPage`, `PatientSettingsPage`, and `NotificationsPage` cover browsing, detail views, read states, toggles, devices, profile editing, and refill simulations.
 - **Doctor:** `DoctorDashboardPage`, `AvailabilityPage`, `DoctorAppointmentsPage`, `DoctorConsultationPage`, and `DoctorPrescriptionPage` cover the clinician dashboard, roster editing, queue, consultation, and validated prescription signing flow. `DoctorSimplePage` fills connected secondary workspace routes without dead links.
+- **Doctor dashboard/meeting fixes:** `DoctorDashboardFixedPage` makes the screenshot actions navigate to real workspace routes and uses a two-column biometric metric layout so labels do not collapse in the narrow right rail. `DoctorConsultationFixedPage` requests browser camera/microphone permission before the clinician room is considered ready.
+- **Patient meeting fixes:** `PatientWaitingRoomPage` explicitly requests camera/microphone access before enabling Join consultation. `PatientVideoConsultationPage` attaches the local camera stream to a preview, toggles audio/video tracks, and provides retry/error states.
 - **Administrator:** `AdminDashboardPage`, `DoctorVerificationPage`, `UserManagementPage`, `AuditLogsPage`, and `AdminSimplePage` cover system KPIs, verification dossiers, user search, audit filtering, and operational modules.
 
 ## Deliberate frontend simulations
@@ -114,3 +118,7 @@ A source scan of the 20 application files counts **95 named functions/components
 - Tables keep a controlled minimum width inside horizontal scroll containers so the page itself does not create unintended horizontal scrolling.
 - Interactive controls use visible focus rings, semantic buttons/labels, and `aria-label` text where icons are the only visible affordance.
 - `prefers-reduced-motion` disables long transitions and animations.
+
+## Role-based demo authentication
+
+The app uses one sign-in portal. The ID prefix identifies the workspace, so no separate role selector is needed. Synthetic credentials are documented in `test-pass.md`; passwords are not persisted in browser storage. Logout clears the current in-memory user and returns to `/auth/sign-in`.
