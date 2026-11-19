@@ -8,7 +8,7 @@ import { useMediaPermissions } from '../../hooks/useMediaPermissions'
 
 export function DoctorDashboardFixedPage() {
   const navigate = useNavigate()
-  const { patient, doctorQueue, setDemoMessage } = useNexora()
+  const { patient, doctorQueue } = useNexora()
   const livePatient = doctorQueue.find((item) => item.id === 'queue-3') ?? doctorQueue[0]
 
   return (
@@ -61,7 +61,7 @@ export function DoctorDashboardFixedPage() {
           <Card>
             <div className="flex flex-wrap items-end justify-between gap-3"><SectionHeading title="Daily clinical roster & consult queue" description="Operational view of today's synthetic encounters." /><Button variant="ghost" size="sm" onClick={() => navigate('/doctor/appointments')}>Open queue</Button></div>
             <div className="mt-5 space-y-2">
-              {doctorQueue.slice(0, 4).map((item) => <button type="button" key={item.id} onClick={() => item.id === 'queue-3' ? navigate(`/doctor/consultation/${item.id}`) : setDemoMessage(`${item.patient} chart opened`)} className="flex w-full flex-col gap-2 rounded-xl border border-nexora-border bg-nexora-surface p-3 text-left transition hover:border-nexora-blue/50 sm:flex-row sm:items-center"><span className="w-20 font-body text-xs font-semibold text-nexora-cyan">{item.time}</span><span className="min-w-0 flex-1"><span className="block font-display text-sm font-semibold text-nexora-text">{item.patient}</span><span className="mt-1 block truncate font-body text-xs text-nexora-muted">{item.complaint}</span></span><Badge tone={item.id === 'queue-3' ? 'cyan' : item.status.startsWith('Completed') ? 'success' : 'default'} dot>{item.status}</Badge></button>)}
+              {doctorQueue.slice(0, 4).map((item) => <button type="button" key={item.id} onClick={() => navigate(`/doctor/consultation/${item.id}`)} className="flex w-full flex-col gap-2 rounded-xl border border-nexora-border bg-nexora-surface p-3 text-left transition hover:border-nexora-blue/50 sm:flex-row sm:items-center"><span className="w-20 font-body text-xs font-semibold text-nexora-cyan">{item.time}</span><span className="min-w-0 flex-1"><span className="block font-display text-sm font-semibold text-nexora-text">{item.patient}</span><span className="mt-1 block truncate font-body text-xs text-nexora-muted">{item.complaint}</span></span><Badge tone={item.id === 'queue-3' ? 'cyan' : item.status.startsWith('Completed') ? 'success' : 'default'} dot>{item.status}</Badge></button>)}
             </div>
           </Card>
         </div>

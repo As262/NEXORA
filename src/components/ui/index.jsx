@@ -12,11 +12,11 @@ export function Button({
   ...props
 }) {
   const variants = {
-    primary: 'bg-nexora-cyan text-nexora-canvas shadow-[0_0_22px_rgba(66,232,245,0.24)] hover:bg-[#72f1fa] hover:shadow-[0_0_28px_rgba(66,232,245,0.38)]',
+    primary: 'bg-nexora-cyan text-nexora-canvas hover:bg-[#72f1fa]',
     secondary: 'border border-nexora-border bg-nexora-card text-nexora-text hover:border-nexora-blue hover:bg-nexora-hover',
     ghost: 'bg-transparent text-nexora-muted hover:bg-nexora-cyan/5 hover:text-nexora-cyan',
     danger: 'border border-nexora-error/40 bg-nexora-error/10 text-nexora-error hover:bg-nexora-error/20',
-    violet: 'bg-nexora-violet text-nexora-canvas shadow-[0_0_22px_rgba(167,139,250,0.22)] hover:bg-[#baa4ff]',
+    violet: 'bg-nexora-violet text-nexora-canvas hover:bg-[#baa4ff]',
   }
   const sizes = {
     sm: 'px-3 py-2 text-xs',
@@ -34,8 +34,8 @@ export function Button({
         sizes[size],
         className,
       )}
-      disabled={loading || props.disabled}
       {...props}
+      disabled={loading || props.disabled}
     >
       {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : Icon ? <Icon className="h-4 w-4" aria-hidden="true" /> : null}
       {children}
@@ -47,8 +47,8 @@ export function Card({ children, className, interactive = false, ...props }) {
   return (
     <section
       className={cn(
-        'rounded-2xl border border-nexora-border/80 bg-nexora-card/85 p-5 shadow-[0_16px_50px_rgba(0,0,0,0.12)] backdrop-blur-xl',
-        interactive && 'transition duration-300 hover:-translate-y-0.5 hover:border-nexora-blue/50 hover:bg-nexora-hover/90',
+        'rounded-xl border border-nexora-border bg-nexora-card p-5',
+        interactive && 'transition-colors hover:border-nexora-blue/50 hover:bg-nexora-hover',
         className,
       )}
       {...props}
@@ -76,7 +76,7 @@ export function Badge({ children, tone = 'default', dot = false, className }) {
   )
 }
 
-export function Avatar({ name, src, size = 'md', status = false, className }) {
+export function Avatar({ name = 'NEXORA account', src, size = 'md', status = false, className }) {
   const sizes = {
     sm: 'h-9 w-9 text-xs',
     md: 'h-12 w-12 text-sm',
@@ -123,6 +123,7 @@ export function Textarea({ label, error, hint, className, ...props }) {
     <label className={cn('block space-y-1.5', className)}>
       {label ? <span className="block font-body text-xs font-semibold uppercase tracking-[0.12em] text-nexora-muted">{label}</span> : null}
       <textarea
+        aria-label={label}
         className={cn(
           'min-h-28 w-full resize-y rounded-lg border border-nexora-border bg-nexora-surface px-3.5 py-3 font-body text-sm text-nexora-text outline-none placeholder:text-[#718198] transition focus:border-nexora-cyan focus:ring-4 focus:ring-nexora-cyan/10',
           error && 'border-nexora-error focus:border-nexora-error focus:ring-nexora-error/10',

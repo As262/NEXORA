@@ -1,10 +1,10 @@
 # NEXORA HEALTH demo credentials
 
-These are synthetic frontend-demo credentials only. They are intentionally stored in this file because the application has no backend authentication service. Do not reuse them in production and do not add real credentials to this repository.
+These are public educational demo credentials. With `SEED_DEMO=true`, the backend creates these accounts in MongoDB using hashed passwords. Do not reuse these passwords or enable these accounts for private production data.
 
-## One portal, role detected from ID prefix
+## One portal, server-assigned roles
 
-The sign-in page accepts a single `NEXORA ID` field. The prefix identifies the role:
+The sign-in page accepts an email or NEXORA ID. The server authenticates the password and reads the stored role:
 
 | Role | NEXORA ID | Demo password | Opens |
 | --- | --- | --- | --- |
@@ -14,10 +14,6 @@ The sign-in page accepts a single `NEXORA ID` field. The prefix identifies the r
 
 ## Storage points
 
-The demo keeps three separate in-memory role stores in `src/data/authData.js`:
+Passwords are hashed on the server; the browser receives an HTTP-only session cookie. Frontend ID prefixes cannot change roles. Public registration and new Google signup create patients. Existing Google-linked accounts retain their stored role.
 
-- `patientAccounts`
-- `doctorAccounts`
-- `adminAccounts`
-
-`identifyRoleFromId()` reads the ID prefix, then `authenticate()` searches only the matching store. The current user exists in React Context for the active session. No password is written to localStorage, sessionStorage, cookies, or a backend.
+`src/data/authData.js` is historical demo fixture data and is not used for runtime authentication. Turn off `SEED_DEMO` after initial local setup. Turning it off does not delete existing demo accounts: disable them through the administrator workspace before using private data. See `DEPLOYMENT.md` for creating a private administrator.

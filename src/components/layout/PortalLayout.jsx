@@ -35,8 +35,8 @@ const roleConfig = {
     root: '/patient/dashboard',
     nav: [
       { label: 'Dashboard', to: '/patient/dashboard', icon: LayoutDashboard },
-      { label: 'Discover Doctors', to: '/patient/discover', icon: Stethoscope, badge: '120+' },
-      { label: 'Appointments', to: '/patient/appointments', icon: CalendarDays, badge: '2' },
+      { label: 'Discover Doctors', to: '/patient/discover', icon: Stethoscope },
+      { label: 'Appointments', to: '/patient/appointments', icon: CalendarDays },
       { label: 'Consultations', to: '/patient/consultations', icon: Video },
       { label: 'Prescriptions', to: '/patient/prescriptions', icon: FileText },
       { label: 'Health Records', to: '/patient/records', icon: HeartPulse },
@@ -55,12 +55,13 @@ const roleConfig = {
     root: '/doctor/dashboard',
     nav: [
       { label: 'Doctor Dashboard', to: '/doctor/dashboard', icon: LayoutDashboard },
-      { label: 'Consultation Queue', to: '/doctor/appointments', icon: ClipboardList, badge: '3 waiting' },
+      { label: 'Consultation Queue', to: '/doctor/appointments', icon: ClipboardList },
       { label: 'Schedule & Availability', to: '/doctor/availability', icon: SlidersHorizontal },
-      { label: 'Patient Records & Telemetry', to: '/doctor/patients', icon: HeartPulse },
-      { label: 'Prescriptions & EPCS', to: '/doctor/prescriptions/new', icon: FileText },
+      { label: 'Patient History', to: '/doctor/patients', icon: HeartPulse },
+      { label: 'Prescriptions', to: '/doctor/prescriptions/new', icon: FileText },
+      { label: 'Test Payment Ledger', to: '/doctor/earnings', icon: FileText },
       { label: 'Clinical Analytics', to: '/doctor/analytics', icon: Activity },
-      { label: 'Messages / Triage', to: '/doctor/messages', icon: MessageSquare },
+      { label: 'Consultation History', to: '/doctor/messages', icon: MessageSquare },
       { label: 'Settings & Security', to: '/doctor/settings', icon: ShieldCheck },
     ],
     mobile: [
@@ -75,10 +76,12 @@ const roleConfig = {
     root: '/admin/dashboard',
     nav: [
       { label: 'Admin Overview', to: '/admin/dashboard', icon: LayoutDashboard },
-      { label: 'Doctor Verification', to: '/admin/verification', icon: ShieldCheck, badge: '8' },
+      { label: 'Doctor Verification', to: '/admin/verification', icon: ShieldCheck },
       { label: 'User Management', to: '/admin/users', icon: Users },
+      { label: 'Medicine Catalogue', to: '/admin/medicines', icon: FileText },
+      { label: 'Test Payments & Refunds', to: '/admin/payments', icon: FileText },
       { label: 'Audit Logs', to: '/admin/audit-logs', icon: FileText },
-      { label: 'System Telemetry', to: '/admin/telemetry', icon: Activity },
+      { label: 'System Status', to: '/admin/telemetry', icon: Activity },
       { label: 'Access Control', to: '/admin/access-control', icon: ShieldCheck },
       { label: 'System Settings', to: '/admin/settings', icon: Settings },
     ],
@@ -94,7 +97,7 @@ const roleConfig = {
 function Logo({ compact = false }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-nexora-cyan/30 bg-nexora-cyan/10 text-nexora-cyan shadow-photon">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-nexora-cyan/30 bg-nexora-cyan/10 text-nexora-cyan ">
         <HeartPulse className="h-5 w-5" />
       </span>
       {!compact ? (
@@ -108,7 +111,7 @@ function Logo({ compact = false }) {
 }
 
 function Sidebar({ collapsed, onCollapse, mobileOpen, onClose }) {
-  const { role, patient } = useNexora()
+  const { role, patient, currentUser } = useNexora()
   const config = roleConfig[role]
   return (
     <>
@@ -126,7 +129,7 @@ function Sidebar({ collapsed, onCollapse, mobileOpen, onClose }) {
         </div>
         <div className={cn('px-4 pt-5', collapsed && 'lg:px-3')}>
           <div className={cn('rounded-xl border border-nexora-border bg-nexora-surface/80 p-3', collapsed && 'lg:flex lg:justify-center lg:p-2')}>
-            {collapsed ? <Activity className="hidden h-4 w-4 text-nexora-cyan lg:block" /> : <div className="flex items-center justify-between gap-2"><div><p className="font-body text-[10px] uppercase tracking-[0.15em] text-nexora-muted">Node / {role === 'admin' ? 'PROV-NET' : role === 'doctor' ? 'CLINICAL' : 'PATIENT'}</p><p className="mt-1 font-body text-xs font-semibold text-nexora-cyan">Secure sync active</p></div><span className="h-2 w-2 animate-pulse rounded-full bg-nexora-success" /></div>}
+            {collapsed ? <Activity className="hidden h-4 w-4 text-nexora-cyan lg:block" /> : <div className="flex items-center justify-between gap-2"><div><p className="font-body text-[10px] uppercase tracking-[0.15em] text-nexora-muted">Workspace</p><p className="mt-1 font-body text-xs font-semibold text-nexora-cyan">Signed-in account</p></div><span className="h-2 w-2 animate-pulse rounded-full bg-nexora-success" /></div>}
           </div>
         </div>
         <div className={cn('px-4 pt-5', collapsed && 'lg:px-3')}><div className={cn('rounded-xl border border-nexora-cyan/20 bg-nexora-cyan/5 px-3 py-2.5', collapsed && 'lg:flex lg:justify-center lg:px-2')}><p className={cn('font-body text-[10px] uppercase tracking-[0.14em] text-nexora-muted', collapsed && 'lg:hidden')}>Authenticated workspace</p><p className={cn('mt-1 font-body text-xs font-semibold text-nexora-cyan', collapsed && 'lg:hidden')}>{config.label} dashboard</p><UserRound className={cn('hidden h-4 w-4 text-nexora-cyan', collapsed && 'lg:block')} /></div></div>
@@ -153,10 +156,10 @@ function Sidebar({ collapsed, onCollapse, mobileOpen, onClose }) {
           })}
         </nav>
         <div className={cn('border-t border-nexora-border/60 p-4', collapsed && 'lg:px-3')}>
-          {!collapsed ? <div className="mb-3 rounded-xl bg-nexora-cyan/5 p-3"><p className="font-body text-xs font-semibold text-nexora-cyan">✦ 24/7 Rapid Triage</p><p className="mt-1 font-body text-[11px] leading-5 text-nexora-muted">Simulated clinical support node available.</p></div> : null}
+          {!collapsed ? <div className="mb-3 rounded-xl bg-nexora-cyan/5 p-3"><p className="font-body text-xs font-semibold text-nexora-cyan">Educational care portal</p><p className="mt-1 font-body text-[11px] leading-5 text-nexora-muted">For emergencies, contact your local emergency service.</p></div> : null}
           <div className={cn('flex items-center gap-3 rounded-xl bg-nexora-card p-2.5', collapsed && 'lg:justify-center')}>
-            <Avatar name={role === 'doctor' ? 'Elena Rostova' : role === 'admin' ? 'Maya Chen' : patient.name} size="sm" status />
-            <div className={cn('min-w-0 flex-1', collapsed && 'lg:hidden')}><p className="truncate font-body text-xs font-semibold text-nexora-text">{role === 'doctor' ? 'Dr. Elena Rostova' : role === 'admin' ? 'Maya Chen' : patient.name}</p><p className="truncate font-body text-[10px] text-nexora-muted">{role === 'doctor' ? 'MD, PhD, FACC' : role === 'admin' ? 'System administrator' : patient.id}</p></div>
+            <Avatar name={currentUser?.name || patient.name || 'NEXORA account'} size="sm" status />
+            <div className={cn('min-w-0 flex-1', collapsed && 'lg:hidden')}><p className="truncate font-body text-xs font-semibold text-nexora-text">{currentUser?.name || patient.name || 'NEXORA account'}</p><p className="truncate font-body text-[10px] text-nexora-muted">{currentUser?.id || patient.id}</p></div>
           </div>
         </div>
         <button type="button" onClick={onCollapse} className="absolute -right-3 top-24 hidden h-7 w-7 items-center justify-center rounded-full border border-nexora-border bg-nexora-card text-nexora-muted shadow lg:flex" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>{collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}</button>
@@ -194,23 +197,23 @@ function TopBar({ onMenu }) {
       <button type="button" onClick={onMenu} className="rounded-lg p-2 text-nexora-muted hover:bg-nexora-card hover:text-nexora-text lg:hidden" aria-label="Open navigation"><Menu className="h-5 w-5" /></button>
       <form onSubmit={submitSearch} className="relative ml-auto flex min-w-0 flex-1 max-w-2xl items-center">
         <Search className="absolute left-3 h-4 w-4 text-nexora-muted" />
-        <input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full rounded-xl border border-nexora-border bg-nexora-surface py-2.5 pl-9 pr-14 font-body text-xs text-nexora-text outline-none placeholder:text-[#718198] focus:border-nexora-blue" placeholder="Search verified doctors, conditions, records..." aria-label="Search workspace" />
-        <kbd className="absolute right-3 hidden rounded border border-nexora-border bg-nexora-card px-1.5 py-0.5 font-body text-[10px] text-nexora-muted sm:block">⌘K</kbd>
+        <input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full rounded-xl border border-nexora-border bg-nexora-surface py-2.5 pl-9 pr-14 font-body text-xs text-nexora-text outline-none placeholder:text-[#718198] focus:border-nexora-blue" placeholder="Search this workspace..." aria-label="Search workspace" />
+
       </form>
-      <Button variant="danger" size="sm" icon={AlertCircle} onClick={() => navigate(role === 'patient' ? '/patient/waiting-room' : role === 'doctor' ? '/doctor/consultation/queue-3' : '/admin/verification')} className="hidden shrink-0 sm:inline-flex">{role === 'admin' ? 'Urgent review' : 'SOS quick consult'}</Button>
-      <button type="button" onClick={() => navigate(role === 'patient' ? '/patient/notifications' : role === 'doctor' ? '/doctor/messages' : '/admin/audit-logs')} className="relative rounded-xl border border-nexora-border bg-nexora-card p-2.5 text-nexora-muted transition hover:border-nexora-blue hover:text-nexora-text" aria-label="Open notifications"><Bell className="h-4 w-4" />{unread > 0 ? <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-nexora-cyan px-1 font-body text-[9px] font-bold text-nexora-canvas">{unread}</span> : null}</button>
+      <Button variant="danger" size="sm" icon={AlertCircle} onClick={() => navigate(role === 'patient' ? '/patient/waiting-room' : role === 'doctor' ? '/doctor/appointments' : '/admin/verification')} className="hidden shrink-0 sm:inline-flex">{role === 'admin' ? 'Urgent review' : 'Open consultations'}</Button>
+      <button type="button" onClick={() => navigate(`/${role}/notifications`)} className="relative rounded-xl border border-nexora-border bg-nexora-card p-2.5 text-nexora-muted transition hover:border-nexora-blue hover:text-nexora-text" aria-label="Open notifications"><Bell className="h-4 w-4" />{unread > 0 ? <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-nexora-cyan px-1 font-body text-[9px] font-bold text-nexora-canvas">{unread}</span> : null}</button>
       <button type="button" onClick={() => navigate(role === 'patient' ? '/patient/settings' : role === 'doctor' ? '/doctor/settings' : '/admin/settings')} className="hidden rounded-xl border border-nexora-border bg-nexora-card p-2.5 text-nexora-muted transition hover:border-nexora-blue hover:text-nexora-text sm:block" aria-label="Open settings"><Settings className="h-4 w-4" /></button>
       <div ref={profileRef} className="relative">
         <button type="button" onClick={() => setProfileOpen((current) => !current)} className="flex items-center gap-1 rounded-xl border border-nexora-border bg-nexora-card p-1.5 text-left transition hover:border-nexora-blue" aria-label="Open profile menu" aria-expanded={profileOpen}>
-          <Avatar name={role === 'doctor' ? 'Elena Rostova' : role === 'admin' ? 'Maya Chen' : patient.name} size="sm" status />
+          <Avatar name={currentUser?.name || patient.name || 'NEXORA account'} size="sm" status />
           <ChevronDown className={cn('mr-1 hidden h-3.5 w-3.5 text-nexora-muted transition sm:block', profileOpen && 'rotate-180')} />
         </button>
         {profileOpen ? <div className="absolute right-0 top-14 z-50 w-64 rounded-2xl border border-nexora-border bg-nexora-hover p-2 shadow-2xl" role="menu">
-          <div className="border-b border-nexora-border px-3 pb-3 pt-2"><p className="font-display text-sm font-semibold text-nexora-text">{currentUser?.name ?? (role === 'doctor' ? 'Dr. Elena Rostova' : role === 'admin' ? 'Maya Chen' : patient.name)}</p><p className="mt-1 font-body text-xs text-nexora-muted">{currentUser?.id ?? (role === 'doctor' ? 'NX-DOC-890214' : role === 'admin' ? 'NX-ADM-0001' : 'NX-PAT-892401')}</p></div>
+          <div className="border-b border-nexora-border px-3 pb-3 pt-2"><p className="font-display text-sm font-semibold text-nexora-text">{currentUser?.name ?? (currentUser?.name || patient.name || 'NEXORA account')}</p><p className="mt-1 font-body text-xs text-nexora-muted">{currentUser?.id ?? (role === 'doctor' ? 'NX-DOC-890214' : role === 'admin' ? 'NX-ADM-0001' : 'NX-PAT-892401')}</p></div>
           <button type="button" onClick={() => { setProfileOpen(false); navigate(role === 'patient' ? '/patient/settings' : role === 'doctor' ? '/doctor/settings' : '/admin/settings') }} className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-body text-sm text-nexora-muted transition hover:bg-nexora-card hover:text-nexora-text" role="menuitem"><UserRound className="h-4 w-4 text-nexora-cyan" /> Profile & settings</button>
-          <button type="button" onClick={() => { setProfileOpen(false); navigate(role === 'patient' ? '/patient/notifications' : role === 'doctor' ? '/doctor/messages' : '/admin/audit-logs') }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-body text-sm text-nexora-muted transition hover:bg-nexora-card hover:text-nexora-text" role="menuitem"><Bell className="h-4 w-4 text-nexora-violet" /> Activity & alerts</button>
+          <button type="button" onClick={() => { setProfileOpen(false); navigate(`/${role}/notifications`) }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-body text-sm text-nexora-muted transition hover:bg-nexora-card hover:text-nexora-text" role="menuitem"><Bell className="h-4 w-4 text-nexora-violet" /> Activity & alerts</button>
           <div className="my-2 border-t border-nexora-border" />
-          <button type="button" onClick={() => { setProfileOpen(false); logout(); navigate('/auth/sign-in') }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-body text-sm font-semibold text-nexora-error transition hover:bg-nexora-error/10" role="menuitem"><LogOut className="h-4 w-4" /> Log out</button>
+          <button type="button" onClick={async () => { setProfileOpen(false); await logout(); navigate('/auth/sign-in') }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-body text-sm font-semibold text-nexora-error transition hover:bg-nexora-error/10" role="menuitem"><LogOut className="h-4 w-4" /> Log out</button>
         </div> : null}
       </div>
     </header>
@@ -238,14 +241,14 @@ export function PortalLayout() {
   const pageLabel = location.pathname.split('/').filter(Boolean).slice(-1)[0]?.replaceAll('-', ' ') || 'dashboard'
 
   return (
-    <div className="min-h-screen bg-nexora-canvas bg-clinical-grid bg-[length:32px_32px] text-nexora-text">
+    <div className="min-h-screen bg-nexora-canvas text-nexora-text">
       <Sidebar collapsed={collapsed} onCollapse={() => setCollapsed((current) => !current)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className={cn('min-h-screen transition-[padding] duration-300 lg:pl-[280px]', collapsed && 'lg:pl-[84px]')}>
         <TopBar onMenu={() => setMobileOpen(true)} />
         <main className="mx-auto max-w-[1600px] px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-10">
           <div className="mb-5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-body text-[11px] uppercase tracking-[0.14em] text-nexora-muted"><span>NEXORA</span><span className="text-nexora-border">/</span><span>{role}</span><span className="text-nexora-border">/</span><span className="text-nexora-cyan">{pageLabel}</span></div>
-            <Badge tone="success" dot>Demo environment · synthetic data</Badge>
+            <Badge tone="success" dot>India Standard Time</Badge>
           </div>
           {demoMessage ? <div className="mb-5 flex items-center justify-between rounded-xl border border-nexora-success/25 bg-nexora-success/10 px-4 py-3 font-body text-sm text-nexora-success"><span>{demoMessage}</span><button type="button" onClick={() => setDemoMessage('')} aria-label="Dismiss status" className="text-current opacity-70 hover:opacity-100"><X className="h-4 w-4" /></button></div> : null}
           <Outlet />
@@ -259,16 +262,16 @@ export function PortalLayout() {
 export function MarketingLayout() {
   const navigate = useNavigate()
   return (
-    <div className="min-h-screen bg-nexora-canvas bg-clinical-grid bg-[length:32px_32px] text-nexora-text">
+    <div className="min-h-screen bg-nexora-canvas text-nexora-text">
       <header className="sticky top-0 z-40 border-b border-nexora-border/60 bg-nexora-canvas/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <NavLink to="/" className="flex items-center gap-2"><Logo /></NavLink>
-          <nav className="hidden items-center gap-7 font-body text-sm text-nexora-muted md:flex"><a href="#care" className="transition hover:text-nexora-cyan">Care tracks</a><a href="#signal" className="transition hover:text-nexora-cyan">Why Nexora</a><a href="#security" className="transition hover:text-nexora-cyan">Security</a></nav>
+          <nav className="hidden items-center gap-7 font-body text-sm text-nexora-muted md:flex"><a href="/#care" className="transition hover:text-nexora-cyan">Care tracks</a><a href="/#signal" className="transition hover:text-nexora-cyan">Why Nexora</a><a href="/#security" className="transition hover:text-nexora-cyan">Security</a></nav>
           <div className="flex items-center gap-2"><Button variant="ghost" size="sm" onClick={() => navigate('/auth/sign-in')}>Sign in</Button><Button size="sm" onClick={() => navigate('/auth/register')}>Create account</Button></div>
         </div>
       </header>
       <Outlet />
-      <footer className="border-t border-nexora-border/60 bg-nexora-surface/50"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-xs text-nexora-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8"><span>© 2026 NEXORA HEALTH · Synthetic demo environment</span><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-nexora-success" /> HIPAA-ready architecture preview · no real PHI</span></div></footer>
+      <footer className="border-t border-nexora-border/60 bg-nexora-surface/50"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-xs text-nexora-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8"><span>© 2026 NEXORA HEALTH</span><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-nexora-success" /> Educational project · test payments</span></div></footer>
     </div>
   )
 }

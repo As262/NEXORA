@@ -1,0 +1,36 @@
+name: Encrypted database backup
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 20 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nexora-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    # Explicit opt-in and private repositories only. No clinical archive is
+    # uploaded from a public project, even though the archive is encrypted.
+    if: vars.BACKUPS_ENABLED == 'true' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      MONGODB_DB_NAME: nexora
+      BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Export encrypted snapshot
+        run: node scripts/backup.mjs export backups/nexora.nexora-backup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexora-encrypted-backup-${{ github.run_id }}
+          path: backups/nexora.nexora-backup
+          retention-days: 14
+          if-no-files-found: error

@@ -4,3 +4,12 @@ dist
 *.local
 *.log
 *.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.cache/
+coverage/
+backups/
+*.nexora-backup
+artifacts/

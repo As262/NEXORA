@@ -31,11 +31,12 @@ export default [
     },
   },
   {
-    files: ['server/**/*.js'],
+    files: ['server/**/*.js', 'scripts/**/*.mjs', 'playwright.config.js', 'tests/**/*.js'],
     languageOptions: {
       globals: {
         ...globals.node,
       },
     },
+    rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_', ignoreRestSiblings: true }] },
   },
 ]

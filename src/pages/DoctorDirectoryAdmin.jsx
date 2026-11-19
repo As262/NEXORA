@@ -1,0 +1,20 @@
+import { useState } from 'react'
+import { Alert, Badge, Button, Card, Field, Modal, Textarea } from '../components/ui'
+import { PageHeader } from '../components/common/PortalPrimitives'
+import { useNexora } from '../context/NexoraContext'
+import { postJson, updateJson } from '../services/api'
+export function DoctorDirectoryAdmin() {
+  const { doctors, users, refresh } = useNexora()
+  const [editing, setEditing] = useState(null)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [query, setQuery] = useState('')
+  const run = async (d) => { setBusy(true); setError(''); try { await updateJson(`/admin/doctors/${d.id}`, { approved: !d.approved }); await refresh() } catch (e) { setError(e.message) } finally { setBusy(false) } }
+  const save = async e => {
+    e.preventDefault(); setBusy(true); setError('')
+    const values = Object.fromEntries(new FormData(e.currentTarget))
+    const body = { ...values, languages: values.languages.split(',').map(v => v.trim()).filter(Boolean), experience: Number(values.experience), feeInr: Number(values.feeInr), version: editing.version || 0 }
+    try { if (editing.id) await updateJson(`/admin/doctors/${editing.id}`, body, 'PUT'); else await postJson('/admin/doctors', body); await refresh(); setEditing(null) } catch (e) { setError(e.message) } finally { setBusy(false) }
+  }
+  return <div className="space-y-6"><PageHeader title="Clinician directory" description="Create a profile, assign it to a doctor account, then approve bookings after reviewing credentials. New profiles start without bookable hours." actions={<Button onClick={() => { setEditing({}); setError('') }}>Create clinician profile</Button>} />{error && <Alert tone="error">{error}</Alert>}<Field label="Search clinician profiles" value={query} onChange={e => setQuery(e.target.value)} />{doctors.filter(d => `${d.name} ${d.specialty} ${d.city || ''}`.toLowerCase().includes(query.toLowerCase())).map(d => <Card key={d.id}><div className="flex flex-wrap items-start justify-between gap-4"><div><Badge tone={d.approved ? 'success' : 'warning'}>{d.approved ? 'Bookings approved' : 'Not approved'}</Badge><h2 className="mt-3 text-xl font-semibold">{d.name}</h2><p className="mt-2 text-sm text-nexora-muted">{d.specialty} · {d.city || d.facility}</p><p className="mt-2 text-xs text-nexora-muted">{users.find(u => u.doctorId === d.id)?.email || 'No doctor account assigned'}</p></div><div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={() => { setEditing(d); setError('') }}>Edit profile</Button><Button variant="secondary" loading={busy} onClick={() => run(d)}>{d.approved ? 'Suspend bookings' : 'Approve bookings'}</Button></div></div></Card>)}{!doctors.length && <Card>No clinician profiles yet.</Card>}{editing && <Modal title={editing.id ? 'Edit clinician profile' : 'New clinician profile'} description="Use the clinician’s reviewed professional details. Changing a profile does not assign an account or approve bookings." onClose={() => setEditing(null)}><form onSubmit={save} className="space-y-4">{error && <Alert tone="error">{error}</Alert>}<div className="grid gap-4 sm:grid-cols-2">{[['name', 'Professional name'], ['specialty', 'Specialty'], ['credentials', 'Qualifications'], ['facility', 'Clinic or facility'], ['city', 'City'], ['npi', 'Registration number']].map(([key, label]) => <Field key={key} name={key} label={label} defaultValue={editing[key] || ''} required={key !== 'npi'} maxLength={200} />)}<Field name="experience" label="Years of experience" type="number" min="0" max="80" required defaultValue={editing.experience || 0} /><Field name="feeInr" label="Consultation fee (INR)" type="number" min="1" max="100000" required defaultValue={editing.feeInr ?? editing.price ?? ''} /></div><Field name="languages" label="Languages (comma separated)" required defaultValue={editing.languages?.join(', ') || ''} maxLength={300} /><Textarea name="bio" label="Professional introduction" required maxLength={2000} defaultValue={editing.bio || ''} /><Button type="submit" loading={busy}>Save clinician profile</Button></form></Modal>}</div>
+}
