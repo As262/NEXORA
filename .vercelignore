@@ -1,0 +1,11 @@
+.env
+.env.*
+.git
+node_modules
+server
+tests
+test-results
+artifacts
+docs
+backups
+*.md

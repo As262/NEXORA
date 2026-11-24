@@ -27,8 +27,8 @@ async function fixture(t) {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const sockets = []
   t.after(async () => { sockets.forEach(s => s.disconnect()); await new Promise(resolve => io.close(resolve)) })
-  const connect = token => new Promise((resolve, reject) => {
-    const socket = connectSocket(`http://127.0.0.1:${server.address().port}`, { transports: ['websocket'], reconnection: false, extraHeaders: { Cookie: `nexora_session=${token}` } })
+  const connect = (token, transport = 'websocket') => new Promise((resolve, reject) => {
+    const socket = connectSocket(`http://127.0.0.1:${server.address().port}`, { transports: [transport], upgrade: false, reconnection: false, extraHeaders: { Cookie: `nexora_session=${token}` } })
     sockets.push(socket)
     socket.testUser = token
     socket.once('connect', () => resolve(socket)); socket.once('connect_error', reject)
@@ -36,6 +36,16 @@ async function fixture(t) {
   const token = socket => createConsultationToken(users[socket.testUser], state.appointment, socket.testUser).token
   return { state, connect, token, join: socket => socket.timeout(3000).emitWithAck('join', { appointmentId: 'appointment', token: token(socket) }) }
 }
+
+test('HTTP polling authenticates both participants and relays WebRTC signalling', { timeout: 15000 }, async t => {
+  const f = await fixture(t)
+  const p = await f.connect('patient', 'polling'), d = await f.connect('doctor', 'polling')
+  assert.equal((await f.join(p)).ok, true)
+  assert.equal((await f.join(d)).ok, true)
+  const received = new Promise(resolve => d.once('webrtc:offer', resolve))
+  p.emit('webrtc:offer', { type: 'offer', sdp: 'v=0\r\n' })
+  assert.deepEqual(await received, { type: 'offer', sdp: 'v=0\r\n' })
+})
 
 test('consultation window boundaries use UTC instants and reject closed, in-person, invalid appointments', () => {
   const a = activeAppointment()

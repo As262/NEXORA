@@ -65,7 +65,11 @@ export function ConsultationPage() {
       catch (e) { throw new Error(e.name === 'NotAllowedError' ? 'Camera or microphone permission was denied. Allow access in your browser, then retry.' : 'Camera or microphone is unavailable. Check your devices, then retry.', { cause: e }) }
       if (disposed) { stream.getTracks().forEach(track => track.stop()); return }
       local.current.srcObject = stream
-      socket = io(import.meta.env.VITE_SOCKET_URL || window.location.origin, { withCredentials: true, autoConnect: false })
+      socket = io(import.meta.env.VITE_SOCKET_URL || window.location.origin, {
+        withCredentials: true, autoConnect: false,
+        // Keep session cookies same-origin when signalling uses an HTTP reverse proxy.
+        ...(import.meta.env.VITE_SOCKET_TRANSPORT === 'polling' ? { transports: ['polling'], upgrade: false } : {}),
+      })
       const offer = queue(async target => {
         if (!initiator || target.signalingState !== 'stable') return
         await target.setLocalDescription(await target.createOffer())

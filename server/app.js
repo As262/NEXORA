@@ -162,6 +162,7 @@ export function createApp({ db, encryption, googleVerifier, mailer, paymentProvi
   app.post('/api/v1/auth/login', async (req, res) => {
     const identifier = text(req.body.identifier, 3, 254)
     const password = text(req.body.password, 1, 128)
+    if (process.env.NODE_ENV === 'production' && ['NexoraPatient2026!', 'NexoraDoctor2026!', 'NexoraAdmin2026!'].includes(password)) throw fail(401, 'Public demo passwords are disabled on the deployed site. Use a private account.')
     const user = await c('users').findOne({ $or: [{ id: { $in: [identifier, identifier.toUpperCase()] } }, { email: identifier.toLowerCase() }] })
     if (!user || !await verifyPassword(password, user.passwordHash) || user.disabled) throw fail(401, 'The ID/email or password is incorrect.')
     return establish(user, res)

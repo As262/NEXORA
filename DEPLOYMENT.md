@@ -1,6 +1,20 @@
 # Free deployment
 
-Deploy the React frontend, Express API and Socket.IO server as **one Render Free web service**, with your existing MongoDB Atlas Free cluster. Express serves the Vite production build; relative API requests and WebSocket connections use the same domain. No Redis, paid SDK or paid file bucket is required. Clinical uploads are encrypted in MongoDB and limited to 2 MB each.
+Deploy the **backend on Render Free and frontend on Vercel Hobby**, with your existing MongoDB Atlas database. Vercel proxies `/api` and `/socket.io` to Render, keeping session cookies same-origin. Video signalling uses HTTP polling through that proxy; WebRTC carries the media. No secrets belong in Vercel frontend variables. Clinical uploads are encrypted in MongoDB and limited to 2 MB each.
+
+## Split deployment (current setup)
+
+1. Use the inner repository at `D:\Nexora\NEXORA`, remote `As262/NEXORA`. Render: Node 22, Free web service, empty root directory, build `npm ci --omit=dev`, start `npm start`, health `/api/health`.
+2. Configure the server environment from `render.yaml`. Preserve the existing encryption key and database name; use a separate deployment JWT secret. Keep `SEED_DEMO=false` and `PAYMENT_MODE=razorpay_test`.
+3. Once Render assigns its actual HTTPS URL, run `node scripts/configure-vercel.mjs https://YOUR-SERVICE.onrender.com`. This creates `vercel.json` with API/signalling rewrites, SPA fallback, private-response no-cache headers and polling transport. Commit that file before importing the frontend repository on Vercel.
+4. Vercel: Vite, Node 22, build `npm run build`, output `dist`. Leave `VITE_API_BASE_URL` and `VITE_SOCKET_URL` unset. Do not import the backend `.env` into Vercel. The generated configuration sets `VITE_SOCKET_TRANSPORT=polling`.
+5. Set Render `FRONTEND_ORIGIN` to the exact stable Vercel HTTPS origin (no trailing slash). Add the same origin to Google OAuth authorized JavaScript origins. Arbitrary preview domains are intentionally not allowed.
+6. Add Render outbound IP ranges to Atlas Network Access if required. Set Razorpay TEST webhook to the Render URL plus `/api/v1/payments/webhook/razorpay`, using the matching backend secret.
+7. Verify login/reload/logout, all role workflows, Netbanking payment/refund and webhook delivery on the deployed site. Test a two-device video call; local polling tests do not verify the hosted proxy or TURN connectivity.
+
+Production rejects the three publicly documented demo passwords. Local demo login remains unchanged. Establish a private administrator using `scripts/create-admin.mjs` before managing roles on the public site.
+
+The older combined-host instructions below remain an alternative; their frontend build command is only needed if Express also serves the website.
 
 ## Check MongoDB first
 
