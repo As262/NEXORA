@@ -553,6 +553,7 @@ export function createApp({ db, encryption, googleVerifier, mailer, paymentProvi
   app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found.' }))
   const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
   if (existsSync(dist)) { app.use(express.static(dist)); app.get('/{*path}', (_req, res) => res.sendFile(path.join(dist, 'index.html'))) }
+  else app.get('/', (_req, res) => res.json({ service: 'NEXORA API', website: origin, health: '/api/health' }))
   app.use((error, _req, res, _next) => {
     if (res.headersSent) return res.end()
     if (error.code === 11000) return res.status(409).json({ error: 'This account or slot already exists. Refresh and try again.' })

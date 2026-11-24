@@ -30,10 +30,9 @@
       "destination": "https://nexora-api-6qbg.onrender.com/socket.io/:path*"
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "destination": {
-        "service": "frontend",
-        "path": "/:path*"
+        "service": "frontend"
       }
     }
   ],

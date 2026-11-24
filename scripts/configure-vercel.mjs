@@ -17,7 +17,7 @@ const config = {
   rewrites: [
     { source: '/api/:path*', destination: `${url.origin}/api/:path*` },
     { source: '/socket.io/:path*', destination: `${url.origin}/socket.io/:path*` },
-    { source: '/:path*', destination: { service: 'frontend', path: '/:path*' } },
+    { source: '/(.*)', destination: { service: 'frontend' } },
   ],
   headers: [
     { source: '/(.*)', headers: [
