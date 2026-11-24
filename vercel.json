@@ -6,7 +6,13 @@
       "framework": "vite",
       "installCommand": "npm ci --include=dev",
       "buildCommand": "npm run build",
-      "outputDirectory": "dist"
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/((?!assets/).*)",
+          "destination": "/index.html"
+        }
+      ]
     }
   },
   "build": {
@@ -24,8 +30,11 @@
       "destination": "https://nexora-api-6qbg.onrender.com/socket.io/:path*"
     },
     {
-      "source": "/((?!api(?:/|$)|socket\\.io(?:/|$)).*)",
-      "destination": "/index.html"
+      "source": "/:path*",
+      "destination": {
+        "service": "frontend",
+        "path": "/:path*"
+      }
     }
   ],
   "headers": [

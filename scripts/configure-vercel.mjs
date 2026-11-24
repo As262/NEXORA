@@ -11,12 +11,13 @@ const config = {
     root: '.', framework: 'vite',
     installCommand: 'npm ci --include=dev',
     buildCommand: 'npm run build', outputDirectory: 'dist',
+    rewrites: [{ source: '/((?!assets/).*)', destination: '/index.html' }],
   } },
   build: { env: { VITE_SOCKET_TRANSPORT: 'polling' } },
   rewrites: [
     { source: '/api/:path*', destination: `${url.origin}/api/:path*` },
     { source: '/socket.io/:path*', destination: `${url.origin}/socket.io/:path*` },
-    { source: '/((?!api(?:/|$)|socket\\.io(?:/|$)).*)', destination: '/index.html' },
+    { source: '/:path*', destination: { service: 'frontend', path: '/:path*' } },
   ],
   headers: [
     { source: '/(.*)', headers: [
