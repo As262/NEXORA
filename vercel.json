@@ -26,6 +26,10 @@
       "destination": "https://nexora-api-6qbg.onrender.com/api/:path*"
     },
     {
+      "source": "/socket.io/(.*)",
+      "destination": "https://nexora-api-6qbg.onrender.com/socket.io/$1"
+    },
+    {
       "source": "/socket.io/:path*",
       "destination": "https://nexora-api-6qbg.onrender.com/socket.io/:path*"
     },
@@ -77,6 +81,23 @@
     },
     {
       "source": "/socket.io/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/socket.io/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

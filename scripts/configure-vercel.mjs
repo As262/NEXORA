@@ -16,6 +16,7 @@ const config = {
   build: { env: { VITE_SOCKET_TRANSPORT: 'polling' } },
   rewrites: [
     { source: '/api/:path*', destination: `${url.origin}/api/:path*` },
+    { source: '/socket.io/(.*)', destination: `${url.origin}/socket.io/$1` },
     { source: '/socket.io/:path*', destination: `${url.origin}/socket.io/:path*` },
     { source: '/(.*)', destination: { service: 'frontend' } },
   ],
@@ -26,7 +27,7 @@ const config = {
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
     ] },
-    ...['/api/:path*', '/socket.io/:path*'].map(source => ({ source, headers: [
+    ...['/api/:path*', '/socket.io/:path*', '/socket.io/(.*)'].map(source => ({ source, headers: [
       { key: 'Cache-Control', value: 'private, no-store' },
       { key: 'CDN-Cache-Control', value: 'no-store' },
       { key: 'Vercel-CDN-Cache-Control', value: 'no-store' },
