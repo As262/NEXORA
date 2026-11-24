@@ -7,10 +7,11 @@ if (url.protocol !== 'https:' || !url.hostname.endsWith('.onrender.com') || url.
 }
 const config = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
-  framework: 'vite',
-  installCommand: 'npm ci --include=dev',
-  buildCommand: 'npm run build',
-  outputDirectory: 'dist',
+  services: { frontend: {
+    root: '.', framework: 'vite',
+    installCommand: 'npm ci --include=dev',
+    buildCommand: 'npm run build', outputDirectory: 'dist',
+  } },
   build: { env: { VITE_SOCKET_TRANSPORT: 'polling' } },
   rewrites: [
     { source: '/api/:path*', destination: `${url.origin}/api/:path*` },
