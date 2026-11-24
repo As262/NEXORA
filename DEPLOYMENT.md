@@ -4,6 +4,18 @@ Deploy the **backend on Render Free and frontend on Vercel Hobby**, with your ex
 
 ## Split deployment (current setup)
 
+Deployment created on 24 November 2026 under `vermadevansh0001@gmail.com`:
+
+- Frontend: https://nexora-health-iota.vercel.app (Vercel Hobby, Production).
+- Backend: https://nexora-api-6qbg.onrender.com (Render Free).
+- Render service: `srv-dc2qcdl9fdbs738ehi8g`.
+- Vercel project: `nexora-health`, scope `devanshverma21s-projects`.
+- Render automatic deployment is off; Vercel was deployed via CLI and is not Git-linked. Pushes alone do not publish updates.
+- Reminders are disabled on the hosted instance during the transition to avoid running another worker against the shared local database.
+- Add `https://nexora-health-iota.vercel.app` to Google OAuth authorized JavaScript origins.
+- Razorpay TEST webhook URL: `https://nexora-api-6qbg.onrender.com/api/v1/payments/webhook/razorpay`. Configure the secret already stored in the backend environment and subscribe to payment/order/refund events handled by `server/payments.js`.
+- Hosted Google sign-in, proxy cookie persistence, provider webhook delivery and two-device video still require live browser verification. Provider build readiness is not an end-to-end test result.
+
 1. Use the inner repository at `D:\Nexora\NEXORA`, remote `As262/NEXORA`. Render: Node 22, Free web service, empty root directory, build `npm ci --omit=dev`, start `npm start`, health `/api/health`.
 2. Configure the server environment from `render.yaml`. Preserve the existing encryption key and database name; use a separate deployment JWT secret. Keep `SEED_DEMO=false` and `PAYMENT_MODE=razorpay_test`.
 3. Once Render assigns its actual HTTPS URL, run `node scripts/configure-vercel.mjs https://YOUR-SERVICE.onrender.com`. This creates `vercel.json` with API/signalling rewrites, SPA fallback, private-response no-cache headers and polling transport. Commit that file before importing the frontend repository on Vercel.
