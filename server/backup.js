@@ -15,19 +15,22 @@ export async function exportBackup(db, key) {
   const names = (await db.listCollections({}, { nameOnly: true }).toArray()).map(c => c.name).filter(n => !excluded.has(n) && validName(n))
   const indexes = Object.fromEntries(await Promise.all(names.map(async name => [name, await db.collection(name).indexes()])))
   const session = db.client.startSession()
+  const snapshotDeadline = AbortSignal.timeout(60000)
   let collections
   try {
     await session.withTransaction(async () => {
       collections = []
       let bytes = 0
       for (const name of names) {
-        const documents = await db.collection(name).find({}, { session }).toArray()
+        const documents = await db.collection(name).find({}, { session, signal: snapshotDeadline }).toArray()
         const data = BSON.EJSON.stringify(documents, { relaxed: false })
         bytes += Buffer.byteLength(data)
         if (bytes > 100 * 1024 * 1024) throw new Error('Backup exceeds 100 MB; use MongoDB Database Tools for larger installations.')
         collections.push({ name, data, indexes: indexes[name] })
       }
-    }, { readConcern: { level: 'snapshot' }, timeoutMS: 60000 })
+    // The transaction timeout propagates maxTimeMS to getMore, which Atlas
+    // rejects for ordinary cursors. Bound the cursor reads with a signal.
+    }, { readConcern: { level: 'snapshot' }, maxCommitTimeMS: 5000 })
   } finally { await session.endSession() }
   return cipher.encrypt({ format: 'nexora-backup-v1', createdAt: new Date().toISOString(), source: db.databaseName, collections })
 }

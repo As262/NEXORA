@@ -39,9 +39,13 @@ npm run retention:review
 
 Retention review reports old delivery jobs only; it deletes nothing. Clinical record deletion requires an explicit reviewed policy and authorization.
 
+The educational deployment is for synthetic care data. At the end of the evaluation, review temporary test accounts, appointments, chats, and uploaded files by their test identifiers. Revoke access first, preserve only the evidence needed for grading, and remove the identified fixtures after the project owner approves. Keep encrypted backup artifacts for at most 14 days for the demo. Review completed, suppressed, and failed reminder jobs after 90 days. Clinical records and audit logs have no automatic deletion rule. A production retention policy requires a separate decision before collecting real patient data.
+
 ## Consultation files and prescription integrity
 
 Participants can share bounded PDF/PNG/JPEG attachments during the valid video consultation window. Files are encrypted, downloaded as attachments and limited to twenty files per consultation. A magic-byte check rejects obvious type spoofing but is not antivirus scanning. Uploaded files remain untrusted.
+
+The demo stores encrypted attachments in Atlas and serves them through session-authenticated, audited download routes. This differs from the assignment's private bucket and short-lived signed-URL design.
 
 New prescriptions include a server HMAC integrity signature; authenticated patients and their assigned clinician can verify it. Keep `PRESCRIPTION_SIGNING_KEY` stable and private. An older unsigned prescription is explicitly identified as unsigned. Optional PKCS#12 PDF signing is separately available using PDF_SIGNING_P12_BASE64 and PDF_SIGNING_P12_PASSWORD. Neither an HMAC nor a configured service certificate establishes certified clinician identity, EPCS approval or pharmacy transmission. The clinic-maintained medicine catalog supplies names/strength/forms only; clinicians provide and verify all treatment decisions.
 

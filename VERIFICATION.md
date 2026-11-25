@@ -1,5 +1,15 @@
 # Verification — 20 November 2026
 
+## Deployed acceptance checks — 25 November 2026
+
+- The Vercel site and Render API passed the live smoke check against Atlas. Real Google sign-in opened the patient dashboard and survived a refresh.
+- Razorpay Test Mode Netbanking confirmed a ₹120 booking. Cancellation released the slot. Razorpay processed the full refund, and the application did not duplicate it. The deployed webhook receiver processed `payment.authorized`, `payment.captured`, `order.paid`, and `refund.processed`. An earlier Paylater refund remains unresolved.
+- Metered TURN exchanged data with both peers forced to use the relay. The project owner separately confirmed two-way audio and video on a phone using mobile data and a computer using Wi-Fi.
+- Private evaluator doctor and admin accounts signed in to the live backend and loaded their workspaces. The admin could access the payment ledger, the doctor was denied that admin route, and the approved demo doctor had bookable slots. Credentials are provided privately.
+- A deployed prescription PDF passed independent digest and signature verification using a self-signed educational certificate. The live Atlas snapshot restored successfully into an isolated local database. Scheduled off-site backups still need a private destination.
+- The deployed Render worker delivered an in-app reminder for a synthetic appointment. External email and SMS delivery have yet to be configured and tested.
+- The submission audit passed 69 backend tests, 23 browser tests, lint, and the production build. The historical sections below describe earlier runs.
+
 ## Passed
 
 - **Atlas:** connected successfully to database `nexora`; startup created the application collections and indexes.

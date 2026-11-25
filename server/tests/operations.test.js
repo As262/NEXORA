@@ -11,6 +11,8 @@ test('encrypted snapshot restores dates/indexes into a fresh database and exclud
   try {
     const source = client.db('source'), target = client.db('source_restore_test')
     await source.collection('users').insertOne({ id: 'private-user', at: new Date('2026-11-09T10:00:00Z') })
+    // MongoDB's initial find batch is limited to 101 documents.
+    await source.collection('users').insertMany(Array.from({ length: 110 }, (_, index) => ({ id: `fixture-${index}` })))
     await source.collection('users').createIndex({ id: 1 }, { unique: true })
     await source.collection('sessions').insertOne({ secret: 'must-not-restore' })
     const key = 'backup-test-random-key-with-more-than-32-characters'
@@ -21,7 +23,7 @@ test('encrypted snapshot restores dates/indexes into a fresh database and exclud
     await assert.rejects(restoreBackup(target, archive, 'wrong-key-with-at-least-32-characters'))
     await assert.rejects(restoreBackup(source, archive, key), /separate database/)
     const restored = await restoreBackup(target, archive, key)
-    assert.equal(restored.documents, 1)
+    assert.equal(restored.documents, 111)
     assert.equal((await target.collection('users').findOne({ id: 'private-user' })).at.toISOString(), '2026-11-09T10:00:00.000Z')
     assert.equal(await target.collection('sessions').countDocuments(), 0)
     await assert.rejects(target.collection('users').insertOne({ id: 'private-user' }), e => e.code === 11000)

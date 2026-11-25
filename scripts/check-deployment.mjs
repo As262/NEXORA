@@ -15,7 +15,7 @@ for (const origin of [backend, frontend]) {
 assert.equal(JSON.parse((await get(backend)).body).service, 'NEXORA API')
 const { body: html } = await get(frontend)
 assert.match(html, /id="root"/)
-const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)].map(match => match[1])
+const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(match => match[1])
 assert.ok(assets.some(path => path.endsWith('.js')))
 assert.ok(assets.some(path => path.endsWith('.css')))
 for (const path of assets) {

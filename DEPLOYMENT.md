@@ -11,10 +11,10 @@ Deployment created on 24 November 2026 under `vermadevansh0001@gmail.com`:
 - Render service: `srv-dc2qcdl9fdbs738ehi8g`.
 - Vercel project: `nexora-health`, scope `devanshverma21s-projects`.
 - Render automatic deployment is off; Vercel was deployed via CLI and is not Git-linked. Pushes alone do not publish updates.
-- Reminders are disabled on the hosted instance during the transition to avoid running another worker against the shared local database.
+- The hosted reminder worker can deliver in-app notices while Render is awake. Configure and verify the external email and SMS providers before claiming external delivery.
 - Add `https://nexora-health-iota.vercel.app` to Google OAuth authorized JavaScript origins.
 - Razorpay TEST webhook URL: `https://nexora-api-6qbg.onrender.com/api/v1/payments/webhook/razorpay`. Configure the secret already stored in the backend environment and subscribe to payment/order/refund events handled by `server/payments.js`.
-- Hosted Google sign-in, proxy cookie persistence, provider webhook delivery and two-device video still require live browser verification. Provider build readiness is not an end-to-end test result.
+- Hosted Google sign-in and session persistence, Razorpay Test Mode webhook delivery, and a two-device video call across Wi-Fi and mobile data were verified. See VERIFICATION.md for the acceptance checks.
 
 1. Use the inner repository at `D:\Nexora\NEXORA`, remote `As262/NEXORA`. Render: Node 22, Free web service, empty root directory, build `npm ci --omit=dev`, start `npm start`, health `/api/health`.
 2. Configure the server environment from `render.yaml`. Preserve the existing encryption key and database name; use a separate deployment JWT secret. Keep `SEED_DEMO=false` and `PAYMENT_MODE=razorpay_test`.
@@ -91,7 +91,7 @@ Set its client ID in the server's `GOOGLE_CLIENT_ID`. The frontend fetches it fr
 ## Optional email and TURN
 
 - Password recovery sends a real message only when `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` are configured. A free SMTP allowance can be used; check provider limits. Without SMTP the UI reports recovery is unavailable.
-- Video uses native WebRTC and Socket.IO. Configure `TURN_URL`, `TURN_USERNAME`, and `TURN_CREDENTIAL` for relay traversal across restrictive networks. A free provider allowance or self-hosted coturn can be used; bandwidth/hosting may cost money. STUN alone is not sufficient for every network. Do not promise unlimited free relay.
+- Video uses native WebRTC and Socket.IO. The hosted demo uses the Metered Standard relay through `TURN_URL`, `TURN_USERNAME`, and `TURN_CREDENTIAL`. Enter raw comma-separated URLs in Render. Cloudflare Realtime is also supported with `CLOUDFLARE_TURN_KEY_ID` and `CLOUDFLARE_TURN_API_TOKEN`, which stay on the server and generate expiring relay credentials per room access.
 - Checkout defaults to **Razorpay test mode**, with verified captured payments and expiring slot holds. Configure its test keys and webhook secret; see PAYMENTS-AND-OPERATIONS.md. Optional verified-phone SMS reminders and certificate-based PDF signing are available as described below. Pharmacy transmission and certified EPCS remain outside this implementation.
 
 ## Validation
