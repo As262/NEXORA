@@ -24,9 +24,11 @@ export function ConsultationPage() {
   const [retry, setRetry] = useState(0)
   useEffect(() => {
     let disposed = false, admitted = false, initiator = false
-    let stream, peer, socket, renewal
+    let stream, peer, socket, renewal, connectionTimer
     let candidates = [], signals = Promise.resolve()
     const clearPeer = () => {
+      clearTimeout(connectionTimer)
+      connectionTimer = undefined
       if (peer) { peer.onconnectionstatechange = null; peer.onicecandidate = null; peer.close(); peer = null }
       candidates = []
       if (remote.current) remote.current.srcObject = null
@@ -47,9 +49,19 @@ export function ConsultationPage() {
       next.onicecandidate = event => { if (peer === next && admitted && socket.connected && event.candidate) socket.emit('webrtc:ice-candidate', event.candidate.toJSON()) }
       next.onconnectionstatechange = () => {
         if (disposed || peer !== next) return
+        if (next.connectionState === 'connected') {
+          clearTimeout(connectionTimer)
+          connectionTimer = undefined
+        }
         setStatus(next.connectionState === 'connected' ? 'Connected to your consultation partner' : `Connection: ${next.connectionState}`)
         if (next.connectionState === 'failed') stop('Video connection failed. Retry the connection; restricted networks may require a configured TURN relay.')
       }
+    }
+    const watchConnection = target => {
+      clearTimeout(connectionTimer)
+      connectionTimer = setTimeout(() => {
+        if (peer === target && target.connectionState !== 'connected') stop('The devices joined the room, but audio and video could not connect. Retry on both devices.')
+      }, 25000)
     }
     // SDP and ICE operations must retain their peer generation and run in order.
     const queue = fn => (...args) => {
@@ -72,6 +84,7 @@ export function ConsultationPage() {
       })
       const offer = queue(async target => {
         if (!initiator || target.signalingState !== 'stable') return
+        watchConnection(target)
         await target.setLocalDescription(await target.createOffer())
         if (target === peer && admitted && socket.connected) socket.emit('webrtc:offer', target.localDescription.toJSON())
       })
@@ -98,6 +111,7 @@ export function ConsultationPage() {
       })
       const drain = async target => { while (candidates.length && target === peer) await target.addIceCandidate(candidates.shift()) }
       socket.on('webrtc:offer', queue(async (target, description) => {
+        watchConnection(target)
         await target.setRemoteDescription(description); await drain(target)
         await target.setLocalDescription(await target.createAnswer())
         if (target === peer && admitted && socket.connected) socket.emit('webrtc:answer', target.localDescription.toJSON())

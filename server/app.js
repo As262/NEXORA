@@ -17,7 +17,7 @@ import { registerPaymentRoutes, paymentMode, testPaymentReady } from './payments
 import { registerClinicalRoutes, signPrescription, verifyPrescription, decodeUpload } from './clinical-features.js'
 import { registerMedicineRoutes } from './medicines.js'
 import { registerDoctorProfileRoutes } from './doctor-profiles.js'
-import { createConsultationToken, consultationIceServers, consultationTransportDiagnostics } from './consultation-access.js'
+import { createConsultationToken, consultationTransport } from './consultation-access.js'
 import { registerSmsRoutes } from './sms.js'
 import { signPrescriptionPdf } from './pdf-signing.js'
 
@@ -523,7 +523,8 @@ export function createApp({ db, encryption, googleVerifier, mailer, paymentProvi
     if (!consultationOpen(a)) throw fail(403, 'Video rooms open 15 minutes before the appointment and close 30 minutes after its end. In-person appointments have no video room.')
     await availableDoctor(a.doctorId)
     await audit(req.user, 'Joined consultation', a.id)
-    res.json({ appointment: visibleAppointment(a), iceServers: consultationIceServers(), transport: consultationTransportDiagnostics(), messages: (await c('messages').find({ appointmentId: a.id }).sort({ createdAt: 1 }).limit(200).toArray()).map(m => ({ id: m.id, name: m.name, text: encryption.decrypt(m.encrypted), createdAt: m.createdAt })) })
+    const connection = await consultationTransport()
+    res.set('Cache-Control', 'private, no-store').json({ appointment: visibleAppointment(a), ...connection, messages: (await c('messages').find({ appointmentId: a.id }).sort({ createdAt: 1 }).limit(200).toArray()).map(m => ({ id: m.id, name: m.name, text: encryption.decrypt(m.encrypted), createdAt: m.createdAt })) })
   })
   app.post('/api/v1/consults/:id/token', guard('patient', 'doctor'), async (req, res) => {
     const a = await ownAppointment(req, req.params.id)

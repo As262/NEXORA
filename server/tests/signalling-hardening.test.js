@@ -5,9 +5,22 @@ import { io as connectSocket } from 'socket.io-client'
 import jwt from 'jsonwebtoken'
 import { attachSignalling } from '../signalling.js'
 import { consultationOpen } from '../scheduling.js'
-import { createConsultationToken, verifyConsultationToken, consultationIceServers, consultationTransportDiagnostics } from '../consultation-access.js'
+import { createConsultationToken, verifyConsultationToken, consultationIceServers, consultationTransportDiagnostics, consultationTransport } from '../consultation-access.js'
 
 process.env.JWT_SECRET = 'signalling-test-session-secret-longer-than-32'
+
+test('Cloudflare TURN returns only short-lived relay credentials to the client', async () => {
+  const env = { CLOUDFLARE_TURN_KEY_ID: 'test-key', CLOUDFLARE_TURN_API_TOKEN: 'server-only-token' }
+  const result = await consultationTransport(env, async (url, options) => {
+    assert.equal(url, 'https://rtc.live.cloudflare.com/v1/turn/keys/test-key/credentials/generate-ice-servers')
+    assert.equal(options.headers.Authorization, 'Bearer server-only-token')
+    assert.equal(JSON.parse(options.body).ttl, 7200)
+    return Response.json({ iceServers: [{ urls: ['turns:turn.cloudflare.com:443?transport=tcp', 'turn:turn.cloudflare.com:53'], username: 'relay-user', credential: 'relay-password' }] }, { status: 201 })
+  })
+  assert.equal(result.transport.relayConfigured, true)
+  assert.deepEqual(result.iceServers[1], { urls: ['turns:turn.cloudflare.com:443?transport=tcp'], username: 'relay-user', credential: 'relay-password' })
+  assert.doesNotMatch(JSON.stringify(result), /server-only-token/)
+})
 
 const activeAppointment = () => ({ id: 'appointment', patientId: 'patient', doctorId: 'doctor-profile', active: true, status: 'confirmed', mode: 'HD video consultation', startAt: new Date(Date.now() - 60000), endAt: new Date(Date.now() + 29 * 60000) })
 async function fixture(t) {
