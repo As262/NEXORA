@@ -6,8 +6,9 @@
 - Razorpay Test Mode Netbanking confirmed a ₹120 booking. Cancellation released the slot. Razorpay processed the full refund, and the application did not duplicate it. The deployed webhook receiver processed `payment.authorized`, `payment.captured`, `order.paid`, and `refund.processed`. An earlier Paylater refund remains unresolved.
 - Metered TURN exchanged data with both peers forced to use the relay. The project owner separately confirmed two-way audio and video on a phone using mobile data and a computer using Wi-Fi.
 - Private evaluator doctor and admin accounts signed in to the live backend and loaded their workspaces. The admin could access the payment ledger, the doctor was denied that admin route, and the approved demo doctor had bookable slots. Credentials are provided privately.
-- A deployed prescription PDF passed independent digest and signature verification using a self-signed educational certificate. The live Atlas snapshot restored successfully into an isolated local database. Scheduled off-site backups still need a private destination.
+- A deployed prescription PDF passed independent digest and signature verification using a self-signed educational certificate. The live Atlas snapshot restored successfully into an isolated local database. The team chose to omit scheduled backups from the prototype deployment.
 - The deployed Render worker delivered an in-app reminder for a synthetic appointment. External email and SMS delivery have yet to be configured and tested.
+- Two additional synthetic doctors and three synthetic patients passed hosted sign-in. The doctors' saved hours appeared in each patient workspace and matched the live slot endpoint. The patient Appointments page links from each available doctor's next slot to the booking form. Test credentials are shared privately.
 - The submission audit passed 69 backend tests, 23 browser tests, lint, and the production build. The historical sections below describe earlier runs.
 
 ## Passed

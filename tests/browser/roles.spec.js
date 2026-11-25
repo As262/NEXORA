@@ -35,7 +35,10 @@ for (const role of ['patient', 'doctor', 'admin']) test(`${role}: login, reload,
 })
 test('patient books selected slot, reloads, reschedules and cancels through the UI', async ({ page }) => {
   await login(page, 'patient')
-  await page.goto('/patient/booking/dr-elena-rostova')
+  await page.goto('/patient/appointments')
+  const availability = page.getByRole('region', { name: 'Doctor availability' })
+  await expect(availability.getByText(/\d{4}-\d{2}-\d{2} · \d{2}:\d{2} [AP]M IST/)).toBeVisible()
+  await availability.getByRole('link', { name: /Choose a time with Dr\. Elena Rostova/ }).click()
   await expect(page.getByLabel('Appointment date')).not.toHaveValue('')
   const date = await page.getByLabel('Appointment date').inputValue()
   const options = await page.getByLabel('Appointment time').locator('option').allTextContents()
