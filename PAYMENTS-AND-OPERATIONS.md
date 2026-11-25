@@ -2,9 +2,9 @@
 
 The application defaults to `PAYMENT_MODE=razorpay_test`. Missing test keys disable checkout with an explanatory message. `PAYMENT_MODE=demo` is reserved for the explicitly requested disposable demo and existing test fixtures; it bypasses the gateway and is not a payment test.
 
-## Configure the gateway later
+## Configure a test gateway
 
-The user chose mocked gateway tests first. No actual Razorpay charge or refund has been performed by this implementation run.
+The deployed Test Mode gateway passed Netbanking capture, webhook delivery and full refund. See [deployed payment evidence](RAZORPAY-LIVE-TEST.md) for results and exceptions. Use these steps when setting up a separate environment.
 
 1. In Razorpay Test mode, generate API keys. Put `RAZORPAY_KEY_ID` (`rzp_test_…`) and `RAZORPAY_KEY_SECRET` in the private `.env`. Live keys are rejected. Restart the backend after editing environment variables.
 2. `RAZORPAY_WEBHOOK_SECRET` is a separate private value, generated locally. Copy that value into the Test-mode webhook configuration. Do not reuse the API secret.
@@ -18,7 +18,7 @@ Official references: [Standard Checkout integration](https://razorpay.com/docs/p
 
 - The server computes fees from the clinician's `feeInr` value and stores payment amounts as integer paise. Seed catalog price numbers become intentional INR test fees; this is not a USD-to-INR conversion. Review clinic fees before any future live-money project.
 - Checkout holds both the clinician's time, including its buffer, and the patient's consultation time for up to ten minutes, ending sooner if the appointment starts. MongoDB transactions serialize conflicting schedule changes.
-- A repeated request identifier cannot create another booking or change the booking details. The browser stores only an account-scoped non-secret checkout reference for recovery.
+- A repeated request identifier cannot create another booking or change the booking details. Checkout stores the non-secret payment reference, request ID and public Razorpay test key ID in account-scoped tab storage. The browser reconciles the order before resuming checkout while its hold is active.
 - A callback signature alone is insufficient. The backend also fetches the payment/order and verifies their identity, amount, currency and captured/paid state. Webhooks verify raw-body HMAC signatures and use idempotent state transitions.
 - Expired/cancelled holds do not become confirmed when a late payment arrives. Captured money enters refund review instead. A confirmed appointment never expires as a hold.
 - Cancellation of a captured test appointment releases its slot and requests refund review. Admins use **Test payments & refunds** to submit a full test refund or reconcile its outcome. Ambiguous submissions are not automatically repeated; inspect the provider dashboard if reconciliation cannot resolve them.

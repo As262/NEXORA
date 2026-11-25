@@ -1,26 +1,20 @@
-# Requirements review — 20 November 2026
+# NEXORA Requirements Review
 
-Source: `C:\Users\HP\Downloads\Project 17 - Telemedicine & Doctor Appointment Platform with Video Consults.docx.pdf` (all three pages reviewed). This is a comparison with the supplied assignment, not a claim of healthcare compliance.
+Reviewed against the three-page Project 17 assignment, Telemedicine and Doctor Appointment Platform with Video Consults. Current through 25 November 2026.
 
-| Assignment requirement | Implementation and verification boundary |
+| Assignment area | Implementation and evidence |
 | --- | --- |
-| Patient/doctor/admin access | Server-enforced roles, patient-first self-registration and Google registration. Admin role changes assign a doctor profile and revoke prior sessions. Real Google consent still needs an authorized-origin/account check; mocked verification is not real consent. |
-| Doctor discovery | Approved, assigned doctor directory; specialty, city/facility, language, fee, rating, and next-available filters. Removed simulated voice/rapid-triage controls and invented specialist counts. Catalog qualifications and ratings remain seeded demonstration data. |
-| Time-zone-safe availability and double-booking prevention | IST schedules and UTC timestamps. Transactional overlap protection, versioned rescheduling, 30/60-minute duration, 0/30-minute buffers and leave dates are implemented and tested. Existing visits and buffers cannot be invalidated by schedule edits. |
-| Booking, rescheduling, cancellation | Real persisted appointments; current-version reschedule and explicit join/completion windows. Razorpay TEST hold/order/capture verification, idempotent callbacks/webhooks, expiry, cancellation, refund review and reconciliation are implemented. Provider responses were mocked; actual test-account checkout remains to be verified. |
-| Video, waiting room and chat | Authenticated WebRTC signalling, two-party rooms, chat persistence, time-window checks and session termination. Local synthetic-media tests are available. Encrypted consultation file sharing and authenticated downloads are implemented, uploads limited to participants within the consultation window; completed consultation attachments remain available to their authorized participants. |
-| Prescriptions and records | Encrypted records, private downloads and generated prescription PDFs. Clinic-managed medicine catalog and authenticated HMAC record-integrity verification are implemented. Optional PKCS#12 document signing is implemented and cryptographically tested; no trusted clinician certificate is configured. Patient allergies/history and explicit record sharing/revocation are implemented. Pharmacy transmission remains external. |
-| Notifications and doctor dashboard | In-app notifications and appointment/prescription history. SMTP password recovery is configurable. Durable in-app/optional email reminder jobs, user preferences and test payment ledger are implemented. Worker retries and stale-appointment suppression are tested. Optional Twilio SMS includes phone verification and explicit opt-in; provider delivery is mocked in tests. Provider credentials and an awake worker are required for timed delivery. |
-| Encryption, access auditing and isolation rubric | Encrypted clinical fields, role/ownership checks and access audit events are implemented and covered by backend integration tests. These tests do not establish legal compliance or assess an external hosting account's configuration. |
-| Deployment rubric | Free Render deployment files prepared. Assignment specifically requires an actual live consultation between two devices on different networks to prove TURN relay. This has not been verified; local fake-media tests do not satisfy that rubric. |
-| Retention, backups and private file storage | Files encrypted in MongoDB with authenticated access. Encrypted snapshot export and restore into a separate empty database pass an isolated recovery test. Retention is report-only; no automatic clinical deletion. An opt-in private-repository encrypted backup workflow is prepared; enabling it, external recovery drills and TURN/email configuration remain deployment tasks. |
+| Patient, doctor and admin access | Server-enforced roles, patient-first registration, Google sign-in and admin-managed role changes with session revocation. The three demo roles opened their deployed workspaces. Real Google sign-in opened the patient dashboard. |
+| Doctor discovery | Approved assigned profiles with specialty, city/facility, language, fee, rating and next-available filters. Catalog qualifications and ratings use synthetic demo data. |
+| Scheduling and double-booking prevention | Recurring IST availability and UTC timestamps, transaction-protected overlaps, versioned rescheduling, slot duration, buffer and leave rules. Live booking, rescheduling and cancellation were verified. Backend tests cover cross-operation conflicts. |
+| Payments | Razorpay Test Mode Netbanking confirmed deployed bookings. The deployed webhook and full Netbanking refunds passed. Test failures and expired holds leave the slot available to another patient. The deployed checkout recovery fix preserves the order across reload. See the [payment evidence and exceptions](RAZORPAY-LIVE-TEST.md). |
+| Video, waiting room, chat and file sharing | Authenticated WebRTC and Socket.IO, time-limited participant access, chat and encrypted file sharing. A live call worked across Wi-Fi and mobile data. Automated browser tests cover chat, attachment exchange and reconnect with synthetic media. |
+| Prescriptions and health records | Medicine catalog, clinical history, allergies, encrypted uploads, explicit consent and revocation, and private downloads. A deployed prescription PDF was verified with the educational service certificate. |
+| Dashboard and notifications | Doctor appointment history and test payment ledger, patient in-app notifications and reminders. The hosted in-app reminder passed. The team handles external email and SMS reminders separately. |
+| Encryption, record access and auditing | Encrypted clinical fields, role and ownership checks, and audited document access. Automated tests cover patient isolation, unauthorized downloads and sharing revocation. |
+| Deployment | The [live Vercel frontend](https://nexora-health-iota.vercel.app) proxies to Render with MongoDB Atlas. Metered TURN passed a relay-only exchange and the project owner confirmed a live call across different networks. |
+| Retention, backups and storage | Documented manual retention review and an isolated encrypted snapshot restore. The team omitted scheduled backups for the prototype. Encrypted Atlas storage and audited authenticated downloads implement the file vault. The deployment blueprint describes a private bucket with expiring signed URLs. |
 
-## Verification and remaining checks
+The submission regression run passed **69 backend tests, 24 Chromium tests, lint, and the production build**. [Verification and reproduction steps](VERIFICATION.md)
 
-- Passed: backend suite including concurrent scheduling, role changes and signalling revocation (see current totals in VERIFICATION.md).
-- Passed: browser suite including `tests/browser/frontend-review.spec.js` (see current totals in VERIFICATION.md): actual directory counts, filters, repeated search, unknown/empty doctor directory, admin promotion/demotion and session revocation.
-- Mocked Razorpay provider integration and browser checkout flows passed; actual Test-mode account checkout/webhooks/refund still require configuration.
-- Real Google consent from each configured deployment origin.
-- Live HTTPS two-device call on different networks with TURN configured.
-
-Do not report the entire assignment complete while the unimplemented or externally unverified items above remain. AI triage, pharmacy integration and laboratory booking are listed as stretch goals in the assignment and are not represented as working controls.
+Pharmacy integration, AI symptom triage, laboratory booking, and expanded audit reporting are assignment stretch goals. This deployment is an educational prototype using synthetic data.

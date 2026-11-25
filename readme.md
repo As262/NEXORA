@@ -2,6 +2,13 @@
 
 React/Vite frontend with an Express + MongoDB backend for patient, doctor and administrator workspaces. The original visual references remain in `stitch/`.
 
+## Evaluator handoff
+
+- Open the [deployed site](https://nexora-health-iota.vercel.app). Use Google sign-in for a patient workspace or request the private patient, doctor and admin demo credentials from the team.
+- Book an available slot with a demo doctor using **Netbanking** in Razorpay Test Mode. Verify it in both appointment lists. To demonstrate a refund, cancel the visit and open **Test payments & refunds** as an administrator.
+- Use a scheduled demo visit to demonstrate video on two devices. The waiting room opens 15 minutes before the scheduled start. The doctor can then complete a visit and issue a prescription for the patient to download.
+- Review the [verified results](VERIFICATION.md), [assignment coverage](REQUIREMENTS-REVIEW.md), [payment exceptions](RAZORPAY-LIVE-TEST.md), and [team viva guide](docs/viva/NEXORA_Team_Viva_Guide.pdf).
+
 ## Start
 
 Use Node 22. Copy `.env.example` to `.env` only if you do not already have a configured file. Set your Atlas URI, database `nexora`, independent session/encryption secrets and Google web client ID.
@@ -38,12 +45,12 @@ Tests use disposable real MongoDB instances and never touch your Atlas data. Bro
 
 ## Deployment and boundaries
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) and the root `render.yaml` for one free Render service using Atlas. Production starts with `npm start` after `npm run build`; Express serves frontend, API and signalling from one origin.
+The deployed frontend runs on Vercel, with the API and signalling server on Render, persistent data on MongoDB Atlas, and video relay through Metered TURN. See [Deployment](DEPLOYMENT.md) for the split deployment and the alternate single-origin setup.
 
-Checkout defaults to Razorpay TEST mode with expiring holds, server verification and refund reconciliation. See PAYMENTS-AND-OPERATIONS.md for keys, webhooks and operational setup. Tests use a mocked gateway; real provider transactions remain unverified. SMTP must be configured for actual password recovery email. Reliable video across restrictive networks requires TURN credentials. Optional verified-phone SMS reminders and certificate-based PDF signing are implemented but require provider/certificate configuration. Wearable telemetry, pharmacy transmission and certified EPCS are not implemented. This educational project is not a certified healthcare service. Live Google consent and two-device cross-network video need final verification with configured external services.
+Checkout uses Razorpay Test Mode with expiring holds, verified captures and admin refund reconciliation. See [Payments and operations](PAYMENTS-AND-OPERATIONS.md) for provider setup. Evaluator accounts and clinical records use synthetic data. External email and SMS reminder delivery is assigned separately within the team.
 
 Keep `.env` out of Git. Preserve `ENCRYPTION_KEY` across environments sharing the same database, otherwise encrypted records cannot be decrypted.
 
 The reusable implementation prompt is in [IMPLEMENTATION-PROMPT.md](IMPLEMENTATION-PROMPT.md). Updated features include consultation attachments, prescription integrity verification, clinic medicine catalog, duration/buffer/leaves, reminder jobs, test payment ledgers and encrypted backup/restore.
 
-Route inventory: [ROUTES.md](ROUTES.md). Current test evidence: [VERIFICATION.md](VERIFICATION.md). Reusable implementation prompt: [IMPLEMENTATION-PROMPT.md](IMPLEMENTATION-PROMPT.md).
+See the [route inventory](ROUTES.md) for API details.
