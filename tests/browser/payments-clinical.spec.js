@@ -52,6 +52,43 @@ test('mock Razorpay SDK load failure allows retry and closed checkout does not c
   await expect(page.getByRole('heading', { name: 'Booking confirmed' })).toHaveCount(0)
   expect(orders).toBe(1)
 })
+test('stalled Razorpay checkout can be closed and the same held order resumed after reload', async ({ page }) => {
+  let orders = 0, reconciles = 0
+  const payment = { id: 'mock-stall', status: 'awaiting_payment', amount: 12000, currency: 'INR', orderId: 'order_stall', holdExpiresAt: new Date(Date.now() + 600000).toISOString() }
+  await page.clock.install()
+  await page.route('**/api/v1/config', route => route.fulfill({ json: { paymentMode: 'razorpay_test', paymentReady: true } }))
+  await page.route('https://checkout.razorpay.com/v1/checkout.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.Razorpay = class {
+      constructor(options) { this.options = options }
+      on() {}
+      open() {
+        this.panel = document.createElement('div'); this.panel.textContent = 'Mock loading ' + this.options.order_id;
+        Object.assign(this.panel.style, {position:'fixed', inset:'0', zIndex:'2147483647', background:'white'});
+        document.body.append(this.panel);
+      }
+      close() { this.panel.remove(); this.options.modal.ondismiss() }
+    }`,
+  }))
+  await page.route('**/api/v1/payments/orders', route => { orders++; return route.fulfill({ json: { payment, keyId: 'rzp_test_mock' } }) })
+  await page.route('**/api/v1/payments/mock-stall', route => route.fulfill({ json: { payment } }))
+  await page.route('**/api/v1/payments/mock-stall/reconcile', route => { reconciles++; return route.fulfill({ json: { payment } }) })
+  await booking(page)
+  await page.getByRole('button', { name: 'Pay with Razorpay' }).click()
+  await expect(page.getByText('Mock loading order_stall')).toBeVisible()
+  await page.clock.fastForward(21_000)
+  await page.getByRole('button', { name: 'Close checkout and check payment' }).click()
+  await expect(page.getByText('Mock loading order_stall')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Resume checkout' })).toBeEnabled()
+
+  await page.reload()
+  await expect(page.getByText('Payment reference: mock-stall')).toBeVisible()
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Resume checkout' }).click()
+  await expect(page.getByText('Mock loading order_stall')).toBeVisible()
+  expect(orders).toBe(1)
+  expect(reconciles).toBe(2)
+})
 test('reminder preference persists and unsigned legacy prescription is identified', async ({ page }) => {
   await login(page)
   await page.goto('/patient/settings')
