@@ -134,9 +134,36 @@ export function ConnectedAvailability() {
   const [settings, setSettings] = useState({ slotMinutes: 30, bufferMinutes: 0, leavesText: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [saved, setSaved] = useState(false)
   useEffect(() => { setRules(availability.map(r => ({ ...r, blocksText: r.blocks.join(', ') }))) }, [availability])
   useEffect(() => { if (scheduleSettings) setSettings({ slotMinutes: scheduleSettings.slotMinutes || 30, bufferMinutes: scheduleSettings.bufferMinutes || 0, leavesText: (scheduleSettings.leaves || []).join(', ') }) }, [scheduleSettings])
-  return <div className="space-y-6"><PageHeader title="Weekly availability" description="Recurring appointments in Asia/Kolkata (IST). Use 09:00 AM – 12:00 PM intervals, separated by commas. Existing bookings and payment holds are protected from conflicting edits." /><ErrorMessage error={error} /><Card><form className="space-y-4" onSubmit={async e => { e.preventDefault(); setBusy(true); setError(''); try { await mutate('/availability', { availability: rules.map(({ blocksText, ...r }) => ({ ...r, blocks: blocksText.split(',').map(v => v.trim()).filter(Boolean) })), slotMinutes: Number(settings.slotMinutes), bufferMinutes: Number(settings.bufferMinutes), leaves: settings.leavesText.split(',').map(v => v.trim()).filter(Boolean) }, 'PUT') } catch (e) { setError(e.message) } finally { setBusy(false) } }}><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm text-nexora-muted">Appointment duration<select aria-label="Appointment duration" value={settings.slotMinutes} onChange={e => setSettings(v => ({ ...v, slotMinutes: e.target.value }))} className="ml-3 rounded-lg bg-nexora-surface p-3"><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label><label className="text-sm text-nexora-muted">Buffer after appointment<select aria-label="Buffer after appointment" value={settings.bufferMinutes} onChange={e => setSettings(v => ({ ...v, bufferMinutes: e.target.value }))} className="ml-3 rounded-lg bg-nexora-surface p-3"><option value="0">None</option><option value="30">30 minutes</option></select></label></div><Field label="Leave dates (YYYY-MM-DD, comma separated)" value={settings.leavesText} onChange={e => setSettings(v => ({ ...v, leavesText: e.target.value }))} />{rules.map((r, i) => <div key={r.day} className="flex flex-wrap items-center gap-3"><label className="w-32 text-sm text-nexora-text"><input type="checkbox" checked={r.active} onChange={e => setRules(rows => rows.map((v, j) => j === i ? { ...v, active: e.target.checked } : v))} /> {r.day}</label><input aria-label={`${r.day} intervals`} className="min-w-60 flex-1 rounded-lg bg-nexora-surface p-3 text-sm text-nexora-text" value={r.blocksText} onChange={e => setRules(rows => rows.map((v, j) => j === i ? { ...v, blocksText: e.target.value } : v))} /></div>)}<Button type="submit" loading={busy}>Save availability</Button></form></Card></div>
+  const saveAvailability = async e => {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    setSaved(false)
+    try {
+      await mutate('/availability', {
+        availability: rules.map(({ blocksText, ...rule }) => ({
+          ...rule,
+          blocks: blocksText.split(',').map(value => value.trim()).filter(Boolean),
+        })),
+        slotMinutes: Number(settings.slotMinutes),
+        bufferMinutes: Number(settings.bufferMinutes),
+        leaves: settings.leavesText.split(',').map(value => value.trim()).filter(Boolean),
+      }, 'PUT')
+      setSaved(true)
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return <div className="space-y-6"><PageHeader title="Weekly availability" description="Recurring appointments in Asia/Kolkata (IST). Use 09:00 AM – 12:00 PM intervals, separated by commas. Existing bookings and payment holds are protected from conflicting edits." /><ErrorMessage error={error} />
+    <p role="status" className={saved ? 'text-sm text-nexora-success' : 'sr-only'}>
+      {saved && 'Availability saved.'}
+    </p>
+    <Card><form className="space-y-4" onChange={() => setSaved(false)} onSubmit={saveAvailability}><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm text-nexora-muted">Appointment duration<select aria-label="Appointment duration" value={settings.slotMinutes} onChange={e => setSettings(v => ({ ...v, slotMinutes: e.target.value }))} className="ml-3 rounded-lg bg-nexora-surface p-3"><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label><label className="text-sm text-nexora-muted">Buffer after appointment<select aria-label="Buffer after appointment" value={settings.bufferMinutes} onChange={e => setSettings(v => ({ ...v, bufferMinutes: e.target.value }))} className="ml-3 rounded-lg bg-nexora-surface p-3"><option value="0">None</option><option value="30">30 minutes</option></select></label></div><Field label="Leave dates (YYYY-MM-DD, comma separated)" value={settings.leavesText} onChange={e => setSettings(v => ({ ...v, leavesText: e.target.value }))} />{rules.map((r, i) => <div key={r.day} className="flex flex-wrap items-center gap-3"><label className="w-32 text-sm text-nexora-text"><input type="checkbox" checked={r.active} onChange={e => setRules(rows => rows.map((v, j) => j === i ? { ...v, active: e.target.checked } : v))} /> {r.day}</label><input aria-label={`${r.day} intervals`} className="min-w-60 flex-1 rounded-lg bg-nexora-surface p-3 text-sm text-nexora-text" value={r.blocksText} onChange={e => setRules(rows => rows.map((v, j) => j === i ? { ...v, blocksText: e.target.value } : v))} /></div>)}<Button type="submit" loading={busy}>Save availability</Button></form></Card></div>
 }
 
 export function ConnectedPrescriptionEditor() {

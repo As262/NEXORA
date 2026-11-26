@@ -33,6 +33,28 @@ for (const role of ['patient', 'doctor', 'admin']) test(`${role}: login, reload,
   await expect(page).toHaveURL(/auth\/sign-in$/)
   expect(errors).toEqual([])
 })
+test('doctor availability shows save confirmation and preserves validation errors', async ({ page }) => {
+  await login(page, 'doctor')
+  await page.goto('/doctor/availability')
+  const save = page.getByRole('button', { name: 'Save availability' })
+  const confirmation = page.getByRole('status').filter({ hasText: 'Availability saved.' })
+  const leaves = page.getByLabel('Leave dates (YYYY-MM-DD, comma separated)')
+  const originalLeaves = await leaves.inputValue()
+
+  await save.click()
+  await expect(confirmation).toBeVisible()
+  await leaves.fill('invalid-date')
+  await expect(confirmation).toHaveCount(0)
+  await save.click()
+  const error = page.getByRole('alert').filter({ hasText: 'unique valid leave dates' })
+  await expect(error).toBeVisible()
+  await expect(confirmation).toHaveCount(0)
+
+  await leaves.fill(originalLeaves)
+  await save.click()
+  await expect(confirmation).toBeVisible()
+  await expect(error).toHaveCount(0)
+})
 test('patient books selected slot, reloads, reschedules and cancels through the UI', async ({ page, browser, baseURL }) => {
   await login(page, 'patient')
   await page.goto('/patient/appointments')
