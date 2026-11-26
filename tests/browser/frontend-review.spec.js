@@ -17,7 +17,28 @@ test('directory filters, repeated workspace search and invalid doctor routes', a
   await page.getByLabel('Search workspace').fill('Elena')
   await page.getByLabel('Search workspace').press('Enter')
   await expect(page.getByRole('heading', { name: 'Showing 1 specialists' })).toBeVisible()
+  const availableToday = page.getByRole('button', { name: 'Available today' })
+  const within24Hours = page.getByRole('button', { name: 'Within 24 hours' })
+  const highRating = page.getByRole('button', { name: 'Rating 4.8+' })
+  const sort = page.getByLabel('Sort doctors')
+  for (const toggle of [availableToday, within24Hours, highRating]) {
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  }
+  await availableToday.click()
+  await expect(availableToday).toHaveAttribute('aria-pressed', 'true')
+  await within24Hours.click()
+  await expect(within24Hours).toHaveAttribute('aria-pressed', 'true')
+  await expect(availableToday).toHaveAttribute('aria-pressed', 'false')
+  await highRating.click()
+  await expect(highRating).toHaveAttribute('aria-pressed', 'true')
+  await sort.selectOption('price')
   await page.getByRole('button', { name: 'Reset filters' }).click()
+  await expect(sort).toHaveValue('next')
+  await expect(page.getByLabel('Search doctors')).toHaveValue('')
+  await expect(page.getByRole('heading', { name: `Showing ${doctors.length} specialists` })).toBeVisible()
+  for (const toggle of [availableToday, within24Hours, highRating]) {
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  }
   await page.getByLabel('Maximum fee (INR)').fill('0')
   await expect(page.getByText('No specialists match these filters.')).toBeVisible()
   await page.getByRole('button', { name: 'Reset directory' }).click()
