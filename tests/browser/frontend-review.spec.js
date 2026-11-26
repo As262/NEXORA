@@ -50,6 +50,44 @@ test('directory filters, repeated workspace search and invalid doctor routes', a
     await expect(page.getByRole('button', { name: 'Review booking' })).toHaveCount(0)
   }
 })
+test('refresh availability preserves the filtered directory and supports retry', async ({ page }) => {
+  await login(page)
+  await page.goto('/patient/discover')
+  const search = page.getByLabel('Search doctors')
+  const sort = page.getByLabel('Sort doctors')
+  const results = page.getByRole('heading', { name: 'Showing 1 specialists' })
+  const refresh = page.getByRole('button', { name: 'Refresh availability', exact: true })
+  await search.fill('Elena')
+  await sort.selectOption('price')
+  await expect(results).toBeVisible()
+
+  const { promise: releaseResponse, resolve: finishResponse } = Promise.withResolvers()
+  await page.route('**/api/v1/workspace', async route => {
+    await releaseResponse
+    await route.fulfill({ status: 503, json: { error: 'Availability is temporarily unavailable.' } })
+  }, { times: 1 })
+
+  try {
+    await refresh.click()
+    await expect(page.getByRole('button', { name: 'Refreshing availability…' })).toBeDisabled()
+    await expect(search).toHaveValue('Elena')
+    await expect(sort).toHaveValue('price')
+    await expect(results).toBeVisible()
+  } finally {
+    finishResponse()
+  }
+
+  await expect(page.getByRole('alert').filter({ hasText: 'Availability is temporarily unavailable.' })).toBeVisible()
+  await expect(refresh).toBeEnabled()
+  await expect(results).toBeVisible()
+  await refresh.click()
+  await expect(page.getByRole('status').filter({ hasText: 'Availability refreshed.' })).toBeVisible()
+  await expect(page.getByText('Availability is temporarily unavailable.')).toHaveCount(0)
+  await expect(search).toHaveValue('Elena')
+  await expect(sort).toHaveValue('price')
+  await expect(results).toBeVisible()
+  await expect(refresh).toBeEnabled()
+})
 test('empty approved directory has safe profile and booking states', async ({ page }) => {
   await page.route('**/api/v1/workspace', async route => {
     const response = await route.fetch(); const data = await response.json()
