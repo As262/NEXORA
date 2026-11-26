@@ -9,6 +9,16 @@ React/Vite frontend with an Express + MongoDB backend for patient, doctor and ad
 - Use a scheduled demo visit to demonstrate video on two devices. The waiting room opens 15 minutes before the scheduled start. The doctor can then complete a visit and issue a prescription for the patient to download.
 - Review the [verified results](VERIFICATION.md), [assignment coverage](REQUIREMENTS-REVIEW.md), [payment exceptions](RAZORPAY-LIVE-TEST.md), and [team viva guide](docs/viva/NEXORA_Team_Viva_Guide.pdf).
 
+### SMS reminders (Twilio)
+
+NEXORA can send appointment reminders by SMS through Twilio. SMS is disabled by default. To enable it, add these environment variables to the **backend service** in Render:
+
+```env
+SMS_ENABLED=true
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_FROM=
+
 ## Start
 
 Use Node 22. Copy `.env.example` to `.env` only if you do not already have a configured file. Set your Atlas URI, database `nexora`, independent session/encryption secrets and Google web client ID.
@@ -54,3 +64,5 @@ Keep `.env` out of Git. Preserve `ENCRYPTION_KEY` across environments sharing th
 The reusable implementation prompt is in [IMPLEMENTATION-PROMPT.md](IMPLEMENTATION-PROMPT.md). Updated features include consultation attachments, prescription integrity verification, clinic medicine catalog, duration/buffer/leaves, reminder jobs, test payment ledgers and encrypted backup/restore.
 
 See the [route inventory](ROUTES.md) for API details.
+
+
