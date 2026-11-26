@@ -14,12 +14,32 @@ test('Google script failure exposes retry and recovers without reloading', async
   expect(attempts).toBe(2)
 })
 
-test('Google verification failure stays on sign-in and explains failure', async ({ page }) => {
+test('Google button requests FedCM and forwards its credential for verification', async ({ page }) => {
   await page.route('**/api/v1/config', route => route.fulfill({ json: { googleClientId: 'test-client.apps.googleusercontent.com' } }))
-  await page.route('https://accounts.google.com/gsi/client', route => route.fulfill({ contentType: 'application/javascript', body: `window.google={accounts:{id:{initialize(config){window.googleCallback=config.callback},renderButton(element){const button=document.createElement('button');button.type='button';button.textContent='Test Google identity';button.onclick=()=>window.googleCallback({credential:'invalid-test-token'});element.append(button)}}}}` }))
-  await page.route('**/api/v1/auth/google', route => route.fulfill({ status: 401, json: { error: 'Google authentication could not be verified.' } }))
+  await page.route('https://accounts.google.com/gsi/client', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `let googleConfig;
+      window.google = { accounts: { id: {
+        initialize(config) { googleConfig = config; },
+        renderButton(element) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = 'Test Google identity';
+          button.dataset.fedcm = String(googleConfig.use_fedcm_for_button);
+          button.onclick = () => googleConfig.callback({ credential: 'invalid-test-token' });
+          element.append(button);
+        }
+      } } };`,
+  }))
+  await page.route('**/api/v1/auth/google', route => {
+    expect(route.request().method()).toBe('POST')
+    expect(route.request().postDataJSON()).toEqual({ credential: 'invalid-test-token' })
+    return route.fulfill({ status: 401, json: { error: 'Google authentication could not be verified.' } })
+  })
   await page.goto('/auth/sign-in')
-  await page.getByRole('button', { name: 'Test Google identity' }).click()
+  const googleButton = page.getByRole('button', { name: 'Test Google identity' })
+  await expect(googleButton).toHaveAttribute('data-fedcm', 'true')
+  await googleButton.click()
   await expect(page.getByText('Google authentication could not be verified.')).toBeVisible()
   await expect(page).toHaveURL(/auth\/sign-in$/)
 })

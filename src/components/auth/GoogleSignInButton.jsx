@@ -61,6 +61,7 @@ export function GoogleSignInButton({ onCredential, disabled = false }) {
         if (!active || !buttonRef.current) return
         google.accounts.id.initialize({
           client_id: clientId,
+          use_fedcm_for_button: true,
           callback: ({ credential }) => {
             if (!credential) {
               setError('Google sign-in was cancelled. You can continue with email and password.')
