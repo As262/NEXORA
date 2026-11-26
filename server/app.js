@@ -34,7 +34,7 @@ const emailAddress = value => {
   return email
 }
 
-export function createApp({ db, encryption, googleVerifier, mailer, paymentProvider, smsSender }) {
+export function createApp({ db, encryption, googleVerifier, mailer, paymentProvider, smsSender, phoneVerifier }) {
   const app = express()
   const origin = process.env.FRONTEND_ORIGIN || 'http://localhost:5173'
   const secret = process.env.JWT_SECRET
@@ -150,7 +150,7 @@ export function createApp({ db, encryption, googleVerifier, mailer, paymentProvi
   registerClinicalRoutes({ app, db, encryption, guard, audit, fail, ownAppointment, availableDoctor, schedulingWrite })
   registerMedicineRoutes({ app, db, guard, audit, fail })
   registerDoctorProfileRoutes({ app, db, guard, schedulingWrite, audit, fail, text })
-  registerSmsRoutes({ app, db, encryption, guard, audit, fail, schedulingWrite, smsSender })
+  registerSmsRoutes({ app, db, encryption, guard, audit, fail, schedulingWrite, smsSender, phoneVerifier })
   app.get('/api/health', async (_req, res) => { await db.command({ ping: 1 }); res.json({ status: 'ok', database: 'mongodb' }) })
   app.get('/api/v1/config', (_req, res) => res.json({ googleClientId: process.env.GOOGLE_CLIENT_ID || '', paymentMode: paymentMode(), paymentReady: paymentMode() === 'demo' || testPaymentReady(), timezone: 'Asia/Kolkata' }))
   app.post('/api/v1/auth/register', async (req, res) => {

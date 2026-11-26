@@ -6,7 +6,7 @@ import { MongoMemoryReplSet } from 'mongodb-memory-server'
 import { createApp } from '../app.js'
 import { initializeDatabase } from '../seed.js'
 import { vault } from '../security.js'
-import { createSmsSender } from '../sms.js'
+import { createPhoneVerifier, createSmsSender } from '../sms.js'
 import { runReminderBatch } from '../clinical-features.js'
 
 let mongo, client, db, encryption, patient, doctor, app
@@ -75,4 +75,49 @@ test('SMS adapter is disabled by default and uses fixed HTTPS provider endpoint 
   assert.equal(new URL(call.url).hostname, 'api.twilio.com')
   assert.equal(new URLSearchParams(call.body).get('To'), '+919999000001')
   assert.ok(call.signal)
+})
+
+test('Twilio Verify sends and checks through the trial API without a Messaging sender', async () => {
+  const env = {
+    SMS_ENABLED: 'true', TWILIO_ACCOUNT_SID: `AC${'a'.repeat(32)}`, TWILIO_AUTH_TOKEN: 'mock-secret',
+    TWILIO_VERIFY_SERVICE_SID: `VA${'b'.repeat(32)}`,
+  }
+  const phone = '+919999000010', sid = `VE${'c'.repeat(32)}`
+  const calls = []
+  const phoneVerifier = createPhoneVerifier(env, async (url, options) => {
+    const fields = Object.fromEntries(new URLSearchParams(options.body))
+    calls.push({ url, method: options.method, fields })
+    const checking = url.endsWith('/VerificationCheck')
+    return { ok: true, json: async () => ({ sid, service_sid: env.TWILIO_VERIFY_SERVICE_SID, to: phone, status: checking && fields.Code === '123456' ? 'approved' : 'pending' }) }
+  })
+  assert.equal(createPhoneVerifier({ ...env, TWILIO_VERIFY_SERVICE_SID: 'invalid' }), undefined)
+  assert.equal(createSmsSender(env), undefined)
+
+  const verifyDb = client.db('sms-verify-tests')
+  await initializeDatabase(verifyDb, encryption)
+  const verifyApp = createApp({ db: verifyDb, encryption, phoneVerifier }).app
+  const member = request.agent(verifyApp)
+  await member.post('/api/v1/auth/login').send({ identifier: 'NX-PAT-892401', password: 'NexoraPatient2026!' }).expect(200)
+  const preferences = (await member.get('/api/v1/sms/preferences').expect(200)).body
+  assert.deepEqual({ configured: preferences.configured, remindersConfigured: preferences.remindersConfigured }, { configured: true, remindersConfigured: false })
+  const result = (await member.post('/api/v1/sms/challenge').send({ phone, consent: true }).expect(200)).body
+  const stored = await verifyDb.collection('smsChallenges').findOne({ id: result.challengeId })
+  assert.equal(stored.verificationSid, sid)
+  assert.equal(stored.codeHash, undefined)
+  assert.ok(!JSON.stringify(stored).includes(phone))
+  assert.deepEqual(calls[0], {
+    url: `https://verify.twilio.com/v2/Services/${env.TWILIO_VERIFY_SERVICE_SID}/Verifications`, method: 'POST', fields: { To: phone, Channel: 'sms' },
+  })
+
+  const verify = code => member.post('/api/v1/sms/verify').send({ challengeId: result.challengeId, code })
+  await verify('000000').expect(400)
+  assert.equal((await verifyDb.collection('smsChallenges').findOne({ id: result.challengeId })).attempts, 1)
+  await verify('123456').expect(200, { verified: true })
+  await verify('123456').expect(400)
+  assert.equal(calls.length, 3)
+  assert.deepEqual(calls[2], {
+    url: `https://verify.twilio.com/v2/Services/${env.TWILIO_VERIFY_SERVICE_SID}/VerificationCheck`, method: 'POST', fields: { To: phone, Code: '123456' },
+  })
+  assert.equal((await member.get('/api/v1/sms/preferences').expect(200)).body.verified, true)
+  await member.put('/api/v1/sms/preferences').send({ enabled: true }).expect(409)
 })
