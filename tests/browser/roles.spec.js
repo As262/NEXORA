@@ -33,13 +33,14 @@ for (const role of ['patient', 'doctor', 'admin']) test(`${role}: login, reload,
   await expect(page).toHaveURL(/auth\/sign-in$/)
   expect(errors).toEqual([])
 })
-test('patient books selected slot, reloads, reschedules and cancels through the UI', async ({ page }) => {
+test('patient books selected slot, reloads, reschedules and cancels through the UI', async ({ page, browser, baseURL }) => {
   await login(page, 'patient')
   await page.goto('/patient/appointments')
   const availability = page.getByRole('region', { name: 'Doctor availability' })
   await expect(availability.getByText(/\d{4}-\d{2}-\d{2} · \d{2}:\d{2} [AP]M IST/)).toBeVisible()
   await availability.getByRole('link', { name: /Choose a time with Dr\. Elena Rostova/ }).click()
   await expect(page.getByLabel('Appointment date')).not.toHaveValue('')
+  const bookingUrl = page.url()
   const date = await page.getByLabel('Appointment date').inputValue()
   const options = await page.getByLabel('Appointment time').locator('option').allTextContents()
   const time = options[2] || options[1]
@@ -57,8 +58,39 @@ test('patient books selected slot, reloads, reschedules and cancels through the 
   await page.getByLabel('New appointment date').selectOption(date)
   const newTime = await page.getByLabel('New appointment time').locator('option').nth(1).textContent()
   await page.getByLabel('New appointment time').selectOption(newTime)
-  await page.getByRole('button', { name: 'Save new time' }).click()
-  await expect(page.getByText(`${date} · ${newTime} IST · 30 min`, { exact: true })).toBeVisible()
+  expect(newTime).not.toBe(time)
+
+  const otherPatient = await browser.newPage({ baseURL })
+  try {
+    const registration = await otherPatient.request.post('/api/v1/auth/register', {
+      headers: { 'X-Nexora-Request': '1' },
+      data: {
+        firstName: 'Slot',
+        lastName: 'Observer',
+        email: `reschedule-observer-${Date.now()}@example.com`,
+        password: 'SlotObserverPassword123!',
+      },
+    })
+    expect(registration.ok()).toBe(true)
+    expect((await registration.json()).user.role).toBe('patient')
+
+    await otherPatient.goto(bookingUrl)
+    await otherPatient.getByLabel('Appointment date').selectOption(date)
+    const times = otherPatient.getByLabel('Appointment time')
+    const oldSlot = times.getByRole('option', { name: time, exact: true })
+    const newSlot = times.getByRole('option', { name: newTime, exact: true })
+    await expect(newSlot).toHaveCount(1)
+    await expect(oldSlot).toHaveCount(0)
+
+    await page.getByRole('button', { name: 'Save new time' }).click()
+    await expect(page.getByText(`${date} · ${newTime} IST · 30 min`, { exact: true })).toBeVisible()
+    await otherPatient.reload()
+    await otherPatient.getByLabel('Appointment date').selectOption(date)
+    await expect(oldSlot).toHaveCount(1)
+    await expect(newSlot).toHaveCount(0)
+  } finally {
+    await otherPatient.close()
+  }
   await page.getByRole('button', { name: 'Cancel appointment' }).click()
   await expect(page.getByText('cancelled', { exact: true })).toBeVisible()
 })
