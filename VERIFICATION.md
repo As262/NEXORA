@@ -9,7 +9,7 @@
 - **Checkout recovery.** The fix is live. On the deployed site, closing checkout and checking status left the original order intact. Reloading showed **Resume checkout** for the same order. The regression test simulates a stalled provider overlay, closes it, reconciles the original order and resumes after reload without creating another order.
 - **Video.** Metered TURN passed a relay-only exchange. The project owner confirmed two-way audio and video between a phone on mobile data and a computer on Wi-Fi. Automated browser tests cover chat, file sharing, reload, transport recovery and media teardown with synthetic devices.
 - **Clinical workflows.** The deployed patient workspace returned a certificate-signed prescription PDF. An independent check verified its digest and signature using the demo certificate. Integration tests cover encrypted reports, patient consent and revocation, clinician download checks, and audit events.
-- **Notifications.** The deployed service delivered an in-app reminder for a synthetic appointment. External email and SMS reminder configuration and acceptance testing are assigned to a teammate.
+- **Notifications.** The deployed service delivered an in-app reminder for a synthetic appointment. Live EmailJS delivery still needs configuration and an inbox test. [EmailJS setup](DEPLOYMENT.md#emailjs-appointment-reminders)
 
 ## Payment exceptions
 

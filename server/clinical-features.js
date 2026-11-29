@@ -100,10 +100,9 @@ export function registerClinicalRoutes({ app, db, encryption, guard, audit, fail
   })
 }
 
-// An outbox survives restarts. Email delivery is at-least-once: a provider may
-// accept a message immediately before a worker crashes. Its stable Message-ID
-// helps deduplication but cannot guarantee it across all SMTP providers.
-export async function runReminderBatch({ db, mailer, smsSender, encryption, now = new Date(), maxJobs = 50 }) {
+// An outbox survives restarts. A provider may accept an email before the worker
+// records the send. The stable message ID only helps providers that support it.
+export async function runReminderBatch({ db, mailer, now = new Date(), maxJobs = 50 }) {
   const jobs = db.collection('reminderJobs')
   await jobs.updateMany({ status: 'processing', attempts: { $gte: 5 }, leaseUntil: { $lte: now } }, { $set: { status: 'failed', errorCode: 'WORKER_LEASE_EXPIRED' }, $unset: { claim: '', leaseUntil: '' } })
   const eligible = await db.collection('appointments').find({ active: true, status: 'confirmed', startAt: { $gt: now, $lte: new Date(now.getTime() + 86400000) } }).limit(1000).toArray()
@@ -132,14 +131,9 @@ export async function runReminderBatch({ db, mailer, smsSender, encryption, now 
         await mailer.sendMail({ from: process.env.SMTP_FROM || 'NEXORA <noreply@example.invalid>', to: user.email, subject: 'NEXORA appointment reminder', text: body, messageId: `<reminder-${job._id}@nexora.local>` })
         await jobs.updateOne({ _id: job._id, claim }, { $set: { emailSentAt: now } })
       }
-      if (user.notificationPreferences?.appointmentSms === true && user.smsPhoneVerifiedAt && user.smsPhoneEncrypted && !job.smsSentAt) {
-        if (!smsSender || !encryption) throw new Error('SMS_NOT_CONFIGURED')
-        await smsSender.send({ to: encryption.decrypt(user.smsPhoneEncrypted), body })
-        await jobs.updateOne({ _id: job._id, claim }, { $set: { smsSentAt: now } })
-      }
       await finish({ status: 'completed', completedAt: now }); summary.completed++
     } catch (error) {
-      await finish({ status: job.attempts >= 5 ? 'failed' : 'retry', nextAttemptAt: new Date(now.getTime() + Math.min(60, 2 ** job.attempts) * 60000), errorCode: ['MAIL_NOT_CONFIGURED', 'SMS_NOT_CONFIGURED'].includes(error.message) ? error.message : 'DELIVERY_FAILED' })
+      await finish({ status: job.attempts >= 5 ? 'failed' : 'retry', nextAttemptAt: new Date(now.getTime() + Math.min(60, 2 ** job.attempts) * 60000), errorCode: error.message === 'MAIL_NOT_CONFIGURED' ? error.message : 'DELIVERY_FAILED' })
       summary.retried++
     }
   }

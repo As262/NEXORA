@@ -24,8 +24,6 @@ export async function initializeDatabase(db, encryption) {
     db.collection('reminderJobs').createIndex({ status: 1, nextAttemptAt: 1 }),
     db.collection('medicines').createIndex({ normalized: 1 }, { unique: true }),
     db.collection('medicines').createIndex({ id: 1 }, { unique: true }),
-    db.collection('smsChallenges').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection('smsRateWindows').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
     db.collection('records').createIndex({ 'sharedWith.doctorUserId': 1 }),
   ])
   await db.collection('scheduleLocks').updateOne({ _id: 'scheduling' }, { $setOnInsert: { revision: 0 } }, { upsert: true })

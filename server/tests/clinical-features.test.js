@@ -6,6 +6,7 @@ import request from 'supertest'
 import { createApp } from '../app.js'
 import { initializeDatabase } from '../seed.js'
 import { vault } from '../security.js'
+import { createEmailJsMailer } from '../mailer.js'
 import { signPrescription, verifyPrescription, runReminderBatch, retentionDryRun } from '../clinical-features.js'
 
 process.env.JWT_SECRET = 'clinical-test-session-key-with-more-than-32-characters'
@@ -82,10 +83,14 @@ test('durable reminders deduplicate concurrent workers and suppress stale cancel
   const a = { ...appointment, id: 'reminder-test', startAt: new Date(now.getTime() + 7200000), endAt: new Date(now.getTime() + 9000000) }
   await db.collection('appointments').insertOne(a)
   const sent = []
-  const mailer = { sendMail: async message => { sent.push(message) } }
+  const mailer = createEmailJsMailer({ EMAILJS_SERVICE_ID: 'service_mock', EMAILJS_TEMPLATE_ID: 'template_mock', EMAILJS_PUBLIC_KEY: 'public-mock', EMAILJS_PRIVATE_KEY: 'private-mock' }, async (_url, { body }) => {
+    sent.push(JSON.parse(body).template_params)
+    return new Response('OK')
+  })
   await Promise.all([runReminderBatch({ db, mailer, now }), runReminderBatch({ db, mailer, now })])
   assert.equal(sent.length, 1)
-  assert.ok(!sent[0].text.includes('Private reason'))
+  assert.equal(sent[0].to_email, 'alex.mercer@nexora.io')
+  assert.ok(!sent[0].message.includes('Private reason'))
   assert.equal(await db.collection('notifications').countDocuments({ title: 'Upcoming appointment' }), 1)
   const job = await db.collection('reminderJobs').findOne({ appointmentId: a.id })
   await db.collection('reminderJobs').insertOne({ ...job, _id: 'stale-rescheduled', status: 'pending', attempts: 0 })

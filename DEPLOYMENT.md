@@ -11,7 +11,7 @@ Deployment created on 24 November 2026 under `vermadevansh0001@gmail.com`:
 - Render service: `srv-dc2qcdl9fdbs738ehi8g`.
 - Vercel project: `nexora-health`, scope `devanshverma21s-projects`.
 - Render automatic deployment is off; Vercel was deployed via CLI and is not Git-linked. Pushes alone do not publish updates.
-- The hosted reminder worker can deliver in-app notices while Render is awake. Configure and verify the external email and SMS providers before claiming external delivery.
+- The hosted reminder worker can deliver in-app notices while Render is awake. Configure EmailJS to send email reminders, then verify delivery with a test inbox.
 - Add `https://nexora-health-iota.vercel.app` to Google OAuth authorized JavaScript origins.
 - Razorpay TEST webhook URL: `https://nexora-api-6qbg.onrender.com/api/v1/payments/webhook/razorpay`. Configure the secret already stored in the backend environment and subscribe to payment/order/refund events handled by `server/payments.js`.
 - Hosted Google sign-in and session persistence, Razorpay Test Mode webhook delivery, and a two-device video call across Wi-Fi and mobile data were verified. See VERIFICATION.md for the acceptance checks.
@@ -90,9 +90,9 @@ Set its client ID in the server's `GOOGLE_CLIENT_ID`. The frontend fetches it fr
 
 ## Optional email and TURN
 
-- Password recovery sends a real message only when `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` are configured. A free SMTP allowance can be used; check provider limits. Without SMTP the UI reports recovery is unavailable.
+- Password recovery uses Resend when configured. To use SMTP, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` on a host that allows SMTP connections.
 - Video uses native WebRTC and Socket.IO. The hosted demo uses the Metered Standard relay through `TURN_URL`, `TURN_USERNAME`, and `TURN_CREDENTIAL`. Enter raw comma-separated URLs in Render. Cloudflare Realtime is also supported with `CLOUDFLARE_TURN_KEY_ID` and `CLOUDFLARE_TURN_API_TOKEN`, which stay on the server and generate expiring relay credentials per room access.
-- Checkout defaults to **Razorpay test mode**, with verified captured payments and expiring slot holds. Configure its test keys and webhook secret; see PAYMENTS-AND-OPERATIONS.md. Optional verified-phone SMS reminders and certificate-based PDF signing are available as described below. Pharmacy transmission and certified EPCS remain outside this implementation.
+- Checkout defaults to **Razorpay test mode**, with verified captured payments and expiring slot holds. Configure its test keys and webhook secret as described in PAYMENTS-AND-OPERATIONS.md. The setup steps for EmailJS appointment reminders and certificate-based PDF signing are below. Pharmacy transmission and certified EPCS remain outside this implementation.
 
 ## Validation
 
@@ -108,15 +108,18 @@ Official references: [Render Free](https://render.com/docs/free), [Atlas connect
 
 See [PAYMENTS-AND-OPERATIONS.md](PAYMENTS-AND-OPERATIONS.md) for Razorpay test setup, reminders, signature keys and backup/restore. The awake server runs the reminder worker every minute; set REMINDERS_ENABLED=false to disable its loop. A sleeping free instance cannot guarantee reminder timing.
 
-Render Free blocks common SMTP ports. Configure RESEND_API_KEY and authorized EMAIL_FROM for the implemented HTTPS mail adapter, or use SMTP only on a host permitting it. See the provider links and setup in PAYMENTS-AND-OPERATIONS.md.
+Render Free blocks common SMTP ports. Set `RESEND_API_KEY` and an authorized `EMAIL_FROM` to use Resend for password recovery or as a fallback for reminders. [Provider setup](PAYMENTS-AND-OPERATIONS.md#reminders-and-privacy)
 
-## Optional SMS, PDF signing and backups
+## EmailJS appointment reminders
 
-Use Node.js 22 or later. SMS is disabled by default. To enable the Twilio adapter, set `SMS_ENABLED=true`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM`. Patients must verify their E.164 phone number with a short-lived code, then explicitly enable reminders in Settings. Verification has per-user, per-number and global limits. Provider charges or trial restrictions may apply; SMS is not an unlimited free service. Automated tests use an injected sender and send no real messages.
+1. In EmailJS, connect an email service and create a reminder template. Set **To Email** to `{{to_email}}`, **Subject** to `{{subject}}`, and the body to `{{message}}`. Use the connected service's default sender.
+2. In **Account → Security**, enable API requests from non-browser applications. Copy the public and private keys from your EmailJS account.
+3. Set `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, and `EMAILJS_PRIVATE_KEY` in the local backend `.env` or in the Render backend environment. Restart or redeploy the backend to load the credentials.
+4. With a synthetic patient account that uses a test inbox, open **Settings → Appointment reminders** and opt in. Create a confirmed test appointment within the next 24 hours, then let the worker run or run `npm run reminders:run` against the test database. Verify that the test inbox receives the message.
 
-For prototype phone verification, open **Identity → Verify → Try out Verify** in the Twilio Console and copy the `VA…` Service SID from the trial API example. The destination phone must already be verified in Twilio and satisfy the trial's destination restrictions. In the Render API service, set `SMS_ENABLED=true`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_VERIFY_SERVICE_SID`. Save and deploy. Leave `TWILIO_FROM` unset for a verification-only deployment. A separately configured Messaging sender is required for appointment reminder delivery.
+The reminder worker selects EmailJS when all four settings are present and otherwise uses the configured Resend or SMTP mailer. Automated provider tests use a mock. [EmailJS REST API](https://www.emailjs.com/docs/rest-api/send/) · [EmailJS template variables](https://www.emailjs.com/docs/user-guide/dynamic-variables-templates/)
 
-In the live patient workspace, open **Settings → SMS reminders**, enter the verified destination in international format, consent to the message and select **Send verification code**. Enter the code directly in Nexora and look for **Phone verified**. The Twilio Console's Verify Logs show the corresponding verification result. [Twilio Verify trial](https://www.twilio.com/docs/usage/trials/try-out-verify)
+## Optional PDF signing and backups
 
 For cryptographically signed prescription PDFs, provide your own PKCS#12 certificate as `PDF_SIGNING_P12_BASE64` and its `PDF_SIGNING_P12_PASSWORD`. Missing configuration produces an explicitly unsigned PDF; invalid or expired configured credentials fail closed. The signature proves document integrity with the configured certificate, not clinician certification, certificate-chain trust or EPCS compliance. Record HMAC verification remains separate.
 

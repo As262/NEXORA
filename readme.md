@@ -9,16 +9,6 @@ React/Vite frontend with an Express + MongoDB backend for patient, doctor and ad
 - Use a scheduled demo visit to demonstrate video on two devices. The waiting room opens 15 minutes before the scheduled start. The doctor can then complete a visit and issue a prescription for the patient to download.
 - Review the [verified results](VERIFICATION.md), [assignment coverage](REQUIREMENTS-REVIEW.md), [payment exceptions](RAZORPAY-LIVE-TEST.md), and [team viva guide](docs/viva/NEXORA_Team_Viva_Guide.pdf).
 
-### SMS reminders (Twilio)
-
-NEXORA can send appointment reminders by SMS through Twilio. SMS is disabled by default. To enable it, add these environment variables to the **backend service** in Render:
-
-```env
-SMS_ENABLED=true
-TWILIO_ACCOUNT_SID=
-TWILIO_AUTH_TOKEN=
-TWILIO_FROM=
-
 ## Start
 
 Use Node 22. Copy `.env.example` to `.env` only if you do not already have a configured file. Set your Atlas URI, database `nexora`, independent session/encryption secrets and Google web client ID.
@@ -57,7 +47,7 @@ Tests use disposable real MongoDB instances and never touch your Atlas data. Bro
 
 The deployed frontend runs on Vercel, with the API and signalling server on Render, persistent data on MongoDB Atlas, and video relay through Metered TURN. See [Deployment](DEPLOYMENT.md) for the split deployment and the alternate single-origin setup.
 
-Checkout uses Razorpay Test Mode with expiring holds, verified captures and admin refund reconciliation. See [Payments and operations](PAYMENTS-AND-OPERATIONS.md) for provider setup. Evaluator accounts and clinical records use synthetic data. External email and SMS reminder delivery is assigned separately within the team.
+Checkout uses Razorpay Test Mode with expiring holds, verified captures and admin refund reconciliation. See [Payments and operations](PAYMENTS-AND-OPERATIONS.md) for provider setup. Evaluator accounts and clinical records use synthetic data. Patients can opt in to appointment reminders sent through EmailJS after the backend is configured. [EmailJS setup](DEPLOYMENT.md#emailjs-appointment-reminders)
 
 Keep `.env` out of Git. Preserve `ENCRYPTION_KEY` across environments sharing the same database, otherwise encrypted records cannot be decrypted.
 

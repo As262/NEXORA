@@ -113,10 +113,6 @@ Canonical API routes are versioned. The assignment aliases `/api/doctors`, `/api
 - `POST /api/v1/admin/payments/:id/reconcile` — payments.js
 - `POST /api/v1/admin/payments/:id/refund` — payments.js
 - `POST /api/v1/payments/webhook/razorpay` — payments.js
-- `GET /api/v1/sms/preferences` — sms.js
-- `POST /api/v1/sms/challenge` — sms.js
-- `POST /api/v1/sms/verify` — sms.js
-- `PUT /api/v1/sms/preferences` — sms.js
 
 Dynamic `:action` appointment operations validate their action and status. Dynamic `:kind` PDF routes accept only supported clinical document kinds. Unknown resources return errors rather than fabricated content.
 
