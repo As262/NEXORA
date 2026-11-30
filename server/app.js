@@ -203,7 +203,7 @@ export function createApp({ db, encryption, googleVerifier, mailer, paymentProvi
   })
   app.post('/api/v1/auth/forgot-password', async (req, res) => {
     const email = emailAddress(req.body.email)
-    if (!mailer && !process.env.SMTP_HOST) throw fail(503, 'Email recovery requires SMTP configuration. Contact the site administrator.')
+    if (!mailer && !process.env.SMTP_HOST) throw fail(503, 'Password recovery email is not configured. Contact the site administrator.')
     const user = await c('users').findOne({ email })
     if (user) {
       const token = randomBytes(32).toString('hex')

@@ -15,8 +15,9 @@ const db = client.db(process.env.MONGODB_DB_NAME || 'nexora')
 const encryption = vault(process.env.ENCRYPTION_KEY)
 await initializeDatabase(db, encryption)
 const mailer = createMailer()
-const reminderMailer = createEmailJsMailer() || mailer
-const { app, authenticateSession, expirePaymentHolds } = createApp({ db, encryption, mailer })
+const emailJsMailer = createEmailJsMailer()
+const reminderMailer = emailJsMailer || mailer
+const { app, authenticateSession, expirePaymentHolds } = createApp({ db, encryption, mailer: mailer || emailJsMailer })
 const holdCleanup = setInterval(() => expirePaymentHolds().catch(() => console.error('Payment hold cleanup failed; it will retry.')), 30000)
 holdCleanup.unref()
 let reminderWork

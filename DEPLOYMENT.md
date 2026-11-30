@@ -90,7 +90,7 @@ Set its client ID in the server's `GOOGLE_CLIENT_ID`. The frontend fetches it fr
 
 ## Optional email and TURN
 
-- Password recovery uses Resend when configured. To use SMTP, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` on a host that allows SMTP connections.
+- Password recovery uses the configured Resend or SMTP mailer, with EmailJS as the fallback. To use SMTP, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` on a host that allows SMTP connections.
 - Video uses native WebRTC and Socket.IO. The hosted demo uses the Metered Standard relay through `TURN_URL`, `TURN_USERNAME`, and `TURN_CREDENTIAL`. Enter raw comma-separated URLs in Render. Cloudflare Realtime is also supported with `CLOUDFLARE_TURN_KEY_ID` and `CLOUDFLARE_TURN_API_TOKEN`, which stay on the server and generate expiring relay credentials per room access.
 - Checkout defaults to **Razorpay test mode**, with verified captured payments and expiring slot holds. Configure its test keys and webhook secret as described in PAYMENTS-AND-OPERATIONS.md. The setup steps for EmailJS appointment reminders and certificate-based PDF signing are below. Pharmacy transmission and certified EPCS remain outside this implementation.
 
